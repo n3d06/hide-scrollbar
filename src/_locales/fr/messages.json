@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "Masquer/afficher la barre de défilement"
+    },
+    "listModeTitle": {
+        "message": "Mode de la liste de sites"
+    },
+    "listModeDesc": {
+        "message": "Choisissez comment les sites de la liste sont utilisés."
+    },
+    "listModeExclude": {
+        "message": "Masquer partout sauf sur les sites de la liste"
+    },
+    "listModeInclude": {
+        "message": "Masquer uniquement sur les sites de la liste"
+    },
+    "notListedNotice": {
+        "message": "Absent de la liste"
+    },
+    "statusNotListed": {
+        "message": "Non listé"
     }
 }

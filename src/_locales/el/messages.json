@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "Εναλλαγή απόκρυψης/εμφάνισης γραμμής κύλισης"
+    },
+    "listModeTitle": {
+        "message": "Λειτουργία λίστας ιστοτόπων"
+    },
+    "listModeDesc": {
+        "message": "Επιλέξτε πώς χρησιμοποιούνται οι ιστότοποι της λίστας."
+    },
+    "listModeExclude": {
+        "message": "Απόκρυψη παντού εκτός από τους ιστοτόπους της λίστας"
+    },
+    "listModeInclude": {
+        "message": "Απόκρυψη μόνο στους ιστοτόπους της λίστας"
+    },
+    "notListedNotice": {
+        "message": "Δεν είναι στη λίστα"
+    },
+    "statusNotListed": {
+        "message": "Εκτός λίστας"
     }
 }

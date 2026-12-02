@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "Toggle Hide/Show Scrollbar"
+    },
+    "listModeTitle": {
+        "message": "Site list mode"
+    },
+    "listModeDesc": {
+        "message": "Choose how the sites in the list are used."
+    },
+    "listModeExclude": {
+        "message": "Hide everywhere except listed sites"
+    },
+    "listModeInclude": {
+        "message": "Hide only on listed sites"
+    },
+    "notListedNotice": {
+        "message": "Not in the list"
+    },
+    "statusNotListed": {
+        "message": "Not listed"
     }
 }

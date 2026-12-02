@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "स्क्रॉलबार छिपाएँ/दिखाएँ टॉगल करें"
+    },
+    "listModeTitle": {
+        "message": "साइट सूची मोड"
+    },
+    "listModeDesc": {
+        "message": "चुनें कि सूची की साइटों का उपयोग कैसे हो।"
+    },
+    "listModeExclude": {
+        "message": "सूची की साइटों को छोड़कर हर जगह छिपाएँ"
+    },
+    "listModeInclude": {
+        "message": "केवल सूची की साइटों पर छिपाएँ"
+    },
+    "notListedNotice": {
+        "message": "सूची में नहीं है"
+    },
+    "statusNotListed": {
+        "message": "सूची में नहीं"
     }
 }

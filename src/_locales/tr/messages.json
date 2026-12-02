@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "Kaydırma çubuğunu gizle/göster"
+    },
+    "listModeTitle": {
+        "message": "Site listesi modu"
+    },
+    "listModeDesc": {
+        "message": "Listedeki sitelerin nasıl kullanılacağını seçin."
+    },
+    "listModeExclude": {
+        "message": "Listedeki siteler dışında her yerde gizle"
+    },
+    "listModeInclude": {
+        "message": "Yalnızca listedeki sitelerde gizle"
+    },
+    "notListedNotice": {
+        "message": "Listede değil"
+    },
+    "statusNotListed": {
+        "message": "Liste dışı"
     }
 }

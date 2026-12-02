@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "Bildlaufleiste aus-/einblenden"
+    },
+    "listModeTitle": {
+        "message": "Modus der Websiteliste"
+    },
+    "listModeDesc": {
+        "message": "Lege fest, wie die Websites in der Liste verwendet werden."
+    },
+    "listModeExclude": {
+        "message": "Überall ausblenden außer auf gelisteten Websites"
+    },
+    "listModeInclude": {
+        "message": "Nur auf gelisteten Websites ausblenden"
+    },
+    "notListedNotice": {
+        "message": "Nicht in der Liste"
+    },
+    "statusNotListed": {
+        "message": "Nicht gelistet"
     }
 }

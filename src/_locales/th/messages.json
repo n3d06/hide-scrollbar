@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "สลับซ่อน/แสดงแถบเลื่อน"
+    },
+    "listModeTitle": {
+        "message": "โหมดรายการเว็บไซต์"
+    },
+    "listModeDesc": {
+        "message": "เลือกวิธีใช้เว็บไซต์ในรายการ"
+    },
+    "listModeExclude": {
+        "message": "ซ่อนทุกที่ยกเว้นเว็บไซต์ในรายการ"
+    },
+    "listModeInclude": {
+        "message": "ซ่อนเฉพาะเว็บไซต์ในรายการ"
+    },
+    "notListedNotice": {
+        "message": "ไม่อยู่ในรายการ"
+    },
+    "statusNotListed": {
+        "message": "นอกรายการ"
     }
 }

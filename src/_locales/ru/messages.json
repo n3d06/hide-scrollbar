@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "Скрыть/показать полосу прокрутки"
+    },
+    "listModeTitle": {
+        "message": "Режим списка сайтов"
+    },
+    "listModeDesc": {
+        "message": "Выберите, как использовать сайты из списка."
+    },
+    "listModeExclude": {
+        "message": "Скрывать везде, кроме сайтов из списка"
+    },
+    "listModeInclude": {
+        "message": "Скрывать только на сайтах из списка"
+    },
+    "notListedNotice": {
+        "message": "Нет в списке"
+    },
+    "statusNotListed": {
+        "message": "Не в списке"
     }
 }

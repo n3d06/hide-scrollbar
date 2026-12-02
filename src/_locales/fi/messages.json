@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "Vaihda vierityspalkin piilotus/näyttö"
+    },
+    "listModeTitle": {
+        "message": "Sivustoluettelon tila"
+    },
+    "listModeDesc": {
+        "message": "Valitse, miten luettelon sivustoja käytetään."
+    },
+    "listModeExclude": {
+        "message": "Piilota kaikkialla paitsi luettelon sivustoilla"
+    },
+    "listModeInclude": {
+        "message": "Piilota vain luettelon sivustoilla"
+    },
+    "notListedNotice": {
+        "message": "Ei luettelossa"
+    },
+    "statusNotListed": {
+        "message": "Luettelon ulkopuolella"
     }
 }

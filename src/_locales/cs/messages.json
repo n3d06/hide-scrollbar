@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "Přepnout skrytí/zobrazení posuvníku"
+    },
+    "listModeTitle": {
+        "message": "Režim seznamu webů"
+    },
+    "listModeDesc": {
+        "message": "Vyberte, jak se použijí weby v seznamu."
+    },
+    "listModeExclude": {
+        "message": "Skrýt všude kromě webů v seznamu"
+    },
+    "listModeInclude": {
+        "message": "Skrýt jen na webech v seznamu"
+    },
+    "notListedNotice": {
+        "message": "Není v seznamu"
+    },
+    "statusNotListed": {
+        "message": "Mimo seznam"
     }
 }

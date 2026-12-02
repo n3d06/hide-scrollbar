@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "Przełącz ukrywanie/pokazywanie paska przewijania"
+    },
+    "listModeTitle": {
+        "message": "Tryb listy witryn"
+    },
+    "listModeDesc": {
+        "message": "Wybierz, jak używane są witryny z listy."
+    },
+    "listModeExclude": {
+        "message": "Ukrywaj wszędzie oprócz witryn z listy"
+    },
+    "listModeInclude": {
+        "message": "Ukrywaj tylko na witrynach z listy"
+    },
+    "notListedNotice": {
+        "message": "Brak na liście"
+    },
+    "statusNotListed": {
+        "message": "Poza listą"
     }
 }

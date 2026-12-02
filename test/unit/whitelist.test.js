@@ -215,6 +215,14 @@ describe('shouldHideOn', () => {
   test('not on a whitelisted page', () => assert.equal(shouldHideOn('https://www.example.com/a', on), false));
   test('not on a restricted page', () => assert.equal(shouldHideOn('chrome://settings', on), false));
   test('not without a URL', () => assert.equal(shouldHideOn(undefined, on), false));
+
+  const only = { ...on, listMode: /** @type {const} */ ('include') };
+  test('"only listed" mode: hides on a listed page', () =>
+    assert.equal(shouldHideOn('https://www.example.com/a', only), true));
+  test('"only listed" mode: not on an unlisted page', () =>
+    assert.equal(shouldHideOn('https://other.com/', only), false));
+  test('"only listed" mode: still not when hiding is off', () =>
+    assert.equal(shouldHideOn('https://example.com/', { ...only, scrollbarHidden: false }), false));
 });
 
 describe('describeUrl', () => {

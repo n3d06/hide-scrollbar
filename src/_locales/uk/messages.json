@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "Приховати/показати смугу прокручування"
+    },
+    "listModeTitle": {
+        "message": "Режим списку сайтів"
+    },
+    "listModeDesc": {
+        "message": "Виберіть, як використовувати сайти зі списку."
+    },
+    "listModeExclude": {
+        "message": "Приховувати всюди, крім сайтів зі списку"
+    },
+    "listModeInclude": {
+        "message": "Приховувати лише на сайтах зі списку"
+    },
+    "notListedNotice": {
+        "message": "Немає в списку"
+    },
+    "statusNotListed": {
+        "message": "Не в списку"
     }
 }

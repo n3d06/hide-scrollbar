@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "Skift mellem skjul/vis rullebjælke"
+    },
+    "listModeTitle": {
+        "message": "Tilstand for webstedsliste"
+    },
+    "listModeDesc": {
+        "message": "Vælg, hvordan webstederne på listen bruges."
+    },
+    "listModeExclude": {
+        "message": "Skjul overalt undtagen på websteder på listen"
+    },
+    "listModeInclude": {
+        "message": "Skjul kun på websteder på listen"
+    },
+    "notListedNotice": {
+        "message": "Ikke på listen"
+    },
+    "statusNotListed": {
+        "message": "Ikke listet"
     }
 }

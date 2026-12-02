@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "Nascondi/mostra barra di scorrimento"
+    },
+    "listModeTitle": {
+        "message": "Modalità elenco siti"
+    },
+    "listModeDesc": {
+        "message": "Scegli come vengono usati i siti dell'elenco."
+    },
+    "listModeExclude": {
+        "message": "Nascondi ovunque tranne sui siti dell'elenco"
+    },
+    "listModeInclude": {
+        "message": "Nascondi solo sui siti dell'elenco"
+    },
+    "notListedNotice": {
+        "message": "Non è nell'elenco"
+    },
+    "statusNotListed": {
+        "message": "Non in elenco"
     }
 }

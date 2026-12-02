@@ -2,10 +2,15 @@
   /** @type {Theme[]} */
   const THEMES = ['system', 'light', 'dark'];
 
+  // exclude: hide everywhere except listed sites; include: hide only on listed sites
+  /** @type {ListMode[]} */
+  const LIST_MODES = ['exclude', 'include'];
+
   /** @type {SyncState} */
   const DEFAULT_SYNC_STATE = {
     scrollbarHidden: true,
     whitelist: [],
+    listMode: 'exclude',
     theme: 'system',
   };
 
@@ -15,6 +20,7 @@
     // Custom property set by CSS_FILE; present in a frame once the stylesheet is applied
     CSS_MARKER: '--scrollhide-css',
     DEFAULT_SYNC_STATE,
+    LIST_MODES,
     // Toolbar icons: colored while hiding is active, grey otherwise
     ICONS: {
       active: {

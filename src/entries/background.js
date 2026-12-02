@@ -88,26 +88,30 @@ const updateAllIcons = async (state, tabs) => {
 
 /* ── Registered CSS (new page loads) ──────────────────────── */
 
-const syncRegisteredCss = async ({ scrollbarHidden, whitelist }) => {
+const syncRegisteredCss = async ({ scrollbarHidden, whitelist, listMode }) => {
   const [existing] = await chrome.scripting.getRegisteredContentScripts({ ids: [SCRIPT_ID] });
+  const patterns = whitelistToExcludeMatches(whitelist);
+  const onlyListed = listMode === 'include';
 
-  if (!scrollbarHidden) {
+  // "Only listed sites" with an empty list hides nowhere (and matches: [] is rejected)
+  if (!scrollbarHidden || (onlyListed && !patterns.length)) {
     if (existing) await chrome.scripting.unregisterContentScripts({ ids: [SCRIPT_ID] });
     return;
   }
 
-  const excludeMatches = whitelistToExcludeMatches(whitelist);
+  const scope = onlyListed
+    ? { matches: patterns, excludeMatches: [] }
+    : { matches: ['<all_urls>'], excludeMatches: patterns };
   if (existing) {
     // Atomic update: no window where new pages load without the stylesheet
-    await chrome.scripting.updateContentScripts([{ id: SCRIPT_ID, css: [CSS_FILE], excludeMatches }]);
+    await chrome.scripting.updateContentScripts([{ id: SCRIPT_ID, css: [CSS_FILE], ...scope }]);
     return;
   }
 
   await chrome.scripting.registerContentScripts([
     {
       id: SCRIPT_ID,
-      matches: ['<all_urls>'],
-      excludeMatches,
+      ...scope,
       css: [CSS_FILE],
       allFrames: true,
       runAt: 'document_start',
@@ -122,7 +126,7 @@ const FRAME_NAMES = { offAttr: OFF_ATTR, marker: CSS_MARKER, legacyStyleId: STYL
 
 // Brings already-open tabs in line with the state, without a reload. The stylesheet is
 // inserted only into frames that lack it, so pages that already have it are not restyled.
-const syncOpenTabs = async ({ scrollbarHidden, whitelist }, tabs) => {
+const syncOpenTabs = async ({ scrollbarHidden, whitelist, listMode }, tabs) => {
   const matcher = buildMatcher(whitelist);
 
   await Promise.all(
@@ -132,7 +136,7 @@ const syncOpenTabs = async ({ scrollbarHidden, whitelist }, tabs) => {
         const results = await chrome.scripting.executeScript({
           target: { tabId: tab.id, allFrames: true },
           func: applyInFrame,
-          args: [scrollbarHidden, matcher, FRAME_NAMES],
+          args: [scrollbarHidden, matcher, FRAME_NAMES, listMode],
         });
         const frameIds = results.filter((r) => r.result === true).map((r) => r.frameId);
         if (frameIds.length) {
@@ -199,7 +203,7 @@ chrome.tabs.onActivated.addListener(async ({ tabId }) => {
 });
 
 chrome.storage.onChanged.addListener(async (changes, namespace) => {
-  if (namespace !== 'sync' || (!changes.scrollbarHidden && !changes.whitelist)) return;
+  if (namespace !== 'sync' || (!changes.scrollbarHidden && !changes.whitelist && !changes.listMode)) return;
   const state = { ...(await getState()) };
   for (const [key, { newValue }] of Object.entries(changes)) state[key] = newValue;
   cachedState = normalizeSyncState(state);

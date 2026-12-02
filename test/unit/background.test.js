@@ -125,6 +125,7 @@ describe('whitelist changes', () => {
       {
         id: SCRIPT_ID,
         css: ['assets/styles/hide-scrollbar.css'],
+        matches: ['<all_urls>'],
         excludeMatches: ['*://video.com/*', '*://www.video.com/*'],
       },
     ]);
@@ -170,6 +171,50 @@ describe('whitelist changes', () => {
     reset(chrome);
     await setSync(chrome, { theme: 'dark' });
     assert.equal(chrome.calls.executeScript.length + chrome.calls.setIcon.length + chrome.calls.update.length, 0);
+  });
+});
+
+describe('"only listed sites" mode', () => {
+  test('registers the stylesheet for listed sites only', async () => {
+    const chrome = await start({ sync: { listMode: 'include', whitelist: ['shop.com'] } });
+    const script = chrome.registered.get(SCRIPT_ID);
+    assert.deepEqual(script.matches, ['*://shop.com/*', '*://www.shop.com/*']);
+    assert.deepEqual(script.excludeMatches, []);
+  });
+
+  test('open tabs: hides on listed sites, shows elsewhere (an iframe follows its own site)', async () => {
+    const chrome = await start({ sync: { listMode: 'include', whitelist: ['shop.com', 'video.com'] } });
+    assert.equal(frameOf(chrome, 2, 0).off, false); // shop.com hides
+    assert.equal(frameOf(chrome, 1, 0).off, true); // news.com shows
+    assert.equal(frameOf(chrome, 1, 5).off, false); // video.com iframe hides
+  });
+
+  test('an empty list hides nowhere (no registration)', async () => {
+    const chrome = await start({ sync: { listMode: 'include' } });
+    assert.equal(chrome.registered.has(SCRIPT_ID), false);
+    assert.equal(frameOf(chrome, 2, 0).off, true);
+  });
+
+  test('switching mode updates the registration in place', async () => {
+    const chrome = await start({ sync: { whitelist: ['shop.com'] } });
+    reset(chrome);
+    await setSync(chrome, { listMode: 'include' });
+    assert.deepEqual(chrome.calls.update, [
+      {
+        id: SCRIPT_ID,
+        css: ['assets/styles/hide-scrollbar.css'],
+        matches: ['*://shop.com/*', '*://www.shop.com/*'],
+        excludeMatches: [],
+      },
+    ]);
+    assert.deepEqual(
+      tabIconCalls(chrome).map((c) => [c.tabId, isActiveIcon(c)]),
+      [
+        [1, false],
+        [2, true],
+        [4, false],
+      ],
+    );
   });
 });
 

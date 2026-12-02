@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "스크롤바 숨기기/표시 전환"
+    },
+    "listModeTitle": {
+        "message": "사이트 목록 모드"
+    },
+    "listModeDesc": {
+        "message": "목록의 사이트를 어떻게 사용할지 선택하세요."
+    },
+    "listModeExclude": {
+        "message": "목록의 사이트를 제외한 모든 곳에서 숨기기"
+    },
+    "listModeInclude": {
+        "message": "목록의 사이트에서만 숨기기"
+    },
+    "notListedNotice": {
+        "message": "목록에 없음"
+    },
+    "statusNotListed": {
+        "message": "목록 외"
     }
 }

@@ -13,12 +13,13 @@
    * @returns {SyncState}
    */
   const normalizeSyncState = (raw) => {
-    const { THEMES } = getConstants();
+    const { LIST_MODES, THEMES } = getConstants();
     /** @type {Record<string, any>} */
     const state = raw && typeof raw === 'object' ? raw : {};
     return {
       scrollbarHidden: state.scrollbarHidden !== false,
       whitelist: Array.isArray(state.whitelist) ? state.whitelist.filter((item) => typeof item === 'string') : [],
+      listMode: LIST_MODES.includes(state.listMode) ? state.listMode : 'exclude',
       theme: THEMES.includes(state.theme) ? state.theme : 'system',
     };
   };
@@ -31,12 +32,13 @@
    */
   const parseBackup = (data) => {
     if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
-    const { THEMES } = getConstants();
+    const { LIST_MODES, THEMES } = getConstants();
     const { normalizeWhitelist } = globalThis.ScrollHideWhitelist;
     /** @type {Partial<SyncState>} */
     const next = {};
     if (typeof data.scrollbarHidden === 'boolean') next.scrollbarHidden = data.scrollbarHidden;
     if (Array.isArray(data.whitelist)) next.whitelist = normalizeWhitelist(data.whitelist);
+    if (LIST_MODES.includes(data.listMode)) next.listMode = data.listMode;
     if (THEMES.includes(data.theme)) next.theme = data.theme;
     return next;
   };

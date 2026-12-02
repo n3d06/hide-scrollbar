@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "Bật/tắt ẩn thanh cuộn"
+    },
+    "listModeTitle": {
+        "message": "Chế độ danh sách"
+    },
+    "listModeDesc": {
+        "message": "Chọn cách áp dụng các trang trong danh sách."
+    },
+    "listModeExclude": {
+        "message": "Ẩn ở mọi trang trừ trang trong danh sách"
+    },
+    "listModeInclude": {
+        "message": "Chỉ ẩn ở trang trong danh sách"
+    },
+    "notListedNotice": {
+        "message": "Không có trong danh sách"
+    },
+    "statusNotListed": {
+        "message": "Không trong danh sách"
     }
 }

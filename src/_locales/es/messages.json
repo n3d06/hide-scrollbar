@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "Alternar ocultar/mostrar barra de desplazamiento"
+    },
+    "listModeTitle": {
+        "message": "Modo de la lista de sitios"
+    },
+    "listModeDesc": {
+        "message": "Elige cómo se usan los sitios de la lista."
+    },
+    "listModeExclude": {
+        "message": "Ocultar en todas partes excepto en los sitios de la lista"
+    },
+    "listModeInclude": {
+        "message": "Ocultar solo en los sitios de la lista"
+    },
+    "notListedNotice": {
+        "message": "No está en la lista"
+    },
+    "statusNotListed": {
+        "message": "No incluido"
     }
 }

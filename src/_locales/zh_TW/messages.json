@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "切換隱藏/顯示捲軸"
+    },
+    "listModeTitle": {
+        "message": "網站清單模式"
+    },
+    "listModeDesc": {
+        "message": "選擇如何使用清單中的網站。"
+    },
+    "listModeExclude": {
+        "message": "除清單中的網站外，全部隱藏"
+    },
+    "listModeInclude": {
+        "message": "僅在清單中的網站上隱藏"
+    },
+    "notListedNotice": {
+        "message": "不在清單中"
+    },
+    "statusNotListed": {
+        "message": "未列入"
     }
 }

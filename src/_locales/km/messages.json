@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "បិទ/បើកការលាក់/បង្ហាញរបារអូស"
+    },
+    "listModeTitle": {
+        "message": "របៀបបញ្ជីគេហទំព័រ"
+    },
+    "listModeDesc": {
+        "message": "ជ្រើសរើសរបៀបប្រើគេហទំព័រក្នុងបញ្ជី។"
+    },
+    "listModeExclude": {
+        "message": "លាក់គ្រប់ទីកន្លែង លើកលែងតែគេហទំព័រក្នុងបញ្ជី"
+    },
+    "listModeInclude": {
+        "message": "លាក់តែលើគេហទំព័រក្នុងបញ្ជីប៉ុណ្ណោះ"
+    },
+    "notListedNotice": {
+        "message": "មិនមានក្នុងបញ្ជី"
+    },
+    "statusNotListed": {
+        "message": "មិនក្នុងបញ្ជី"
     }
 }

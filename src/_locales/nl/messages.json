@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "Scrollbalk verbergen/tonen"
+    },
+    "listModeTitle": {
+        "message": "Modus van sitelijst"
+    },
+    "listModeDesc": {
+        "message": "Kies hoe de sites in de lijst worden gebruikt."
+    },
+    "listModeExclude": {
+        "message": "Overal verbergen behalve op sites in de lijst"
+    },
+    "listModeInclude": {
+        "message": "Alleen verbergen op sites in de lijst"
+    },
+    "notListedNotice": {
+        "message": "Niet in de lijst"
+    },
+    "statusNotListed": {
+        "message": "Niet vermeld"
     }
 }

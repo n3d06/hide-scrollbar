@@ -26,6 +26,7 @@
   const STATUS_TEXT = {
     restricted: getMessage('statusRestricted'),
     whitelisted: getMessage('statusWhitelisted'),
+    notListed: getMessage('statusNotListed'),
     active: getMessage('statusActive'),
     disabled: getMessage('statusDisabled'),
   };
@@ -39,17 +40,20 @@
 
   const render = () => {
     const inList = !!page.host && isWhitelisted(page.host, state.whitelist);
-    const hiding = state.scrollbarHidden && !inList && !page.restricted;
+    const onlyListed = state.listMode === 'include';
+    // The list keeps this page's scrollbar: listed in "except" mode, unlisted in "only" mode
+    const keptByList = onlyListed ? !inList : inList;
+    const hiding = state.scrollbarHidden && !keptByList && !page.restricted;
 
     ui.domain.textContent = page.label || getMessage('cantAddPage');
 
     ui.toggle.classList.toggle('active', hiding);
     ui.toggle.setAttribute('aria-checked', String(hiding));
-    ui.toggle.disabled = inList || page.restricted;
+    ui.toggle.disabled = keptByList || page.restricted;
 
     let status = 'disabled';
     if (page.restricted) status = 'restricted';
-    else if (inList) status = 'whitelisted';
+    else if (keptByList) status = onlyListed ? 'notListed' : 'whitelisted';
     else if (hiding && page.label) status = 'active';
     ui.status.className = `status-dot ${status}`;
     ui.status.title = STATUS_TEXT[status];
@@ -57,7 +61,8 @@
     ui.exceptions.textContent = String(state.whitelist.length);
 
     ui.restrictedNotice.classList.toggle('visible', page.restricted);
-    ui.whitelistedNotice.classList.toggle('visible', inList);
+    ui.whitelistedNotice.textContent = getMessage(onlyListed ? 'notListedNotice' : 'whitelistedNotice');
+    ui.whitelistedNotice.classList.toggle('visible', keptByList && !page.restricted);
 
     const addLabel = inList ? getMessage('removeCurrentHost') : getMessage('addCurrentHost');
     ui.addCurrent.disabled = page.restricted || !page.host;

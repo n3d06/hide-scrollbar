@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "Comută ascunderea/afișarea barei de derulare"
+    },
+    "listModeTitle": {
+        "message": "Modul listei de site-uri"
+    },
+    "listModeDesc": {
+        "message": "Alegeți cum sunt folosite site-urile din listă."
+    },
+    "listModeExclude": {
+        "message": "Ascunde peste tot, cu excepția site-urilor din listă"
+    },
+    "listModeInclude": {
+        "message": "Ascunde doar pe site-urile din listă"
+    },
+    "notListedNotice": {
+        "message": "Nu este în listă"
+    },
+    "statusNotListed": {
+        "message": "Nelistat"
     }
 }

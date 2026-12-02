@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "Dölj/visa rullningslist"
+    },
+    "listModeTitle": {
+        "message": "Läge för webbplatslista"
+    },
+    "listModeDesc": {
+        "message": "Välj hur webbplatserna i listan används."
+    },
+    "listModeExclude": {
+        "message": "Dölj överallt utom på webbplatser i listan"
+    },
+    "listModeInclude": {
+        "message": "Dölj endast på webbplatser i listan"
+    },
+    "notListedNotice": {
+        "message": "Inte i listan"
+    },
+    "statusNotListed": {
+        "message": "Inte listad"
     }
 }

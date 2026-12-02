@@ -12,6 +12,7 @@
   const ui = {
     hideScrollbar: $('settingHideScrollbar', HTMLInputElement),
     theme: $('settingTheme', HTMLSelectElement),
+    listMode: $('settingListMode', HTMLSelectElement),
     configureShortcuts: $('btnConfigureShortcuts', HTMLButtonElement),
     // Whitelist editor
     applyWhitelist: $('btnApplyWhitelist', HTMLButtonElement),
@@ -114,6 +115,7 @@
   const renderState = (state) => {
     ui.hideScrollbar.checked = state.scrollbarHidden;
     ui.theme.value = state.theme;
+    ui.listMode.value = state.listMode;
     applyTheme(state.theme);
   };
 
@@ -134,6 +136,10 @@
   ui.theme.addEventListener('change', () => {
     applyTheme(ui.theme.value);
     setSyncValue({ theme: /** @type {Theme} */ (ui.theme.value) }); // <select> only offers valid themes
+  });
+
+  ui.listMode.addEventListener('change', () => {
+    setSyncValue({ listMode: /** @type {ListMode} */ (ui.listMode.value) }); // <select> only offers valid modes
   });
 
   ui.configureShortcuts.addEventListener('click', () => {

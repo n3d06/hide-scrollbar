@@ -50,8 +50,12 @@ describe('normalizeSyncState', () => {
     assert.equal(state.theme, 'system');
   });
 
+  test('unknown list modes fall back to exclude', () => {
+    assert.equal(normalizeSyncState({ listMode: 'everything' }).listMode, 'exclude');
+  });
+
   test('keeps valid values', () => {
-    const raw = { scrollbarHidden: false, whitelist: ['a.com'], theme: 'dark' };
+    const raw = { scrollbarHidden: false, whitelist: ['a.com'], listMode: 'include', theme: 'dark' };
     assert.deepEqual(normalizeSyncState(raw), raw);
   });
 });
@@ -59,8 +63,14 @@ describe('normalizeSyncState', () => {
 describe('parseBackup', () => {
   test('restores only valid keys', () => {
     assert.deepEqual(
-      parseBackup({ scrollbarHidden: 'yes', whitelist: ['B.com', '# note', 'a.com'], theme: 'dark', extra: 1 }),
-      { whitelist: ['a.com', 'b.com'], theme: 'dark' },
+      parseBackup({
+        scrollbarHidden: 'yes',
+        whitelist: ['B.com', '# note', 'a.com'],
+        listMode: 'include',
+        theme: 'dark',
+        extra: 1,
+      }),
+      { whitelist: ['a.com', 'b.com'], listMode: 'include', theme: 'dark' },
     );
   });
 

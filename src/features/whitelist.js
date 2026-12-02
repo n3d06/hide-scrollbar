@@ -59,7 +59,8 @@
   };
 
   /**
-   * Convert an entire whitelist into Chrome Extension excludeMatches array
+   * Convert an entire whitelist into Chrome match patterns
+   * (excludeMatches in 'exclude' mode, matches in 'include' mode)
    */
   const whitelistToExcludeMatches = (whitelist) => {
     const patterns = new Set();
@@ -155,14 +156,15 @@
    * @param {boolean} hidden global on/off
    * @param {{ exact: string[], wildcards: string[] }} matcher from buildMatcher
    * @param {{ offAttr: string, marker: string, legacyStyleId: string }} names
+   * @param {ListMode} [listMode] 'include': hide only on listed sites
    */
-  function applyInFrame(hidden, matcher, names) {
+  function applyInFrame(hidden, matcher, names, listMode = 'exclude') {
     const root = document.documentElement;
     if (!root) return false;
     const host = location.hostname;
     const whitelisted =
       !!host && (matcher.exact.includes(host) || matcher.wildcards.some((apex) => host.endsWith(`.${apex}`)));
-    const hide = hidden && !whitelisted;
+    const hide = hidden && whitelisted === (listMode === 'include');
     root.toggleAttribute(names.offAttr, !hide);
     // Clean up the <style> injected by versions before 2.2
     document.getElementById(names.legacyStyleId)?.remove();
@@ -170,10 +172,10 @@
   }
 
   /** Whether the stylesheet should be active on `url` for the given sync state. */
-  const shouldHideOn = (url, { scrollbarHidden, whitelist }) => {
+  const shouldHideOn = (url, { scrollbarHidden, whitelist, listMode = 'exclude' }) => {
     if (!scrollbarHidden || isRestrictedUrl(url)) return false;
     try {
-      return !isWhitelisted(new URL(url).hostname, whitelist);
+      return isWhitelisted(new URL(url).hostname, whitelist) === (listMode === 'include');
     } catch (_) {
       return false;
     }

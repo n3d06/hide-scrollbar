@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "切换隐藏/显示滚动条"
+    },
+    "listModeTitle": {
+        "message": "网站列表模式"
+    },
+    "listModeDesc": {
+        "message": "选择如何使用列表中的网站。"
+    },
+    "listModeExclude": {
+        "message": "除列表中的网站外，全部隐藏"
+    },
+    "listModeInclude": {
+        "message": "仅在列表中的网站上隐藏"
+    },
+    "notListedNotice": {
+        "message": "不在列表中"
+    },
+    "statusNotListed": {
+        "message": "未列入"
     }
 }

@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "Görgetősáv elrejtése/megjelenítése"
+    },
+    "listModeTitle": {
+        "message": "Webhelylista módja"
+    },
+    "listModeDesc": {
+        "message": "Válassza ki, hogyan legyenek használva a listán szereplő webhelyek."
+    },
+    "listModeExclude": {
+        "message": "Elrejtés mindenhol, kivéve a listán szereplő webhelyeken"
+    },
+    "listModeInclude": {
+        "message": "Elrejtés csak a listán szereplő webhelyeken"
+    },
+    "notListedNotice": {
+        "message": "Nincs a listán"
+    },
+    "statusNotListed": {
+        "message": "Listán kívül"
     }
 }

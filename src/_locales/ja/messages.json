@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "スクロールバーの表示/非表示を切り替え"
+    },
+    "listModeTitle": {
+        "message": "サイトリストのモード"
+    },
+    "listModeDesc": {
+        "message": "リスト内のサイトの扱い方を選択します。"
+    },
+    "listModeExclude": {
+        "message": "リストのサイト以外ですべて非表示"
+    },
+    "listModeInclude": {
+        "message": "リストのサイトでのみ非表示"
+    },
+    "notListedNotice": {
+        "message": "リストにありません"
+    },
+    "statusNotListed": {
+        "message": "リスト外"
     }
 }

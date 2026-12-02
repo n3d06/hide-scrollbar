@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "Alihkan sembunyikan/tampilkan scrollbar"
+    },
+    "listModeTitle": {
+        "message": "Mode daftar situs"
+    },
+    "listModeDesc": {
+        "message": "Pilih cara situs dalam daftar digunakan."
+    },
+    "listModeExclude": {
+        "message": "Sembunyikan di mana saja kecuali situs dalam daftar"
+    },
+    "listModeInclude": {
+        "message": "Sembunyikan hanya di situs dalam daftar"
+    },
+    "notListedNotice": {
+        "message": "Tidak ada di daftar"
+    },
+    "statusNotListed": {
+        "message": "Tidak terdaftar"
     }
 }

@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "I-toggle ang pagtatago/pagpapakita ng scrollbar"
+    },
+    "listModeTitle": {
+        "message": "Mode ng listahan ng site"
+    },
+    "listModeDesc": {
+        "message": "Piliin kung paano gagamitin ang mga site sa listahan."
+    },
+    "listModeExclude": {
+        "message": "Itago saanman maliban sa mga site sa listahan"
+    },
+    "listModeInclude": {
+        "message": "Itago lamang sa mga site sa listahan"
+    },
+    "notListedNotice": {
+        "message": "Wala sa listahan"
+    },
+    "statusNotListed": {
+        "message": "Hindi nakalista"
     }
 }

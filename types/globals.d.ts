@@ -4,9 +4,13 @@
 
 type Theme = 'system' | 'light' | 'dark';
 
+/** exclude: hide everywhere except listed sites; include: hide only on listed sites */
+type ListMode = 'exclude' | 'include';
+
 interface SyncState {
   scrollbarHidden: boolean;
   whitelist: string[];
+  listMode: ListMode;
   theme: Theme;
 }
 
@@ -17,6 +21,7 @@ interface ScrollHideConstantsApi {
   CSS_FILE: string;
   CSS_MARKER: string;
   DEFAULT_SYNC_STATE: SyncState;
+  LIST_MODES: ListMode[];
   ICONS: { active: IconSet; inactive: IconSet };
   RESTRICTED_PROTOCOLS: string[];
   RESTRICTED_HOSTS: string[];
@@ -40,6 +45,7 @@ interface ScrollHideWhitelistApi {
     hidden: boolean,
     matcher: { exact: string[]; wildcards: string[] },
     names: { offAttr: string; marker: string; legacyStyleId: string },
+    listMode?: ListMode,
   ): boolean;
   buildMatcher(whitelist: string[]): { exact: string[]; wildcards: string[] };
   describeUrl(url: string | undefined): PageInfo;
@@ -50,7 +56,10 @@ interface ScrollHideWhitelistApi {
   parseWhitelistFile(text: string): string[] | null;
   sanitizeDomain(raw: unknown): string;
   serializeDomains(domains: string[]): string;
-  shouldHideOn(url: string | undefined, state: Pick<SyncState, 'scrollbarHidden' | 'whitelist'>): boolean;
+  shouldHideOn(
+    url: string | undefined,
+    state: Pick<SyncState, 'scrollbarHidden' | 'whitelist'> & { listMode?: ListMode },
+  ): boolean;
   whitelistToExcludeMatches(whitelist: string[]): string[];
 }
 

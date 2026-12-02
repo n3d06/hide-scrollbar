@@ -210,5 +210,23 @@
     },
     "toggleScrollbarCommand": {
         "message": "تبديل إخفاء/إظهار شريط التمرير"
+    },
+    "listModeTitle": {
+        "message": "وضع قائمة المواقع"
+    },
+    "listModeDesc": {
+        "message": "اختر كيفية استخدام المواقع الموجودة في القائمة."
+    },
+    "listModeExclude": {
+        "message": "الإخفاء في كل مكان باستثناء المواقع المدرجة"
+    },
+    "listModeInclude": {
+        "message": "الإخفاء في المواقع المدرجة فقط"
+    },
+    "notListedNotice": {
+        "message": "غير موجود في القائمة"
+    },
+    "statusNotListed": {
+        "message": "غير مدرج"
     }
 }
