@@ -12,13 +12,16 @@ const {
   describeUrl,
   domainToMatchPatterns,
   isRestrictedUrl,
-  isWhitelisted,
-  normalizeWhitelist,
-  parseWhitelistFile,
+  matchingRule,
+  normalizeRules,
+  parseRulesFile,
+  resolveHide,
+  ruleKey,
+  rulesToScopes,
   sanitizeDomain,
-  serializeDomains,
+  serializeRules,
+  setSiteRule,
   shouldHideOn,
-  whitelistToExcludeMatches,
 } = globalThis.ScrollHideWhitelist;
 
 describe('sanitizeDomain', () => {
@@ -50,66 +53,123 @@ describe('sanitizeDomain', () => {
   });
 });
 
-describe('normalizeWhitelist', () => {
-  test('dedupes, strips comments and ports, sorts', () => {
-    const list = normalizeWhitelist([
-      'example.com',
-      '  ! note',
-      '  YOUTUBE.COM  ',
-      'example.com',
-      '# note 2',
-      '*.github.com',
-      'localhost:3000',
-    ]);
-    assert.deepEqual(list, ['*.github.com', 'example.com', 'localhost', 'youtube.com']);
+describe('ruleKey and normalizeRules', () => {
+  test('a plain rule drops www. (it covers both forms); a wildcard keeps its host', () => {
+    assert.equal(ruleKey('https://www.Example.com/x'), 'example.com');
+    assert.equal(ruleKey('*.www.example.com'), '*.www.example.com');
+    assert.equal(ruleKey('# note'), '');
   });
 
-  test('returns [] for non-arrays', () => {
-    assert.deepEqual(normalizeWhitelist(undefined), []);
-    assert.deepEqual(normalizeWhitelist('example.com'), []);
+  test('cleans keys, drops bad values, sorts', () => {
+    assert.deepEqual(
+      normalizeRules({
+        'YouTube.com': 'hide',
+        'www.b.com:8080': 'show',
+        '! note': 'hide',
+        'c.com': 'maybe',
+        'd.com': 1,
+      }),
+      { 'b.com': 'show', 'youtube.com': 'hide' },
+    );
   });
 
-  test('serializeDomains joins with newlines', () => {
-    assert.equal(serializeDomains(['b.com', 'a.com', 'a.com']), 'a.com\nb.com');
+  test('anything that is not an object gives no rules', () => {
+    for (const raw of [undefined, null, 'a.com', ['a.com']]) assert.deepEqual(normalizeRules(raw), {});
   });
 });
 
-describe('isWhitelisted', () => {
-  const list = normalizeWhitelist(['example.com', '*.github.com', 'localhost:3000']);
+describe('resolveHide', () => {
+  const rules = { 'example.com': 'show', '*.github.com': 'show', localhost: 'show', 'youtube.com': 'hide' };
 
-  const matches = [
+  const shows = [
     ['example.com', 'exact domain'],
     ['www.example.com', 'www alias'],
     ['EXAMPLE.COM', 'case-insensitive'],
     ['github.com', 'wildcard matches apex'],
     ['gist.github.com', 'wildcard matches subdomain'],
     ['a.b.github.com', 'wildcard matches nested subdomain'],
-    ['localhost', 'localhost'],
     ['localhost:3000', 'host with port'],
     ['https://example.com/some/path', 'full URL'],
   ];
-  for (const [host, name] of matches) {
-    test(`matches: ${name}`, () => assert.equal(isWhitelisted(host, list), true));
+  for (const [host, name] of shows) {
+    test(`"show" rule: ${name}`, () => assert.equal(resolveHide(host, rules, true), false));
   }
 
-  const misses = [
+  const defaults = [
     ['sub.example.com', 'subdomain without a wildcard rule'],
     ['notgithub.com', 'lookalike of a wildcard domain'],
     ['example.com.evil.org', 'listed domain used as a prefix'],
-    ['other.com', 'unlisted site'],
+    ['other.com', 'site without a rule'],
     ['', 'empty host'],
   ];
-  for (const [host, name] of misses) {
-    test(`no match: ${name}`, () => assert.equal(isWhitelisted(host, list), false));
+  for (const [host, name] of defaults) {
+    test(`default: ${name}`, () => {
+      assert.equal(resolveHide(host, rules, true), true);
+      assert.equal(resolveHide(host, rules, false), false);
+    });
   }
 
-  test('www. rule also matches the bare domain', () => {
-    assert.equal(isWhitelisted('example.org', ['www.example.org']), true);
+  test('"hide" rule applies even when the default is show', () => {
+    assert.equal(resolveHide('www.youtube.com', rules, false), true);
   });
 
-  test('picks up a new list (matcher cache is per list)', () => {
-    assert.equal(isWhitelisted('a.com', ['a.com']), true);
-    assert.equal(isWhitelisted('a.com', ['b.com']), false);
+  test('the most specific rule wins, in both directions', () => {
+    const nested = { '*.google.com': 'show', 'mail.google.com': 'hide', '*.docs.google.com': 'hide' };
+    assert.equal(resolveHide('google.com', nested, true), false);
+    assert.equal(resolveHide('maps.google.com', nested, true), false);
+    assert.equal(resolveHide('mail.google.com', nested, false), true);
+    assert.equal(resolveHide('a.docs.google.com', nested, false), true);
+  });
+
+  test('a plain rule beats a wildcard on the same domain', () => {
+    const same = { '*.x.com': 'hide', 'x.com': 'show' };
+    assert.equal(resolveHide('x.com', same, true), false);
+    assert.equal(resolveHide('www.x.com', same, true), false);
+    assert.equal(resolveHide('a.x.com', same, false), true);
+  });
+
+  test('picks up new rules (matcher cache is per rules object)', () => {
+    assert.equal(resolveHide('a.com', { 'a.com': 'show' }, true), false);
+    assert.equal(resolveHide('a.com', { 'b.com': 'show' }, true), true);
+  });
+});
+
+describe('matchingRule', () => {
+  const rules = { '*.google.com': 'show', 'mail.google.com': 'hide' };
+
+  test('names the rule that decides the site (for the popup)', () => {
+    assert.deepEqual(matchingRule('www.mail.google.com', rules), { key: 'mail.google.com', hide: true });
+    assert.deepEqual(matchingRule('https://maps.google.com/x', rules), { key: '*.google.com', hide: false });
+  });
+
+  test('null when no rule applies', () => {
+    assert.equal(matchingRule('example.com', rules), null);
+    assert.equal(matchingRule('', rules), null);
+  });
+});
+
+describe('setSiteRule', () => {
+  test('adds a rule only when the site would otherwise get the other value', () => {
+    assert.deepEqual(setSiteRule({}, 'www.youtube.com', true, false), { 'youtube.com': 'hide' });
+    assert.deepEqual(setSiteRule({}, 'youtube.com', true, true), {});
+  });
+
+  test('switching back to the default removes the rule', () => {
+    assert.deepEqual(setSiteRule({ 'youtube.com': 'hide' }, 'youtube.com', false, false), {});
+  });
+
+  test('overrides a broader rule with a rule for this site', () => {
+    const rules = { '*.google.com': 'show' };
+    assert.deepEqual(setSiteRule(rules, 'mail.google.com', true, true), {
+      '*.google.com': 'show',
+      'mail.google.com': 'hide',
+    });
+    assert.deepEqual(setSiteRule(rules, 'mail.google.com', false, true), rules);
+  });
+
+  test('a host that cannot be a rule changes nothing', () => {
+    const rules = { 'a.com': 'hide' };
+    assert.equal(setSiteRule(rules, '', true, false), rules);
   });
 });
 
@@ -140,31 +200,123 @@ describe('domainToMatchPatterns', () => {
   });
 });
 
-describe('whitelistToExcludeMatches', () => {
-  test('expands, dedupes and sorts every rule', () => {
-    assert.deepEqual(whitelistToExcludeMatches(['example.com', 'www.example.com', '*.google.com']), [
-      '*://*.google.com/*',
-      '*://example.com/*',
-      '*://google.com/*',
-      '*://www.example.com/*',
+describe('rulesToScopes', () => {
+  test('default hide: every site minus "show" rules', () => {
+    assert.deepEqual(rulesToScopes({ 'a.com': 'show', '*.b.org': 'show' }, true), [
+      {
+        matches: ['<all_urls>'],
+        excludeMatches: ['*://*.b.org/*', '*://a.com/*', '*://b.org/*', '*://www.a.com/*'],
+      },
+    ]);
+  });
+
+  test('default show, no "hide" rules: nothing to register', () => {
+    assert.deepEqual(rulesToScopes({ 'a.com': 'show' }, false), []);
+  });
+
+  test('"hide" rules without nested exceptions share one registration', () => {
+    assert.deepEqual(rulesToScopes({ 'youtube.com': 'hide', 'x.com': 'hide' }, false), [
+      {
+        matches: ['*://www.x.com/*', '*://www.youtube.com/*', '*://x.com/*', '*://youtube.com/*'],
+        excludeMatches: [],
+      },
+    ]);
+  });
+
+  test('a "hide" rule leaves out the more specific "show" rules inside it', () => {
+    const scopes = rulesToScopes({ '*.google.com': 'hide', 'maps.google.com': 'show', 'a.com': 'show' }, false);
+    assert.deepEqual(scopes, [
+      {
+        matches: ['*://*.google.com/*', '*://google.com/*'],
+        excludeMatches: ['*://maps.google.com/*', '*://www.maps.google.com/*'],
+      },
     ]);
   });
 
   test('every pattern is a valid Chrome match pattern', () => {
-    const patterns = whitelistToExcludeMatches(['a.com', '*.b.org', '10.0.0.1', 'bücher.de', 'bad host!.com']);
-    for (const p of patterns) assert.match(p, /^\*:\/\/(\*\.)?[a-z0-9.-]+\/\*$/);
+    const scopes = rulesToScopes({ 'a.com': 'hide', '*.b.org': 'show', '10.0.0.1': 'hide', 'bücher.de': 'show' }, true);
+    for (const p of scopes.flatMap((s) => [...s.matches, ...s.excludeMatches])) {
+      assert.match(p, /^(<all_urls>|\*:\/\/(\*\.)?[a-z0-9.-]+\/\*)$/);
+    }
+  });
+
+  // What the browser does with the registrations: a frame gets the stylesheet when any
+  // registration matches it and none of that registration's excludes do
+  const patternMatches = (pattern, host) => {
+    if (pattern === '<all_urls>') return true;
+    const p = pattern.slice('*://'.length, -'/*'.length);
+    return p.startsWith('*.') ? host === p.slice(2) || host.endsWith(p.slice(1)) : host === p;
+  };
+  const injected = (scopes, host) =>
+    scopes.some(
+      (s) => s.matches.some((p) => patternMatches(p, host)) && !s.excludeMatches.some((p) => patternMatches(p, host)),
+    );
+
+  test('new page loads always agree with resolveHide (nested rules included)', () => {
+    const ruleSets = [
+      {},
+      { 'youtube.com': 'hide' },
+      { 'example.com': 'show', '*.github.com': 'show' },
+      { '*.google.com': 'show', 'mail.google.com': 'hide', '*.docs.google.com': 'hide', 'a.docs.google.com': 'show' },
+      { '*.google.com': 'hide', 'maps.google.com': 'show', '*.x.maps.google.com': 'hide' },
+      { '*.x.com': 'hide', 'x.com': 'show', '*.www.y.com': 'show', 'y.com': 'hide' },
+      { 'a.com': 'hide', 'www.a.com': 'show', '10.0.0.1': 'show' },
+    ];
+    const hosts = [
+      'google.com',
+      'www.google.com',
+      'mail.google.com',
+      'www.mail.google.com',
+      'maps.google.com',
+      'x.maps.google.com',
+      'a.x.maps.google.com',
+      'docs.google.com',
+      'a.docs.google.com',
+      'b.docs.google.com',
+      'youtube.com',
+      'www.youtube.com',
+      'm.youtube.com',
+      'example.com',
+      'www.example.com',
+      'github.com',
+      'gist.github.com',
+      'x.com',
+      'www.x.com',
+      'a.x.com',
+      'y.com',
+      'www.y.com',
+      'a.www.y.com',
+      'a.com',
+      'www.a.com',
+      '10.0.0.1',
+      'other.org',
+    ];
+    for (const rules of ruleSets) {
+      for (const defaultHide of [true, false]) {
+        const scopes = rulesToScopes(rules, defaultHide);
+        for (const host of hosts) {
+          assert.equal(
+            injected(scopes, host),
+            resolveHide(host, rules, defaultHide),
+            `${host} with ${JSON.stringify(rules)}, default ${defaultHide ? 'hide' : 'show'}`,
+          );
+        }
+      }
+    }
   });
 });
 
 describe('buildMatcher', () => {
-  test('splits exact hosts and wildcard apexes', () => {
-    const { exact, wildcards } = buildMatcher(['*.github.com', 'www.example.com']);
-    assert.deepEqual(new Set(exact), new Set(['github.com', 'example.com', 'www.example.com']));
-    assert.deepEqual(wildcards, ['github.com']);
+  test('most specific first: longer host, then plain before wildcard', () => {
+    assert.deepEqual(buildMatcher({ '*.github.com': 'show', 'github.com': 'hide', 'gist.github.com': 'hide' }), [
+      ['gist.github.com', false, true],
+      ['github.com', false, true],
+      ['github.com', true, false],
+    ]);
   });
 
   test('output is plain JSON (it is passed to scripting.executeScript)', () => {
-    const m = buildMatcher(['a.com', '*.b.com']);
+    const m = buildMatcher({ 'a.com': 'hide', '*.b.com': 'show' });
     assert.deepEqual(JSON.parse(JSON.stringify(m)), m);
   });
 });
@@ -207,26 +359,22 @@ describe('isRestrictedUrl', () => {
 });
 
 describe('shouldHideOn', () => {
-  const on = { scrollbarHidden: true, whitelist: ['example.com'] };
+  const state = { scrollbarHidden: true, rules: { 'example.com': 'show', 'youtube.com': 'hide' } };
 
-  test('hides on a normal page', () => assert.equal(shouldHideOn('https://other.com/', on), true));
-  test('not when hiding is off', () =>
-    assert.equal(shouldHideOn('https://other.com/', { ...on, scrollbarHidden: false }), false));
-  test('not on a whitelisted page', () => assert.equal(shouldHideOn('https://www.example.com/a', on), false));
-  test('not on a restricted page', () => assert.equal(shouldHideOn('chrome://settings', on), false));
-  test('not without a URL', () => assert.equal(shouldHideOn(undefined, on), false));
-
-  const only = { ...on, listMode: /** @type {const} */ ('include') };
-  test('"only listed" mode: hides on a listed page', () =>
-    assert.equal(shouldHideOn('https://www.example.com/a', only), true));
-  test('"only listed" mode: not on an unlisted page', () =>
-    assert.equal(shouldHideOn('https://other.com/', only), false));
-  test('"only listed" mode: still not when hiding is off', () =>
-    assert.equal(shouldHideOn('https://example.com/', { ...only, scrollbarHidden: false }), false));
+  test('hides on a site without a rule when that is the default', () =>
+    assert.equal(shouldHideOn('https://other.com/', state), true));
+  test('follows the default when it is show', () =>
+    assert.equal(shouldHideOn('https://other.com/', { ...state, scrollbarHidden: false }), false));
+  test('a "show" rule wins over the default', () =>
+    assert.equal(shouldHideOn('https://www.example.com/a', state), false));
+  test('a "hide" rule wins over the default', () =>
+    assert.equal(shouldHideOn('https://youtube.com/', { ...state, scrollbarHidden: false }), true));
+  test('not on a restricted page', () => assert.equal(shouldHideOn('chrome://settings', state), false));
+  test('not without a URL', () => assert.equal(shouldHideOn(undefined, state), false));
 });
 
 describe('describeUrl', () => {
-  test('web page: hostname, can be whitelisted', () => {
+  test('web page: hostname, can get a rule', () => {
     assert.deepEqual(describeUrl('https://www.example.com/a?b'), {
       label: 'www.example.com',
       host: 'www.example.com',
@@ -246,7 +394,7 @@ describe('describeUrl', () => {
     assert.equal(describeUrl('about:blank').label, 'about:blank');
   });
 
-  test('local file shows the file name only, cannot be whitelisted', () => {
+  test('local file shows the file name only, cannot get a rule', () => {
     assert.deepEqual(describeUrl('file:///home/me/secret/report.html'), {
       label: 'file://.../report.html',
       host: '',
@@ -266,55 +414,66 @@ describe('describeUrl', () => {
   });
 });
 
-describe('parseWhitelistFile', () => {
-  test('plain text, one domain per line', () => {
-    assert.deepEqual(parseWhitelistFile('a.com\n\n  b.com  \r\n'), ['a.com', 'b.com']);
+describe('parseRulesFile and serializeRules', () => {
+  test('text: "domain hide|show" per line; a bare domain is a "show" rule', () => {
+    assert.deepEqual(parseRulesFile('youtube.com hide\n\n  b.com  \r\nc.com SHOW\n# note\nd.com\thide'), {
+      'b.com': 'show',
+      'c.com': 'show',
+      'd.com': 'hide',
+      'youtube.com': 'hide',
+    });
   });
 
-  test('JSON array', () => {
-    assert.deepEqual(parseWhitelistFile('["a.com", "b.com"]'), ['a.com', 'b.com']);
+  test('round-trips through serializeRules', () => {
+    const rules = { '*.b.org': 'show', 'a.com': 'hide' };
+    assert.equal(serializeRules(rules), '*.b.org show\na.com hide');
+    assert.deepEqual(parseRulesFile(serializeRules(rules)), rules);
   });
 
-  test('settings backup object', () => {
-    assert.deepEqual(parseWhitelistFile('{"scrollbarHidden": true, "whitelist": ["a.com"]}'), ['a.com']);
+  test('JSON array of domains (old whitelist export)', () => {
+    assert.deepEqual(parseRulesFile('["a.com", "b.com"]'), { 'a.com': 'show', 'b.com': 'show' });
   });
 
-  test('JSON object without a whitelist is rejected', () => {
-    assert.equal(parseWhitelistFile('{"foo": 1}'), null);
+  test('settings backup, new and old', () => {
+    assert.deepEqual(parseRulesFile('{"rules": {"a.com": "hide"}}'), { 'a.com': 'hide' });
+    assert.deepEqual(parseRulesFile('{"scrollbarHidden": true, "whitelist": ["a.com"]}'), { 'a.com': 'show' });
+  });
+
+  test('JSON object without rules is rejected', () => {
+    assert.equal(parseRulesFile('{"foo": 1}'), null);
   });
 
   test('text that only looks like JSON is read as lines', () => {
-    assert.deepEqual(parseWhitelistFile('[comment\na.com'), ['[comment', 'a.com']);
+    assert.deepEqual(parseRulesFile('[comment\na.com'), { 'a.com': 'show' });
   });
 
-  test('empty file gives no lines', () => {
-    assert.deepEqual(parseWhitelistFile(''), []);
-    assert.deepEqual(parseWhitelistFile('   \n  '), []);
+  test('empty file gives no rules', () => {
+    assert.deepEqual(parseRulesFile(''), {});
+    assert.deepEqual(parseRulesFile('   \n  '), {});
   });
 });
 
 describe('internationalized domains (IDN)', () => {
   // Browsers report hostnames in punycode; users type the Unicode form
   test('a Unicode rule matches the punycode hostname', () => {
-    assert.equal(isWhitelisted('xn--bcher-kva.de', ['bücher.de']), true);
-    assert.equal(isWhitelisted('www.xn--bcher-kva.de', ['bücher.de']), true);
-    assert.equal(isWhitelisted('shop.xn--bcher-kva.de', ['*.bücher.de']), true);
+    assert.equal(resolveHide('xn--bcher-kva.de', { 'bücher.de': 'show' }, true), false);
+    assert.equal(resolveHide('www.xn--bcher-kva.de', { 'bücher.de': 'show' }, true), false);
+    assert.equal(resolveHide('shop.xn--bcher-kva.de', { '*.bücher.de': 'show' }, true), false);
   });
 
   test('a Unicode host matches too', () => {
-    assert.equal(isWhitelisted('bücher.de', ['bücher.de']), true);
-    assert.equal(isWhitelisted('https://bücher.de/x', ['xn--bcher-kva.de']), true);
+    assert.equal(resolveHide('bücher.de', { 'bücher.de': 'show' }, true), false);
+    assert.equal(resolveHide('https://bücher.de/x', { 'xn--bcher-kva.de': 'show' }, true), false);
   });
 
   test('buildMatcher stores ASCII hosts (what executeScript frames compare against)', () => {
-    assert.deepEqual(buildMatcher(['*.bücher.de']), { exact: ['xn--bcher-kva.de'], wildcards: ['xn--bcher-kva.de'] });
+    assert.deepEqual(buildMatcher({ '*.bücher.de': 'show' }), [['xn--bcher-kva.de', true, false]]);
   });
 
   test('popup, open tabs and new page loads agree', () => {
-    const url = 'https://xn--bcher-kva.de/';
-    const state = { scrollbarHidden: true, whitelist: ['bücher.de'] };
-    assert.equal(shouldHideOn(url, state), false);
-    assert.ok(whitelistToExcludeMatches(state.whitelist).includes('*://xn--bcher-kva.de/*'));
+    const state = { scrollbarHidden: true, rules: { 'bücher.de': 'show' } };
+    assert.equal(shouldHideOn('https://xn--bcher-kva.de/', state), false);
+    assert.ok(rulesToScopes(state.rules, true)[0].excludeMatches.includes('*://xn--bcher-kva.de/*'));
   });
 });
 
@@ -323,44 +482,57 @@ describe('applyInFrame', () => {
 
   // Compile the function on its own in an empty context, as executeScript does:
   // any reference to an outside variable fails with a ReferenceError.
-  const runInFrame = (frame, hidden, whitelist) => {
+  const runInFrame = (frame, defaultHide, rules) => {
     const context = vm.createContext(frameGlobals(frame, NAMES));
     const isolated = vm.runInContext(`(${applyInFrame})`, context);
-    return isolated(hidden, buildMatcher(whitelist), NAMES);
+    return isolated(defaultHide, buildMatcher(rules), NAMES);
   };
   const newFrame = (hostname, hasCss = true) => ({ hostname, hasCss, off: false });
 
   test('is self-contained', () => {
-    assert.doesNotThrow(() => runInFrame(newFrame('a.com'), true, ['*.b.com']));
+    assert.doesNotThrow(() => runInFrame(newFrame('a.com'), true, { '*.b.com': 'show' }));
   });
 
   test('turns hiding on or off by the frame host', () => {
     const shown = newFrame('a.com');
-    runInFrame(shown, true, ['a.com']);
+    runInFrame(shown, true, { 'a.com': 'show' });
     assert.equal(shown.off, true);
     const hidden = newFrame('b.com');
-    runInFrame(hidden, true, ['a.com']);
+    runInFrame(hidden, true, { 'a.com': 'show' });
     assert.equal(hidden.off, false);
-    const globalOff = newFrame('b.com');
-    runInFrame(globalOff, false, []);
-    assert.equal(globalOff.off, true);
+    const ruleHides = newFrame('b.com');
+    runInFrame(ruleHides, false, { 'b.com': 'hide' });
+    assert.equal(ruleHides.off, false);
+    const defaultShows = newFrame('c.com');
+    runInFrame(defaultShows, false, { 'b.com': 'hide' });
+    assert.equal(defaultShows.off, true);
   });
 
   test('asks for the stylesheet only when it should hide and the marker is missing', () => {
-    assert.equal(runInFrame(newFrame('a.com', false), true, []), true);
-    assert.equal(runInFrame(newFrame('a.com', true), true, []), false);
-    assert.equal(runInFrame(newFrame('a.com', false), false, []), false);
-    assert.equal(runInFrame(newFrame('a.com', false), true, ['a.com']), false);
+    assert.equal(runInFrame(newFrame('a.com', false), true, {}), true);
+    assert.equal(runInFrame(newFrame('a.com', true), true, {}), false);
+    assert.equal(runInFrame(newFrame('a.com', false), false, {}), false);
+    assert.equal(runInFrame(newFrame('a.com', false), true, { 'a.com': 'show' }), false);
+    assert.equal(runInFrame(newFrame('a.com', false), false, { 'a.com': 'hide' }), true);
   });
 
   test('frames without a document element are left alone', () => {
     const context = vm.createContext({ document: { documentElement: null } });
-    assert.equal(vm.runInContext(`(${applyInFrame})`, context)(true, buildMatcher([]), NAMES), false);
+    assert.equal(vm.runInContext(`(${applyInFrame})`, context)(true, buildMatcher({}), NAMES), false);
   });
 
-  // The frame code carries its own copy of the matching rule; it must never drift from isWhitelisted
-  test('agrees with isWhitelisted on every host', () => {
-    const whitelist = ['example.com', 'www.site.org', '*.github.com', 'localhost', '10.0.0.1', 'bücher.de', '*.co.uk'];
+  // The frame code carries its own copy of the matching rule; it must never drift from resolveHide
+  test('agrees with resolveHide on every host', () => {
+    const rules = {
+      'example.com': 'show',
+      'www.site.org': 'show',
+      '*.github.com': 'show',
+      'gist.github.com': 'hide',
+      localhost: 'show',
+      '10.0.0.1': 'hide',
+      'bücher.de': 'show',
+      '*.co.uk': 'hide',
+    };
     const hosts = [
       'example.com',
       'www.example.com',
@@ -382,10 +554,12 @@ describe('applyInFrame', () => {
       'co.uk',
       '',
     ];
-    for (const host of hosts) {
-      const frame = newFrame(host);
-      runInFrame(frame, true, whitelist);
-      assert.equal(frame.off, isWhitelisted(host, whitelist), `host "${host}"`);
+    for (const defaultHide of [true, false]) {
+      for (const host of hosts) {
+        const frame = newFrame(host);
+        runInFrame(frame, defaultHide, rules);
+        assert.equal(frame.off, !resolveHide(host, rules, defaultHide), `host "${host}"`);
+      }
     }
   });
 });

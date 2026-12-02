@@ -3,22 +3,13 @@
         "message": "隱藏捲軸"
     },
     "extDesc": {
-        "message": "自動隱藏網頁捲軸以獲得更清爽的介面。支援白名單與快速切換。"
+        "message": "自動隱藏捲軸，讓介面更簡潔。支援依網站設定規則與快速切換。"
     },
     "restrictedNotice": {
         "message": "受限制的頁面"
     },
-    "whitelistedNotice": {
-        "message": "位於例外清單中"
-    },
     "cantAddPage": {
         "message": "無效的頁面"
-    },
-    "addCurrentHost": {
-        "message": "將此網站加入白名單"
-    },
-    "removeCurrentHost": {
-        "message": "從白名單中移除"
     },
     "reloadTab": {
         "message": "重新載入頁面"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "狀態"
     },
-    "statsExceptions": {
-        "message": "例外項"
-    },
     "statsCleaned": {
         "message": "已清理"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "已停用"
-    },
-    "statusWhitelisted": {
-        "message": "已加入白名單"
     },
     "statusRestricted": {
         "message": "受限頁面"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "深色"
     },
-    "tabWhitelist": {
-        "message": "白名單"
-    },
     "tabReport": {
         "message": "回報問題"
     },
@@ -75,10 +57,10 @@
         "message": "一般設定"
     },
     "enableHideScrollbar": {
-        "message": "啟用捲軸隱藏"
+        "message": "預設隱藏捲軸"
     },
     "enableHideScrollbarDesc": {
-        "message": "自動隱藏所有網站的捲軸（除白名單網站外）。"
+        "message": "適用於沒有規則的網站。"
     },
     "statsGroup": {
         "message": "統計數據"
@@ -96,7 +78,7 @@
         "message": "備份與還原"
     },
     "backupDesc": {
-        "message": "匯出或匯入您的 ScrollHide 設定與白名單網域。"
+        "message": "匯出或匯入 ScrollHide 設定和網站規則。"
     },
     "backupExport": {
         "message": "備份至檔案"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "重設為預設值"
     },
-    "btnApply": {
-        "message": "套用變更"
-    },
-    "btnRevert": {
-        "message": "復原"
-    },
     "btnImportAppend": {
         "message": "匯入並附加"
     },
     "btnExport": {
         "message": "匯出清單"
-    },
-    "whitelistWarning": {
-        "message": "以 ! 或 # 開頭的行將被視為註解。"
     },
     "reportDesc": {
         "message": "發現某個網站捲軸未被隱藏或遇到了 Bug？歡迎提交回報以便我們提供更好支援！"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "變更已儲存"
     },
-    "msgChangesApplied": {
-        "message": "變更已套用"
-    },
     "msgInvalidConfig": {
         "message": "設定檔無效。"
     },
@@ -171,10 +141,7 @@
         "message": "無法解析備份 JSON 檔案。"
     },
     "msgConfirmReset": {
-        "message": "確定要將所有設定與白名單重設為預設值嗎？"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "白名單 JSON 格式無效。應為網域陣列，或包含 \"whitelist\" 陣列的物件。"
+        "message": "確定要將所有設定和網站規則重設為預設值嗎？"
     },
     "msgNoValidDomains": {
         "message": "檔案中找不到有效的網域項目。"
@@ -203,30 +170,44 @@
         "message": "點擊以重設計數"
     },
     "toggleScrollbarTitle": {
-        "message": "切換隱藏捲軸"
-    },
-    "whitelistPlaceholder": {
-        "message": "! 在此輸入網域，每行一個\nexample.com\n*.youtube.com"
+        "message": "在此網站上隱藏或顯示捲軸"
     },
     "toggleScrollbarCommand": {
         "message": "切換隱藏/顯示捲軸"
     },
-    "listModeTitle": {
-        "message": "網站清單模式"
+    "tabRules": {
+        "message": "網站規則"
     },
-    "listModeDesc": {
-        "message": "選擇如何使用清單中的網站。"
+    "statsRules": {
+        "message": "網站規則"
     },
-    "listModeExclude": {
-        "message": "除清單中的網站外，全部隱藏"
+    "rulesDesc": {
+        "message": "在特定網站上隱藏或顯示捲軸。其他網站遵循「一般設定」中的預設值。以最具體的規則為準。"
     },
-    "listModeInclude": {
-        "message": "僅在清單中的網站上隱藏"
+    "ruleDomainPlaceholder": {
+        "message": "example.com 或 *.example.com"
     },
-    "notListedNotice": {
-        "message": "不在清單中"
+    "btnAddRule": {
+        "message": "新增"
     },
-    "statusNotListed": {
-        "message": "未列入"
+    "btnRemoveRule": {
+        "message": "移除規則"
+    },
+    "rulesEmpty": {
+        "message": "尚無網站規則。"
+    },
+    "msgInvalidDomain": {
+        "message": "請輸入有效的網域，例如 example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "檔案無效。應為每行一條規則（example.com hide）、網域的 JSON 陣列或設定備份。"
+    },
+    "ruleNotice": {
+        "message": "網站規則：$RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

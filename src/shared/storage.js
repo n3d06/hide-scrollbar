@@ -13,15 +13,30 @@
    * @returns {SyncState}
    */
   const normalizeSyncState = (raw) => {
-    const { LIST_MODES, THEMES } = getConstants();
+    const { THEMES } = getConstants();
     /** @type {Record<string, any>} */
     const state = raw && typeof raw === 'object' ? raw : {};
     return {
       scrollbarHidden: state.scrollbarHidden !== false,
-      whitelist: Array.isArray(state.whitelist) ? state.whitelist.filter((item) => typeof item === 'string') : [],
-      listMode: LIST_MODES.includes(state.listMode) ? state.listMode : 'exclude',
+      rules: globalThis.ScrollHideWhitelist.normalizeRules(state.rules),
       theme: THEMES.includes(state.theme) ? state.theme : 'system',
     };
+  };
+
+  /**
+   * Settings from before site rules (up to 2.17): a "whitelist" of sites that show scrollbars,
+   * and briefly a listMode 'include' where the list meant "hide only here".
+   * Null when there is nothing to convert.
+   * @param {Record<string, any>} data
+   * @returns {Partial<SyncState> | null}
+   */
+  const fromLegacy = ({ whitelist, listMode }) => {
+    if (!Array.isArray(whitelist)) return null;
+    const value = listMode === 'include' ? 'hide' : 'show';
+    const rules = globalThis.ScrollHideWhitelist.normalizeRules(
+      Object.fromEntries(whitelist.map((domain) => [domain, value])),
+    );
+    return listMode === 'include' ? { rules, scrollbarHidden: false } : { rules };
   };
 
   /**
@@ -32,15 +47,25 @@
    */
   const parseBackup = (data) => {
     if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
-    const { LIST_MODES, THEMES } = getConstants();
-    const { normalizeWhitelist } = globalThis.ScrollHideWhitelist;
+    const { THEMES } = getConstants();
     /** @type {Partial<SyncState>} */
     const next = {};
     if (typeof data.scrollbarHidden === 'boolean') next.scrollbarHidden = data.scrollbarHidden;
-    if (Array.isArray(data.whitelist)) next.whitelist = normalizeWhitelist(data.whitelist);
-    if (LIST_MODES.includes(data.listMode)) next.listMode = data.listMode;
+    if (data.rules && typeof data.rules === 'object')
+      next.rules = globalThis.ScrollHideWhitelist.normalizeRules(data.rules);
+    else Object.assign(next, fromLegacy(data));
     if (THEMES.includes(data.theme)) next.theme = data.theme;
     return next;
+  };
+
+  /** Convert stored settings from before site rules, once (no-op when "rules" exists). */
+  const migrateLegacySettings = async () => {
+    if (!hasStorage()) return;
+    const stored = await chrome.storage.sync.get(null);
+    if (stored.rules) return;
+    const converted = fromLegacy(stored);
+    // The old keys stay, so a device still on an older version keeps its list
+    if (converted) await chrome.storage.sync.set(converted);
   };
 
   const getSyncState = async () => {
@@ -81,6 +106,7 @@
     applyTheme,
     getHideCount,
     getSyncState,
+    migrateLegacySettings,
     normalizeSyncState,
     parseBackup,
     setHideCount,

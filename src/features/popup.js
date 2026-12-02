@@ -1,21 +1,19 @@
 (() => {
   const { applyI18n, getMessage } = globalThis.ScrollHideI18n;
   const { applyTheme, getHideCount, getSyncState, normalizeSyncState, setSyncValue } = globalThis.ScrollHideStorage;
-  const { describeUrl, isWhitelisted, sanitizeDomain } = globalThis.ScrollHideWhitelist;
+  const { describeUrl, matchingRule, setSiteRule } = globalThis.ScrollHideWhitelist;
 
   const { getElement: $ } = globalThis.ScrollHideDom;
   const ui = {
     toggle: $('toggleScroll', HTMLButtonElement),
     domain: $('domainDisplay'),
     status: $('statusValue'),
-    exceptions: $('exceptionsCount'),
+    rules: $('rulesCount'),
     cleaned: $('cleanedCount'),
     permissionNotice: $('permissionNotice'),
     grantPermission: $('grantPermissionBtn', HTMLButtonElement),
     restrictedNotice: $('restrictedNotice'),
-    whitelistedNotice: $('whitelistedNotice'),
-    addCurrent: $('addCurrentBtn', HTMLButtonElement),
-    addCurrentVertical: $('addCurrentVertical', SVGLineElement),
+    ruleNotice: $('ruleNotice'),
     reloadTab: $('reloadTabBtn', HTMLButtonElement),
     openSettings: $('openSettingsBtn', HTMLButtonElement),
   };
@@ -25,8 +23,6 @@
   // Status dot class -> tooltip
   const STATUS_TEXT = {
     restricted: getMessage('statusRestricted'),
-    whitelisted: getMessage('statusWhitelisted'),
-    notListed: getMessage('statusNotListed'),
     active: getMessage('statusActive'),
     disabled: getMessage('statusDisabled'),
   };
@@ -39,36 +35,29 @@
   /* ── Rendering ────────────────────────────────────────────── */
 
   const render = () => {
-    const inList = !!page.host && isWhitelisted(page.host, state.whitelist);
-    const onlyListed = state.listMode === 'include';
-    // The list keeps this page's scrollbar: listed in "except" mode, unlisted in "only" mode
-    const keptByList = onlyListed ? !inList : inList;
-    const hiding = state.scrollbarHidden && !keptByList && !page.restricted;
+    // The Hide/Show control is for this site: it sets a rule, so it needs a host
+    const canSetRule = !!page.host && !page.restricted;
+    const rule = canSetRule ? matchingRule(page.host, state.rules) : null;
+    const hiding = !page.restricted && (rule?.hide ?? state.scrollbarHidden);
 
     ui.domain.textContent = page.label || getMessage('cantAddPage');
 
     ui.toggle.classList.toggle('active', hiding);
     ui.toggle.setAttribute('aria-checked', String(hiding));
-    ui.toggle.disabled = keptByList || page.restricted;
+    ui.toggle.disabled = !canSetRule;
 
     let status = 'disabled';
     if (page.restricted) status = 'restricted';
-    else if (keptByList) status = onlyListed ? 'notListed' : 'whitelisted';
     else if (hiding && page.label) status = 'active';
     ui.status.className = `status-dot ${status}`;
     ui.status.title = STATUS_TEXT[status];
 
-    ui.exceptions.textContent = String(state.whitelist.length);
+    ui.rules.textContent = String(Object.keys(state.rules).length);
 
     ui.restrictedNotice.classList.toggle('visible', page.restricted);
-    ui.whitelistedNotice.textContent = getMessage(onlyListed ? 'notListedNotice' : 'whitelistedNotice');
-    ui.whitelistedNotice.classList.toggle('visible', keptByList && !page.restricted);
-
-    const addLabel = inList ? getMessage('removeCurrentHost') : getMessage('addCurrentHost');
-    ui.addCurrent.disabled = page.restricted || !page.host;
-    ui.addCurrent.title = addLabel;
-    ui.addCurrent.setAttribute('aria-label', addLabel);
-    ui.addCurrentVertical.style.display = inList ? 'none' : ''; // "+" becomes "−"
+    // Which rule decides this site (it may be a wildcard such as *.google.com)
+    ui.ruleNotice.textContent = rule ? getMessage('ruleNotice', [rule.key]) : '';
+    ui.ruleNotice.classList.toggle('visible', !!rule);
 
     ui.reloadTab.disabled = page.restricted;
   };
@@ -96,18 +85,9 @@
     // Segmented control: clicking the side that is already selected does nothing
     const segment = e.target instanceof Element ? e.target.closest('[data-value]') : null;
     const isHideSegment = segment?.getAttribute('data-value') === 'hide';
-    if (segment && isHideSegment === ui.toggle.classList.contains('active')) return;
-    save({ scrollbarHidden: !state.scrollbarHidden });
-  });
-
-  ui.addCurrent.addEventListener('click', () => {
-    if (!page.host || page.restricted) return;
-    if (isWhitelisted(page.host, state.whitelist)) {
-      // Remove every rule that matches the host (exact, www alias or *.wildcard)
-      save({ whitelist: state.whitelist.filter((rule) => !isWhitelisted(page.host, [rule])) });
-    } else {
-      save({ whitelist: [...state.whitelist, sanitizeDomain(page.host)].sort() });
-    }
+    const hiding = ui.toggle.classList.contains('active');
+    if (!page.host || page.restricted || (segment && isHideSegment === hiding)) return;
+    save({ rules: setSiteRule(state.rules, page.host, !hiding, state.scrollbarHidden) });
   });
 
   ui.reloadTab.addEventListener('click', async () => {

@@ -3,22 +3,13 @@
         "message": "Schuifbalk Verbergen"
     },
     "extDesc": {
-        "message": "Verbergt automatisch scrollbar voor een schone interface. Ondersteunt whitelist."
+        "message": "Verbergt schuifbalken automatisch voor een strakkere interface. Ondersteunt regels per site en snel schakelen."
     },
     "restrictedNotice": {
         "message": "Beperkte pagina"
     },
-    "whitelistedNotice": {
-        "message": "In uitzonderingenlijst"
-    },
     "cantAddPage": {
         "message": "Ongeldige pagina"
-    },
-    "addCurrentHost": {
-        "message": "Site aan whitelist toevoegen"
-    },
-    "removeCurrentHost": {
-        "message": "Site uit whitelist verwijderen"
     },
     "reloadTab": {
         "message": "Pagina vernieuwen"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "Status"
     },
-    "statsExceptions": {
-        "message": "Uitzonderingen"
-    },
     "statsCleaned": {
         "message": "Verborgen"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "Uitgeschakeld"
-    },
-    "statusWhitelisted": {
-        "message": "Whitelist"
     },
     "statusRestricted": {
         "message": "Beperkt"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "Donker"
     },
-    "tabWhitelist": {
-        "message": "Uitzonderingenlijst"
-    },
     "tabReport": {
         "message": "Melden"
     },
@@ -75,10 +57,10 @@
         "message": "Algemene instellingen"
     },
     "enableHideScrollbar": {
-        "message": "Scrollbalken verbergen inschakelen"
+        "message": "Schuifbalken standaard verbergen"
     },
     "enableHideScrollbarDesc": {
-        "message": "Verberg scrollbalken automatisch op alle websites, tenzij ze op de uitzonderingenlijst staan."
+        "message": "Geldt voor sites zonder eigen regel."
     },
     "statsGroup": {
         "message": "Statistieken"
@@ -96,7 +78,7 @@
         "message": "Back-up en herstel"
     },
     "backupDesc": {
-        "message": "Exporteer of importeer je ScrollHide-configuratie en de domeinen van de uitzonderingenlijst."
+        "message": "Exporteer of importeer je ScrollHide-configuratie en siteregels."
     },
     "backupExport": {
         "message": "Back-up naar bestand"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "Standaardinstellingen herstellen"
     },
-    "btnApply": {
-        "message": "Wijzigingen toepassen"
-    },
-    "btnRevert": {
-        "message": "Ongedaan maken"
-    },
     "btnImportAppend": {
         "message": "Importeren en toevoegen"
     },
     "btnExport": {
         "message": "Exporteren"
-    },
-    "whitelistWarning": {
-        "message": "Regels die beginnen met ! of # worden als opmerkingen behandeld."
     },
     "reportDesc": {
         "message": "Een website gevonden waar scrollbalken nog zichtbaar zijn, of een bug tegengekomen? Dien een melding in, zodat we ondersteuning kunnen toevoegen en de compatibiliteit verbeteren!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "Wijzigingen opgeslagen"
     },
-    "msgChangesApplied": {
-        "message": "Wijzigingen toegepast"
-    },
     "msgInvalidConfig": {
         "message": "Ongeldig configuratiebestand."
     },
@@ -171,10 +141,7 @@
         "message": "Kan het JSON-back-upbestand niet verwerken."
     },
     "msgConfirmReset": {
-        "message": "Weet je zeker dat je alle instellingen en de uitzonderingenlijst wilt terugzetten naar de standaardwaarden?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "Ongeldig JSON-formaat voor de uitzonderingenlijst. Verwacht een array van domeinen of een object met een \"whitelist\"-array."
+        "message": "Weet je zeker dat je alle instellingen en siteregels wilt terugzetten naar de standaard?"
     },
     "msgNoValidDomains": {
         "message": "Geen geldige domeinen gevonden in het bestand."
@@ -203,30 +170,44 @@
         "message": "Klik om de teller te resetten"
     },
     "toggleScrollbarTitle": {
-        "message": "Scrollbalk verbergen aan/uit"
-    },
-    "whitelistPlaceholder": {
-        "message": "! Voer hier domeinen in, één per regel\nexample.com\n*.youtube.com"
+        "message": "Schuifbalken op deze site verbergen of tonen"
     },
     "toggleScrollbarCommand": {
         "message": "Scrollbalk verbergen/tonen"
     },
-    "listModeTitle": {
-        "message": "Modus van sitelijst"
+    "tabRules": {
+        "message": "Siteregels"
     },
-    "listModeDesc": {
-        "message": "Kies hoe de sites in de lijst worden gebruikt."
+    "statsRules": {
+        "message": "Siteregels"
     },
-    "listModeExclude": {
-        "message": "Overal verbergen behalve op sites in de lijst"
+    "rulesDesc": {
+        "message": "Verberg of toon schuifbalken op specifieke sites. Andere sites volgen de standaard in ‘Algemene instellingen’. De meest specifieke regel geldt."
     },
-    "listModeInclude": {
-        "message": "Alleen verbergen op sites in de lijst"
+    "ruleDomainPlaceholder": {
+        "message": "example.com of *.example.com"
     },
-    "notListedNotice": {
-        "message": "Niet in de lijst"
+    "btnAddRule": {
+        "message": "Toevoegen"
     },
-    "statusNotListed": {
-        "message": "Niet vermeld"
+    "btnRemoveRule": {
+        "message": "Regel verwijderen"
+    },
+    "rulesEmpty": {
+        "message": "Nog geen siteregels."
+    },
+    "msgInvalidDomain": {
+        "message": "Voer een geldig domein in, bijvoorbeeld example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "Ongeldig bestand. Verwacht: één regel per lijn (example.com hide), een JSON-array met domeinen of een back-up van de instellingen."
+    },
+    "ruleNotice": {
+        "message": "Siteregel: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

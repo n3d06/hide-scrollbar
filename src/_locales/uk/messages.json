@@ -3,22 +3,13 @@
         "message": "Приховати смугу прокрутки"
     },
     "extDesc": {
-        "message": "Приховує смуги прокручування. Підтримка списку."
+        "message": "Автоматично приховує смуги прокручування для чистішого інтерфейсу. Підтримує правила для окремих сайтів і швидке перемикання."
     },
     "restrictedNotice": {
         "message": "Обмежена сторінка"
     },
-    "whitelistedNotice": {
-        "message": "У списку винятків"
-    },
     "cantAddPage": {
         "message": "Недійсна сторінка"
-    },
-    "addCurrentHost": {
-        "message": "Додати сайт до білого списку"
-    },
-    "removeCurrentHost": {
-        "message": "Видалити сайт із білого списку"
     },
     "reloadTab": {
         "message": "Перезавантажити сторінку"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "Статус"
     },
-    "statsExceptions": {
-        "message": "Винятки"
-    },
     "statsCleaned": {
         "message": "Приховано"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "Вимкнено"
-    },
-    "statusWhitelisted": {
-        "message": "Виняток"
     },
     "statusRestricted": {
         "message": "Обмежено"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "Темна"
     },
-    "tabWhitelist": {
-        "message": "Список винятків"
-    },
     "tabReport": {
         "message": "Повідомити"
     },
@@ -75,10 +57,10 @@
         "message": "Загальні налаштування"
     },
     "enableHideScrollbar": {
-        "message": "Увімкнути приховування смуг прокручування"
+        "message": "Приховувати смуги прокручування за замовчуванням"
     },
     "enableHideScrollbarDesc": {
-        "message": "Автоматично приховувати смуги прокручування на всіх сайтах, якщо їх немає у списку винятків."
+        "message": "Діє для сайтів без власного правила."
     },
     "statsGroup": {
         "message": "Статистика"
@@ -96,7 +78,7 @@
         "message": "Резервне копіювання та відновлення"
     },
     "backupDesc": {
-        "message": "Експортуйте або імпортуйте конфігурацію ScrollHide та домени зі списку винятків."
+        "message": "Експорт або імпорт конфігурації ScrollHide і правил для сайтів."
     },
     "backupExport": {
         "message": "Зберегти в файл"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "Скинути до стандартних"
     },
-    "btnApply": {
-        "message": "Застосувати зміни"
-    },
-    "btnRevert": {
-        "message": "Скасувати"
-    },
     "btnImportAppend": {
         "message": "Імпортувати та додати"
     },
     "btnExport": {
         "message": "Експортувати"
-    },
-    "whitelistWarning": {
-        "message": "Рядки, що починаються з ! або #, вважаються коментарями."
     },
     "reportDesc": {
         "message": "Знайшли сайт, де смуги прокручування досі видно, або натрапили на помилку? Надішліть звіт, щоб ми додали підтримку та покращили сумісність!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "Зміни збережено"
     },
-    "msgChangesApplied": {
-        "message": "Зміни застосовано"
-    },
     "msgInvalidConfig": {
         "message": "Недійсний файл конфігурації."
     },
@@ -171,10 +141,7 @@
         "message": "Не вдалося обробити JSON-файл резервної копії."
     },
     "msgConfirmReset": {
-        "message": "Ви впевнені, що хочете скинути всі налаштування та список винятків до стандартних?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "Недійсний формат JSON списку винятків. Очікується масив доменів або об'єкт із масивом \"whitelist\"."
+        "message": "Ви впевнені, що хочете скинути всі налаштування й правила для сайтів?"
     },
     "msgNoValidDomains": {
         "message": "У файлі не знайдено дійсних доменів."
@@ -203,30 +170,44 @@
         "message": "Натисніть, щоб скинути лічильник"
     },
     "toggleScrollbarTitle": {
-        "message": "Перемкнути приховування смуги прокручування"
-    },
-    "whitelistPlaceholder": {
-        "message": "! Введіть домени, по одному в рядку\nexample.com\n*.youtube.com"
+        "message": "Приховати або показати смуги прокручування на цьому сайті"
     },
     "toggleScrollbarCommand": {
         "message": "Приховати/показати смугу прокручування"
     },
-    "listModeTitle": {
-        "message": "Режим списку сайтів"
+    "tabRules": {
+        "message": "Правила для сайтів"
     },
-    "listModeDesc": {
-        "message": "Виберіть, як використовувати сайти зі списку."
+    "statsRules": {
+        "message": "Правила сайтів"
     },
-    "listModeExclude": {
-        "message": "Приховувати всюди, крім сайтів зі списку"
+    "rulesDesc": {
+        "message": "Приховуйте або показуйте смуги прокручування на окремих сайтах. Інші сайти дотримуються типового значення в розділі «Загальні налаштування». Діє найточніше правило."
     },
-    "listModeInclude": {
-        "message": "Приховувати лише на сайтах зі списку"
+    "ruleDomainPlaceholder": {
+        "message": "example.com або *.example.com"
     },
-    "notListedNotice": {
-        "message": "Немає в списку"
+    "btnAddRule": {
+        "message": "Додати"
     },
-    "statusNotListed": {
-        "message": "Не в списку"
+    "btnRemoveRule": {
+        "message": "Видалити правило"
+    },
+    "rulesEmpty": {
+        "message": "Правил для сайтів ще немає."
+    },
+    "msgInvalidDomain": {
+        "message": "Введіть коректний домен, наприклад example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "Неправильний файл. Очікується одне правило на рядок (example.com hide), JSON-масив доменів або резервна копія налаштувань."
+    },
+    "ruleNotice": {
+        "message": "Правило сайту: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

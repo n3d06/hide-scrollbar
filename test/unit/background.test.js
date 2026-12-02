@@ -36,7 +36,7 @@ const frameOf = (chrome, tabId, frameId) =>
 
 describe('install', () => {
   test('registers the stylesheet for new page loads', async () => {
-    const chrome = await start({ sync: { whitelist: ['shop.com'] } });
+    const chrome = await start({ sync: { rules: { 'shop.com': 'show' } } });
     assert.deepEqual(chrome.registered.get(SCRIPT_ID), {
       id: SCRIPT_ID,
       matches: ['<all_urls>'],
@@ -67,7 +67,7 @@ describe('install', () => {
   });
 
   test('sets the default icon and one icon per tab', async () => {
-    const chrome = await start({ sync: { whitelist: ['shop.com'] } });
+    const chrome = await start({ sync: { rules: { 'shop.com': 'show' } } });
     const byTab = Object.fromEntries(tabIconCalls(chrome).map((c) => [c.tabId, isActiveIcon(c)]));
     assert.deepEqual(byTab, { 1: true, 2: false, 3: false, 4: true });
     assert.equal(chrome.calls.setIcon.filter((c) => c.tabId === undefined).length, 1);
@@ -116,11 +116,11 @@ describe('turning hiding off and on', () => {
   });
 });
 
-describe('whitelist changes', () => {
+describe('site rule changes', () => {
   test('updates the registered exclusions in place', async () => {
     const chrome = await start();
     reset(chrome);
-    await setSync(chrome, { whitelist: ['video.com'] });
+    await setSync(chrome, { rules: { 'video.com': 'show' } });
     assert.deepEqual(chrome.calls.update, [
       {
         id: SCRIPT_ID,
@@ -135,19 +135,19 @@ describe('whitelist changes', () => {
   test('an embedded frame follows its own site rule, without restyling anything', async () => {
     const chrome = await start();
     reset(chrome);
-    await setSync(chrome, { whitelist: ['video.com'] });
+    await setSync(chrome, { rules: { 'video.com': 'show' } });
     assert.equal(frameOf(chrome, 1, 5).off, true); // video.com iframe shows its scrollbar
     assert.equal(frameOf(chrome, 1, 0).off, false); // news.com page still hides
     assert.equal(chrome.calls.insertCSS.length, 0);
   });
 
-  test('removing a site that loaded while whitelisted inserts the stylesheet there only', async () => {
+  test('removing a "show" rule inserts the stylesheet only where it is missing', async () => {
     const tabs = makeTabs();
     tabs[1].frames[0].hasCss = false; // shop.com loaded while excluded
-    const chrome = await start({ tabs, sync: { whitelist: ['shop.com'] } });
+    const chrome = await start({ tabs, sync: { rules: { 'shop.com': 'show' } } });
     assert.equal(frameOf(chrome, 2, 0).off, true);
     reset(chrome);
-    await setSync(chrome, { whitelist: [] });
+    await setSync(chrome, { rules: {} });
     assert.deepEqual(
       chrome.calls.insertCSS.map((c) => c.target),
       [{ tabId: 2, frameIds: [0] }],
@@ -158,7 +158,7 @@ describe('whitelist changes', () => {
   test('only tabs whose icon changes get a new icon', async () => {
     const chrome = await start();
     reset(chrome);
-    await setSync(chrome, { whitelist: ['shop.com'] });
+    await setSync(chrome, { rules: { 'shop.com': 'show' } });
     assert.deepEqual(
       tabIconCalls(chrome).map((c) => [c.tabId, isActiveIcon(c)]),
       [[2, false]],
@@ -174,47 +174,75 @@ describe('whitelist changes', () => {
   });
 });
 
-describe('"only listed sites" mode', () => {
-  test('registers the stylesheet for listed sites only', async () => {
-    const chrome = await start({ sync: { listMode: 'include', whitelist: ['shop.com'] } });
-    const script = chrome.registered.get(SCRIPT_ID);
+describe('"hide" rules', () => {
+  const HIDE_SHOP = { 'shop.com': 'hide' };
+
+  test('default show: only the sites with a "hide" rule get the stylesheet', async () => {
+    const chrome = await start({ sync: { scrollbarHidden: false, rules: HIDE_SHOP } });
+    assert.equal(chrome.registered.has(SCRIPT_ID), false);
+    const script = chrome.registered.get(`${SCRIPT_ID}-1`);
     assert.deepEqual(script.matches, ['*://shop.com/*', '*://www.shop.com/*']);
     assert.deepEqual(script.excludeMatches, []);
+    assert.equal(script.persistAcrossSessions, true);
   });
 
-  test('open tabs: hides on listed sites, shows elsewhere (an iframe follows its own site)', async () => {
-    const chrome = await start({ sync: { listMode: 'include', whitelist: ['shop.com', 'video.com'] } });
+  test('open tabs: hides on ruled sites, shows elsewhere (an iframe follows its own site)', async () => {
+    const chrome = await start({ sync: { scrollbarHidden: false, rules: { ...HIDE_SHOP, 'video.com': 'hide' } } });
     assert.equal(frameOf(chrome, 2, 0).off, false); // shop.com hides
     assert.equal(frameOf(chrome, 1, 0).off, true); // news.com shows
     assert.equal(frameOf(chrome, 1, 5).off, false); // video.com iframe hides
   });
 
-  test('an empty list hides nowhere (no registration)', async () => {
-    const chrome = await start({ sync: { listMode: 'include' } });
-    assert.equal(chrome.registered.has(SCRIPT_ID), false);
-    assert.equal(frameOf(chrome, 2, 0).off, true);
+  test('a "show" rule nested in a "hide" rule gets its own exclusion', async () => {
+    const rules = { '*.shop.com': 'hide', 'help.shop.com': 'show' };
+    const chrome = await start({ sync: { scrollbarHidden: false, rules } });
+    assert.deepEqual(chrome.registered.get(`${SCRIPT_ID}-1`).excludeMatches, [
+      '*://help.shop.com/*',
+      '*://www.help.shop.com/*',
+    ]);
   });
 
-  test('switching mode updates the registration in place', async () => {
-    const chrome = await start({ sync: { whitelist: ['shop.com'] } });
+  test('turning the default off keeps "hide" rules and drops the default registration', async () => {
+    const chrome = await start({ sync: { rules: HIDE_SHOP } });
+    assert.deepEqual([...chrome.registered.keys()].sort(), [SCRIPT_ID, `${SCRIPT_ID}-1`]);
     reset(chrome);
-    await setSync(chrome, { listMode: 'include' });
-    assert.deepEqual(chrome.calls.update, [
-      {
-        id: SCRIPT_ID,
-        css: ['assets/styles/hide-scrollbar.css'],
-        matches: ['*://shop.com/*', '*://www.shop.com/*'],
-        excludeMatches: [],
-      },
-    ]);
+    await setSync(chrome, { scrollbarHidden: false });
+    assert.deepEqual([...chrome.registered.keys()], [`${SCRIPT_ID}-1`]);
+    assert.deepEqual(
+      chrome.calls.unregister.map((ids) => [...ids]),
+      [[SCRIPT_ID]],
+    );
     assert.deepEqual(
       tabIconCalls(chrome).map((c) => [c.tabId, isActiveIcon(c)]),
       [
         [1, false],
-        [2, true],
         [4, false],
       ],
     );
+  });
+
+  test('removing the last "hide" rule unregisters its group', async () => {
+    const chrome = await start({ sync: { scrollbarHidden: false, rules: HIDE_SHOP } });
+    reset(chrome);
+    await setSync(chrome, { rules: {} });
+    assert.equal(chrome.registered.size, 0);
+    assert.equal(frameOf(chrome, 2, 0).off, true);
+  });
+});
+
+describe('settings from before site rules', () => {
+  test('an update turns the whitelist into "show" rules before registering', async () => {
+    const chrome = await start({ sync: { whitelist: ['shop.com'] } });
+    assert.deepEqual(chrome.storage.sync.data.rules, { 'shop.com': 'show' });
+    assert.deepEqual(chrome.registered.get(SCRIPT_ID).excludeMatches, ['*://shop.com/*', '*://www.shop.com/*']);
+    assert.equal(frameOf(chrome, 2, 0).off, true);
+  });
+
+  test('listMode "include" becomes "hide" rules', async () => {
+    const chrome = await start({ sync: { whitelist: ['shop.com'], listMode: 'include' } });
+    assert.equal(chrome.storage.sync.data.scrollbarHidden, false);
+    assert.equal(frameOf(chrome, 2, 0).off, false); // shop.com hides
+    assert.equal(frameOf(chrome, 1, 0).off, true); // news.com shows
   });
 });
 
@@ -246,10 +274,10 @@ describe('tab events', () => {
   });
 
   test('counts finished page loads where scrollbars are hidden', async () => {
-    const chrome = await start({ sync: { whitelist: ['shop.com'] }, local: { hideCount: 3 } });
+    const chrome = await start({ sync: { rules: { 'shop.com': 'show' } }, local: { hideCount: 3 } });
     const complete = (url) => chrome.tabs.onUpdated.fire(1, { status: 'complete' }, { id: 1, url });
     await complete('https://news.com/');
-    await complete('https://shop.com/'); // whitelisted
+    await complete('https://shop.com/'); // "show" rule
     await complete('chrome://newtab/'); // restricted
     await chrome.tabs.onUpdated.fire(1, { title: 'x' }, { id: 1, url: 'https://news.com/' }); // not a load
     await complete('https://news.com/2');
@@ -260,7 +288,7 @@ describe('tab events', () => {
 
 describe('browser restart and site access', () => {
   test('startup keeps the registration in line with stored settings', async () => {
-    const chrome = createFakeChrome({ sync: { whitelist: ['a.com'] }, tabs: makeTabs() });
+    const chrome = createFakeChrome({ sync: { rules: { 'a.com': 'show' } }, tabs: makeTabs() });
     chrome.registered.set(SCRIPT_ID, { id: SCRIPT_ID, excludeMatches: [] }); // persisted from last session
     loadExtension(chrome, BACKGROUND);
     await chrome.runtime.onStartup.fire();
@@ -312,7 +340,7 @@ describe('toolbar icon decoding', () => {
   test('decodes each icon file once and passes pixels to setIcon', async () => {
     const { counts, globals } = decodingGlobals();
     const chrome = await start({ globals });
-    await setSync(chrome, { whitelist: ['shop.com'] });
+    await setSync(chrome, { rules: { 'shop.com': 'show' } });
     await setSync(chrome, { scrollbarHidden: false });
     await setSync(chrome, { scrollbarHidden: true });
     assert.equal(counts.fetch, 8, '4 sizes x 2 icon sets, however many updates');

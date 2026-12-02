@@ -3,22 +3,13 @@
         "message": "隐藏滚动条"
     },
     "extDesc": {
-        "message": "自动隐藏网页滚动条以获得更清爽的界面。支持白名单和快捷开关。"
+        "message": "自动隐藏滚动条，让界面更简洁。支持按网站设置规则和快速切换。"
     },
     "restrictedNotice": {
         "message": "受限制的页面"
     },
-    "whitelistedNotice": {
-        "message": "位于例外名单中"
-    },
     "cantAddPage": {
         "message": "无效的页面"
-    },
-    "addCurrentHost": {
-        "message": "将此网站加入白名单"
-    },
-    "removeCurrentHost": {
-        "message": "从白名单中移除"
     },
     "reloadTab": {
         "message": "重新加载页面"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "状态"
     },
-    "statsExceptions": {
-        "message": "例外项"
-    },
     "statsCleaned": {
         "message": "已清理"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "已禁用"
-    },
-    "statusWhitelisted": {
-        "message": "已加入白名单"
     },
     "statusRestricted": {
         "message": "受限页面"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "深色"
     },
-    "tabWhitelist": {
-        "message": "白名单"
-    },
     "tabReport": {
         "message": "反馈报告"
     },
@@ -75,10 +57,10 @@
         "message": "常规设置"
     },
     "enableHideScrollbar": {
-        "message": "启用滚动条隐藏"
+        "message": "默认隐藏滚动条"
     },
     "enableHideScrollbarDesc": {
-        "message": "自动隐藏所有网站的滚动条（除白名单网站外）。"
+        "message": "适用于没有规则的网站。"
     },
     "statsGroup": {
         "message": "统计数据"
@@ -96,7 +78,7 @@
         "message": "备份与恢复"
     },
     "backupDesc": {
-        "message": "导出或导入您的 ScrollHide 配置与白名单域名。"
+        "message": "导出或导入 ScrollHide 配置和网站规则。"
     },
     "backupExport": {
         "message": "备份到文件"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "恢复默认设置"
     },
-    "btnApply": {
-        "message": "应用更改"
-    },
-    "btnRevert": {
-        "message": "撤销"
-    },
     "btnImportAppend": {
         "message": "导入并追加"
     },
     "btnExport": {
         "message": "导出列表"
-    },
-    "whitelistWarning": {
-        "message": "以 ! 或 # 开头的行将被视为注释。"
     },
     "reportDesc": {
         "message": "发现某个网站滚动条未被隐藏或遇到了 Bug？欢迎提交报告以便我们提供更好支持！"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "更改已保存"
     },
-    "msgChangesApplied": {
-        "message": "更改已应用"
-    },
     "msgInvalidConfig": {
         "message": "配置文件无效。"
     },
@@ -171,10 +141,7 @@
         "message": "无法解析备份 JSON 文件。"
     },
     "msgConfirmReset": {
-        "message": "确定要将所有设置和白名单重置为默认值吗？"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "白名单 JSON 格式无效。应为域名数组，或包含 \"whitelist\" 数组的对象。"
+        "message": "确定要将所有设置和网站规则重置为默认值吗？"
     },
     "msgNoValidDomains": {
         "message": "文件中未找到有效的域名条目。"
@@ -203,30 +170,44 @@
         "message": "点击重置计数"
     },
     "toggleScrollbarTitle": {
-        "message": "切换隐藏滚动条"
-    },
-    "whitelistPlaceholder": {
-        "message": "! 在此输入域名，每行一个\nexample.com\n*.youtube.com"
+        "message": "在此网站上隐藏或显示滚动条"
     },
     "toggleScrollbarCommand": {
         "message": "切换隐藏/显示滚动条"
     },
-    "listModeTitle": {
-        "message": "网站列表模式"
+    "tabRules": {
+        "message": "网站规则"
     },
-    "listModeDesc": {
-        "message": "选择如何使用列表中的网站。"
+    "statsRules": {
+        "message": "网站规则"
     },
-    "listModeExclude": {
-        "message": "除列表中的网站外，全部隐藏"
+    "rulesDesc": {
+        "message": "在特定网站上隐藏或显示滚动条。其他网站遵循“常规设置”中的默认设置。以最具体的规则为准。"
     },
-    "listModeInclude": {
-        "message": "仅在列表中的网站上隐藏"
+    "ruleDomainPlaceholder": {
+        "message": "example.com 或 *.example.com"
     },
-    "notListedNotice": {
-        "message": "不在列表中"
+    "btnAddRule": {
+        "message": "添加"
     },
-    "statusNotListed": {
-        "message": "未列入"
+    "btnRemoveRule": {
+        "message": "删除规则"
+    },
+    "rulesEmpty": {
+        "message": "还没有网站规则。"
+    },
+    "msgInvalidDomain": {
+        "message": "请输入有效的域名，例如 example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "文件无效。应为每行一条规则（example.com hide）、域名的 JSON 数组或设置备份。"
+    },
+    "ruleNotice": {
+        "message": "网站规则：$RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

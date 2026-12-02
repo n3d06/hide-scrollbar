@@ -3,22 +3,13 @@
         "message": "Kaydırma Çubuğunu Gizle"
     },
     "extDesc": {
-        "message": "Kaydırma çubuklarını otomatik gizler. İstisna listesi ve geçişi destekler."
+        "message": "Daha temiz bir arayüz için kaydırma çubuklarını otomatik olarak gizler. Site bazlı kuralları ve hızlı geçişi destekler."
     },
     "restrictedNotice": {
         "message": "Kısıtlanmış sayfa"
     },
-    "whitelistedNotice": {
-        "message": "İstisna listesinde"
-    },
     "cantAddPage": {
         "message": "Geçersiz sayfa"
-    },
-    "addCurrentHost": {
-        "message": "Siteyi beyaz listeye ekle"
-    },
-    "removeCurrentHost": {
-        "message": "Siteyi beyaz listeden kaldır"
     },
     "reloadTab": {
         "message": "Sayfayı yenile"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "Durum"
     },
-    "statsExceptions": {
-        "message": "İstisnalar"
-    },
     "statsCleaned": {
         "message": "Gizlenen"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "Devre dışı"
-    },
-    "statusWhitelisted": {
-        "message": "İstisna"
     },
     "statusRestricted": {
         "message": "Kısıtlı"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "Koyu"
     },
-    "tabWhitelist": {
-        "message": "İstisna listesi"
-    },
     "tabReport": {
         "message": "Bildir"
     },
@@ -75,10 +57,10 @@
         "message": "Genel ayarlar"
     },
     "enableHideScrollbar": {
-        "message": "Kaydırma çubuğu gizlemeyi etkinleştir"
+        "message": "Kaydırma çubuklarını varsayılan olarak gizle"
     },
     "enableHideScrollbarDesc": {
-        "message": "İstisna listesinde olmayan tüm sitelerde kaydırma çubuklarını otomatik olarak gizle."
+        "message": "Kuralı olmayan siteler için geçerlidir."
     },
     "statsGroup": {
         "message": "İstatistikler"
@@ -96,7 +78,7 @@
         "message": "Yedekle ve geri yükle"
     },
     "backupDesc": {
-        "message": "ScrollHide yapılandırmanızı ve istisna listesi alan adlarını dışa veya içe aktarın."
+        "message": "ScrollHide yapılandırmanızı ve site kurallarınızı dışa veya içe aktarın."
     },
     "backupExport": {
         "message": "Dosyaya yedekle"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "Varsayılanlara sıfırla"
     },
-    "btnApply": {
-        "message": "Değişiklikleri uygula"
-    },
-    "btnRevert": {
-        "message": "Geri al"
-    },
     "btnImportAppend": {
         "message": "İçe aktar ve ekle"
     },
     "btnExport": {
         "message": "Dışa aktar"
-    },
-    "whitelistWarning": {
-        "message": "! veya # ile başlayan satırlar yorum olarak değerlendirilir."
     },
     "reportDesc": {
         "message": "Kaydırma çubuklarının hâlâ göründüğü bir site mi buldunuz ya da bir hatayla mı karşılaştınız? Destek ekleyip uyumluluğu iyileştirebilmemiz için bir bildirim gönderin!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "Değişiklikler kaydedildi"
     },
-    "msgChangesApplied": {
-        "message": "Değişiklikler uygulandı"
-    },
     "msgInvalidConfig": {
         "message": "Geçersiz yapılandırma dosyası."
     },
@@ -171,10 +141,7 @@
         "message": "Yedek JSON dosyası ayrıştırılamadı."
     },
     "msgConfirmReset": {
-        "message": "Tüm ayarları ve istisna listesini varsayılana sıfırlamak istediğinizden emin misiniz?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "Geçersiz istisna listesi JSON biçimi. Alan adlarından oluşan bir dizi veya \"whitelist\" dizisi içeren bir nesne bekleniyor."
+        "message": "Tüm ayarları ve site kurallarını varsayılana sıfırlamak istediğinizden emin misiniz?"
     },
     "msgNoValidDomains": {
         "message": "Dosyada geçerli alan adı girdisi bulunamadı."
@@ -203,30 +170,44 @@
         "message": "Sayacı sıfırlamak için tıklayın"
     },
     "toggleScrollbarTitle": {
-        "message": "Kaydırma çubuğunu gizlemeyi aç/kapat"
-    },
-    "whitelistPlaceholder": {
-        "message": "! Alan adlarını buraya girin, her satıra bir tane\nexample.com\n*.youtube.com"
+        "message": "Bu sitede kaydırma çubuklarını gizle veya göster"
     },
     "toggleScrollbarCommand": {
         "message": "Kaydırma çubuğunu gizle/göster"
     },
-    "listModeTitle": {
-        "message": "Site listesi modu"
+    "tabRules": {
+        "message": "Site kuralları"
     },
-    "listModeDesc": {
-        "message": "Listedeki sitelerin nasıl kullanılacağını seçin."
+    "statsRules": {
+        "message": "Site kuralları"
     },
-    "listModeExclude": {
-        "message": "Listedeki siteler dışında her yerde gizle"
+    "rulesDesc": {
+        "message": "Belirli sitelerde kaydırma çubuklarını gizleyin veya gösterin. Diğer siteler \"Genel ayarlar\" bölümündeki varsayılanı izler. En belirgin kural geçerlidir."
     },
-    "listModeInclude": {
-        "message": "Yalnızca listedeki sitelerde gizle"
+    "ruleDomainPlaceholder": {
+        "message": "example.com veya *.example.com"
     },
-    "notListedNotice": {
-        "message": "Listede değil"
+    "btnAddRule": {
+        "message": "Ekle"
     },
-    "statusNotListed": {
-        "message": "Liste dışı"
+    "btnRemoveRule": {
+        "message": "Kuralı kaldır"
+    },
+    "rulesEmpty": {
+        "message": "Henüz site kuralı yok."
+    },
+    "msgInvalidDomain": {
+        "message": "Geçerli bir alan adı girin, ör. example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "Geçersiz dosya. Satır başına bir kural (example.com hide), alan adlarından oluşan bir JSON dizisi veya ayar yedeği bekleniyordu."
+    },
+    "ruleNotice": {
+        "message": "Site kuralı: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

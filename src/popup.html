@@ -19,8 +19,8 @@
         class="segmented active"
         role="switch"
         aria-checked="true"
-        title="Toggle hiding scrollbar"
-        aria-label="Toggle hiding scrollbar"
+        title="Hide or show scrollbars on this site"
+        aria-label="Hide or show scrollbars on this site"
         data-i18n-title="toggleScrollbarTitle"
         data-i18n-aria-label="toggleScrollbarTitle"
       >
@@ -35,8 +35,8 @@
         <span id="statusValue" class="status-dot active" title="Status" data-i18n-title="statsStatus"></span>
       </li>
       <li class="stat-row">
-        <span class="stat-label" data-i18n="statsExceptions">Exceptions</span>
-        <span id="exceptionsCount" class="stat-val">0</span>
+        <span class="stat-label" data-i18n="statsRules">Site rules</span>
+        <span id="rulesCount" class="stat-val">0</span>
       </li>
       <li class="stat-row">
         <span class="stat-label" data-i18n="statsCleaned">Cleaned</span>
@@ -49,38 +49,13 @@
       <button id="grantPermissionBtn" class="notice-btn" data-i18n="grantPermission">Allow</button>
     </div>
 
+    <div id="ruleNotice" class="rule-notice" role="status"></div>
+
     <div id="restrictedNotice" class="restricted-notice" data-i18n="restrictedNotice">
       Extension can't work on this page
     </div>
 
-    <div id="whitelistedNotice" class="whitelisted-notice" data-i18n="whitelistedNotice">
-      This site is in the exception list
-    </div>
-
     <footer class="toolbar">
-      <button
-        id="addCurrentBtn"
-        class="tool-btn"
-        title="Add site to whitelist"
-        aria-label="Add site to whitelist"
-        data-i18n-aria-label="addCurrentHost"
-        data-i18n-title="addCurrentHost"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <line id="addCurrentVertical" x1="12" y1="5" x2="12" y2="19"></line>
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-        </svg>
-      </button>
       <button
         id="reloadTabBtn"
         class="tool-btn"

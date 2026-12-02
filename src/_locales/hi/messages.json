@@ -3,22 +3,13 @@
         "message": "स्क्रॉलबार छुपाएं"
     },
     "extDesc": {
-        "message": "साफ इंटरफ़ेस के लिए स्क्रॉलबार को स्वचालित रूप से छुपाएं। व्हाइटलिस्ट और टॉगल का समर्थन करता है।"
+        "message": "साफ़ इंटरफ़ेस के लिए स्क्रॉलबार अपने-आप छिपाता है। हर साइट के लिए नियम और त्वरित टॉगल का समर्थन करता है।"
     },
     "restrictedNotice": {
         "message": "प्रतिबंधित पृष्ठ"
     },
-    "whitelistedNotice": {
-        "message": "अपवाद सूची में"
-    },
     "cantAddPage": {
         "message": "अमान्य पृष्ठ"
-    },
-    "addCurrentHost": {
-        "message": "साइट को व्हाइटलिस्ट में जोड़ें"
-    },
-    "removeCurrentHost": {
-        "message": "साइट को व्हाइटलिस्ट से हटाएं"
     },
     "reloadTab": {
         "message": "पृष्ठ पुनः लोड करें"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "स्थिति"
     },
-    "statsExceptions": {
-        "message": "अपवाद"
-    },
     "statsCleaned": {
         "message": "साफ किए गए"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "अक्षम"
-    },
-    "statusWhitelisted": {
-        "message": "व्हाइटलिस्टेड"
     },
     "statusRestricted": {
         "message": "प्रतिबंधित"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "डार्क"
     },
-    "tabWhitelist": {
-        "message": "व्हाइटलिस्ट"
-    },
     "tabReport": {
         "message": "रिपोर्ट करें"
     },
@@ -75,10 +57,10 @@
         "message": "सामान्य सेटिंग्स"
     },
     "enableHideScrollbar": {
-        "message": "स्क्रॉलबार छुपाना सक्षम करें"
+        "message": "डिफ़ॉल्ट रूप से स्क्रॉलबार छिपाएँ"
     },
     "enableHideScrollbarDesc": {
-        "message": "व्हाइटलिस्टेड साइटों को छोड़कर सभी वेबसाइटों पर स्क्रॉलबार को स्वचालित रूप से छुपाएं।"
+        "message": "उन साइटों पर लागू होता है जिनका कोई नियम नहीं है।"
     },
     "statsGroup": {
         "message": "आंकड़े"
@@ -96,7 +78,7 @@
         "message": "बैकअप और पुनर्स्थापना"
     },
     "backupDesc": {
-        "message": "अपने ScrollHide कॉन्फ़िगरेशन और व्हाइटलिस्ट डोमेन को निर्यात या आयात करें।"
+        "message": "अपना ScrollHide कॉन्फ़िगरेशन और साइट नियम निर्यात या आयात करें।"
     },
     "backupExport": {
         "message": "फ़ाइल में बैकअप लें"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "डिफ़ॉल्ट पर रीसेट करें"
     },
-    "btnApply": {
-        "message": "परिवर्तन लागू करें"
-    },
-    "btnRevert": {
-        "message": "वापस लें"
-    },
     "btnImportAppend": {
         "message": "आयात करें और जोड़ें"
     },
     "btnExport": {
         "message": "निर्यात करें"
-    },
-    "whitelistWarning": {
-        "message": "! या # से शुरू होने वाली पंक्तियों को टिप्पणियों के रूप में माना जाता है।"
     },
     "reportDesc": {
         "message": "क्या आपको कोई ऐसी वेबसाइट मिली जहाँ स्क्रॉलबार अभी भी दिखाई दे रहे हैं? अनुकूलता सुधारने के लिए रिपोर्ट सबमिट करें!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "बदलाव सहेजे गए"
     },
-    "msgChangesApplied": {
-        "message": "बदलाव लागू किए गए"
-    },
     "msgInvalidConfig": {
         "message": "अमान्य कॉन्फ़िगरेशन फ़ाइल।"
     },
@@ -171,10 +141,7 @@
         "message": "बैकअप JSON फ़ाइल पढ़ने में विफल।"
     },
     "msgConfirmReset": {
-        "message": "क्या आप वाकई सभी सेटिंग और व्हाइटलिस्ट को डिफ़ॉल्ट पर रीसेट करना चाहते हैं?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "अमान्य व्हाइटलिस्ट JSON प्रारूप। डोमेन की सरणी या \"whitelist\" सरणी वाला ऑब्जेक्ट अपेक्षित है।"
+        "message": "क्या आप वाकई सभी सेटिंग्स और साइट नियमों को डिफ़ॉल्ट पर रीसेट करना चाहते हैं?"
     },
     "msgNoValidDomains": {
         "message": "फ़ाइल में कोई मान्य डोमेन प्रविष्टि नहीं मिली।"
@@ -203,30 +170,44 @@
         "message": "काउंटर रीसेट करने के लिए क्लिक करें"
     },
     "toggleScrollbarTitle": {
-        "message": "स्क्रॉलबार छिपाना चालू/बंद करें"
-    },
-    "whitelistPlaceholder": {
-        "message": "! डोमेन यहाँ दर्ज करें, प्रति पंक्ति एक\nexample.com\n*.youtube.com"
+        "message": "इस साइट पर स्क्रॉलबार छिपाएँ या दिखाएँ"
     },
     "toggleScrollbarCommand": {
         "message": "स्क्रॉलबार छिपाएँ/दिखाएँ टॉगल करें"
     },
-    "listModeTitle": {
-        "message": "साइट सूची मोड"
+    "tabRules": {
+        "message": "साइट नियम"
     },
-    "listModeDesc": {
-        "message": "चुनें कि सूची की साइटों का उपयोग कैसे हो।"
+    "statsRules": {
+        "message": "साइट नियम"
     },
-    "listModeExclude": {
-        "message": "सूची की साइटों को छोड़कर हर जगह छिपाएँ"
+    "rulesDesc": {
+        "message": "विशिष्ट साइटों पर स्क्रॉलबार छिपाएँ या दिखाएँ। अन्य साइटें \"सामान्य सेटिंग्स\" में दिए डिफ़ॉल्ट का पालन करती हैं। सबसे विशिष्ट नियम लागू होता है।"
     },
-    "listModeInclude": {
-        "message": "केवल सूची की साइटों पर छिपाएँ"
+    "ruleDomainPlaceholder": {
+        "message": "example.com या *.example.com"
     },
-    "notListedNotice": {
-        "message": "सूची में नहीं है"
+    "btnAddRule": {
+        "message": "जोड़ें"
     },
-    "statusNotListed": {
-        "message": "सूची में नहीं"
+    "btnRemoveRule": {
+        "message": "नियम हटाएँ"
+    },
+    "rulesEmpty": {
+        "message": "अभी कोई साइट नियम नहीं है।"
+    },
+    "msgInvalidDomain": {
+        "message": "मान्य डोमेन दर्ज करें, जैसे example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "अमान्य फ़ाइल। हर पंक्ति में एक नियम (example.com hide), डोमेन की JSON सूची, या सेटिंग्स बैकअप अपेक्षित है।"
+    },
+    "ruleNotice": {
+        "message": "साइट नियम: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

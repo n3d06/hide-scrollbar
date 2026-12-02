@@ -3,22 +3,13 @@
         "message": "Ocultar Barra de Desplazamiento"
     },
     "extDesc": {
-        "message": "Oculta automáticamente las barras de desplazamiento para una interfaz más limpia. Admite lista blanca y alternancia."
+        "message": "Oculta automáticamente las barras de desplazamiento para una interfaz más limpia. Admite reglas por sitio y cambio rápido."
     },
     "restrictedNotice": {
         "message": "Página restringida"
     },
-    "whitelistedNotice": {
-        "message": "En lista de excepciones"
-    },
     "cantAddPage": {
         "message": "Página no válida"
-    },
-    "addCurrentHost": {
-        "message": "Añadir sitio a la lista blanca"
-    },
-    "removeCurrentHost": {
-        "message": "Eliminar sitio de la lista blanca"
     },
     "reloadTab": {
         "message": "Recargar página"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "Estado"
     },
-    "statsExceptions": {
-        "message": "Excepciones"
-    },
     "statsCleaned": {
         "message": "Ocultadas"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "Desactivado"
-    },
-    "statusWhitelisted": {
-        "message": "En lista blanca"
     },
     "statusRestricted": {
         "message": "Restringido"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "Oscuro"
     },
-    "tabWhitelist": {
-        "message": "Lista blanca"
-    },
     "tabReport": {
         "message": "Reportar"
     },
@@ -75,10 +57,10 @@
         "message": "Configuración general"
     },
     "enableHideScrollbar": {
-        "message": "Habilitar ocultación de barras"
+        "message": "Ocultar barras de desplazamiento de forma predeterminada"
     },
     "enableHideScrollbarDesc": {
-        "message": "Oculta automáticamente las barras de desplazamiento en todos los sitios web, excepto los de la lista blanca."
+        "message": "Se aplica a los sitios sin una regla propia."
     },
     "statsGroup": {
         "message": "Estadísticas"
@@ -96,7 +78,7 @@
         "message": "Copia de seguridad y restauración"
     },
     "backupDesc": {
-        "message": "Exporta o importa tu configuración de ScrollHide y los dominios de la lista blanca."
+        "message": "Exporta o importa tu configuración de ScrollHide y las reglas de sitios."
     },
     "backupExport": {
         "message": "Hacer copia de seguridad"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "Restablecer valores predeterminados"
     },
-    "btnApply": {
-        "message": "Aplicar cambios"
-    },
-    "btnRevert": {
-        "message": "Revertir"
-    },
     "btnImportAppend": {
         "message": "Importar y anexar"
     },
     "btnExport": {
         "message": "Exportar"
-    },
-    "whitelistWarning": {
-        "message": "Las líneas que comienzan con ! o # se tratan como comentarios."
     },
     "reportDesc": {
         "message": "¿Encontraste un sitio web con barras visibles o un error? ¡Envía un reporte para mejorar la compatibilidad!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "Cambios guardados"
     },
-    "msgChangesApplied": {
-        "message": "Cambios aplicados"
-    },
     "msgInvalidConfig": {
         "message": "Archivo de configuración no válido."
     },
@@ -171,10 +141,7 @@
         "message": "No se pudo analizar el archivo JSON de copia de seguridad."
     },
     "msgConfirmReset": {
-        "message": "¿Seguro que quieres restablecer todos los ajustes y la lista blanca a los valores predeterminados?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "Formato JSON de lista blanca no válido. Se esperaba una matriz de dominios o un objeto con una matriz \"whitelist\"."
+        "message": "¿Seguro que quieres restablecer toda la configuración y las reglas de sitios a los valores predeterminados?"
     },
     "msgNoValidDomains": {
         "message": "No se encontraron dominios válidos en el archivo."
@@ -203,30 +170,44 @@
         "message": "Haz clic para restablecer el contador"
     },
     "toggleScrollbarTitle": {
-        "message": "Alternar ocultar barra de desplazamiento"
-    },
-    "whitelistPlaceholder": {
-        "message": "! Introduce los dominios aquí, uno por línea\nexample.com\n*.youtube.com"
+        "message": "Ocultar o mostrar las barras de desplazamiento en este sitio"
     },
     "toggleScrollbarCommand": {
         "message": "Alternar ocultar/mostrar barra de desplazamiento"
     },
-    "listModeTitle": {
-        "message": "Modo de la lista de sitios"
+    "tabRules": {
+        "message": "Reglas de sitios"
     },
-    "listModeDesc": {
-        "message": "Elige cómo se usan los sitios de la lista."
+    "statsRules": {
+        "message": "Reglas de sitios"
     },
-    "listModeExclude": {
-        "message": "Ocultar en todas partes excepto en los sitios de la lista"
+    "rulesDesc": {
+        "message": "Oculta o muestra las barras de desplazamiento en sitios concretos. Los demás sitios siguen la opción predeterminada de «Configuración general». Se aplica la regla más específica."
     },
-    "listModeInclude": {
-        "message": "Ocultar solo en los sitios de la lista"
+    "ruleDomainPlaceholder": {
+        "message": "example.com o *.example.com"
     },
-    "notListedNotice": {
-        "message": "No está en la lista"
+    "btnAddRule": {
+        "message": "Añadir"
     },
-    "statusNotListed": {
-        "message": "No incluido"
+    "btnRemoveRule": {
+        "message": "Eliminar regla"
+    },
+    "rulesEmpty": {
+        "message": "Aún no hay reglas de sitios."
+    },
+    "msgInvalidDomain": {
+        "message": "Introduce un dominio válido, como example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "Archivo no válido. Se esperaba una regla por línea (example.com hide), un array JSON de dominios o una copia de seguridad de la configuración."
+    },
+    "ruleNotice": {
+        "message": "Regla del sitio: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

@@ -3,22 +3,13 @@
         "message": "Dölj Rullningslist"
     },
     "extDesc": {
-        "message": "Döljer rullningslister automatiskt. Stöder undantagslista och växling."
+        "message": "Döljer rullningslister automatiskt för ett renare gränssnitt. Stöder regler per webbplats och snabb växling."
     },
     "restrictedNotice": {
         "message": "Begränsad sida"
     },
-    "whitelistedNotice": {
-        "message": "I undantagslistan"
-    },
     "cantAddPage": {
         "message": "Ogiltig sida"
-    },
-    "addCurrentHost": {
-        "message": "Lägg till webbplats i vitlistan"
-    },
-    "removeCurrentHost": {
-        "message": "Ta bort webbplats från vitlistan"
     },
     "reloadTab": {
         "message": "Ladda om sidan"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "Status"
     },
-    "statsExceptions": {
-        "message": "Undantag"
-    },
     "statsCleaned": {
         "message": "Dolda"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "Inaktiverad"
-    },
-    "statusWhitelisted": {
-        "message": "Whitelist"
     },
     "statusRestricted": {
         "message": "Begränsad"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "Mörkt"
     },
-    "tabWhitelist": {
-        "message": "Undantagslista"
-    },
     "tabReport": {
         "message": "Rapportera"
     },
@@ -75,10 +57,10 @@
         "message": "Allmänna inställningar"
     },
     "enableHideScrollbar": {
-        "message": "Aktivera döljning av rullningslister"
+        "message": "Dölj rullningslister som standard"
     },
     "enableHideScrollbarDesc": {
-        "message": "Dölj rullningslister automatiskt på alla webbplatser om de inte finns i undantagslistan."
+        "message": "Gäller webbplatser utan egen regel."
     },
     "statsGroup": {
         "message": "Statistik"
@@ -96,7 +78,7 @@
         "message": "Säkerhetskopiering och återställning"
     },
     "backupDesc": {
-        "message": "Exportera eller importera din ScrollHide-konfiguration och domänerna i undantagslistan."
+        "message": "Exportera eller importera din ScrollHide-konfiguration och dina webbplatsregler."
     },
     "backupExport": {
         "message": "Säkerhetskopiera till fil"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "Återställ till standard"
     },
-    "btnApply": {
-        "message": "Verkställ ändringar"
-    },
-    "btnRevert": {
-        "message": "Ångra"
-    },
     "btnImportAppend": {
         "message": "Importera och lägg till"
     },
     "btnExport": {
         "message": "Exportera"
-    },
-    "whitelistWarning": {
-        "message": "Rader som börjar med ! eller # behandlas som kommentarer."
     },
     "reportDesc": {
         "message": "Hittade du en webbplats där rullningslister fortfarande syns, eller stötte du på ett fel? Skicka en rapport så att vi kan lägga till stöd och förbättra kompatibiliteten!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "Ändringar sparade"
     },
-    "msgChangesApplied": {
-        "message": "Ändringar verkställda"
-    },
     "msgInvalidConfig": {
         "message": "Ogiltig konfigurationsfil."
     },
@@ -171,10 +141,7 @@
         "message": "Det gick inte att tolka JSON-säkerhetskopian."
     },
     "msgConfirmReset": {
-        "message": "Är du säker på att du vill återställa alla inställningar och undantagslistan till standard?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "Ogiltigt JSON-format för undantagslistan. Förväntade en array med domäner eller ett objekt med en \"whitelist\"-array."
+        "message": "Vill du verkligen återställa alla inställningar och webbplatsregler till standard?"
     },
     "msgNoValidDomains": {
         "message": "Inga giltiga domänposter hittades i filen."
@@ -203,30 +170,44 @@
         "message": "Klicka för att nollställa räknaren"
     },
     "toggleScrollbarTitle": {
-        "message": "Slå på/av döljning av rullningslist"
-    },
-    "whitelistPlaceholder": {
-        "message": "! Ange domäner här, en per rad\nexample.com\n*.youtube.com"
+        "message": "Dölj eller visa rullningslister på den här webbplatsen"
     },
     "toggleScrollbarCommand": {
         "message": "Dölj/visa rullningslist"
     },
-    "listModeTitle": {
-        "message": "Läge för webbplatslista"
+    "tabRules": {
+        "message": "Webbplatsregler"
     },
-    "listModeDesc": {
-        "message": "Välj hur webbplatserna i listan används."
+    "statsRules": {
+        "message": "Webbplatsregler"
     },
-    "listModeExclude": {
-        "message": "Dölj överallt utom på webbplatser i listan"
+    "rulesDesc": {
+        "message": "Dölj eller visa rullningslister på vissa webbplatser. Övriga webbplatser följer standardvalet under ”Allmänna inställningar”. Den mest specifika regeln gäller."
     },
-    "listModeInclude": {
-        "message": "Dölj endast på webbplatser i listan"
+    "ruleDomainPlaceholder": {
+        "message": "example.com eller *.example.com"
     },
-    "notListedNotice": {
-        "message": "Inte i listan"
+    "btnAddRule": {
+        "message": "Lägg till"
     },
-    "statusNotListed": {
-        "message": "Inte listad"
+    "btnRemoveRule": {
+        "message": "Ta bort regel"
+    },
+    "rulesEmpty": {
+        "message": "Inga webbplatsregler ännu."
+    },
+    "msgInvalidDomain": {
+        "message": "Ange en giltig domän, t.ex. example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "Ogiltig fil. En regel per rad (example.com hide), en JSON-array med domäner eller en säkerhetskopia av inställningarna förväntades."
+    },
+    "ruleNotice": {
+        "message": "Webbplatsregel: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

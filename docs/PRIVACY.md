@@ -8,7 +8,7 @@ This Privacy Policy describes how the "Hide Scrollbar" extension ("we", "us", or
 The "Hide Scrollbar" extension does **NOT** collect, store, or transmit any personal information, browsing history, or user data to external servers.
 
 ## 2. Permissions Usage
-- **Storage**: Used locally on your device to save your preferences (on/off state) and your website whitelist.
+- **Storage**: Used locally on your device to save your preferences (on/off state) and your site rules.
 - **Tabs/Scripting**: Used solely to detect when a page is loaded and inject the CSS required to hide the scrollbar.
 - **Host Permissions (<all_urls>)**: Necessary to allow the extension to hide scrollbars on all websites you visit as per its core functionality.
 

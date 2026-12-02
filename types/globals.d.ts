@@ -4,13 +4,16 @@
 
 type Theme = 'system' | 'light' | 'dark';
 
-/** exclude: hide everywhere except listed sites; include: hide only on listed sites */
-type ListMode = 'exclude' | 'include';
+/** Domain ("example.com" or "*.example.com") -> whether scrollbars are hidden there */
+type SiteRules = Record<string, 'hide' | 'show'>;
+
+/** [ascii host, is wildcard, hide] */
+type MatcherEntry = [string, boolean, boolean];
 
 interface SyncState {
+  /** Default for sites without a rule */
   scrollbarHidden: boolean;
-  whitelist: string[];
-  listMode: ListMode;
+  rules: SiteRules;
   theme: Theme;
 }
 
@@ -21,7 +24,6 @@ interface ScrollHideConstantsApi {
   CSS_FILE: string;
   CSS_MARKER: string;
   DEFAULT_SYNC_STATE: SyncState;
-  LIST_MODES: ListMode[];
   ICONS: { active: IconSet; inactive: IconSet };
   RESTRICTED_PROTOCOLS: string[];
   RESTRICTED_HOSTS: string[];
@@ -35,38 +37,38 @@ interface ScrollHideConstantsApi {
 interface PageInfo {
   /** What the popup shows; '' when the URL can't be described */
   label: string;
-  /** Hostname that can go on the whitelist; '' for browser pages, files, ... */
+  /** Hostname that can get a site rule; '' for browser pages, files, ... */
   host: string;
   restricted: boolean;
 }
 
 interface ScrollHideWhitelistApi {
   applyInFrame(
-    hidden: boolean,
-    matcher: { exact: string[]; wildcards: string[] },
+    defaultHide: boolean,
+    matcher: MatcherEntry[],
     names: { offAttr: string; marker: string; legacyStyleId: string },
-    listMode?: ListMode,
   ): boolean;
-  buildMatcher(whitelist: string[]): { exact: string[]; wildcards: string[] };
+  buildMatcher(rules: SiteRules): MatcherEntry[];
   describeUrl(url: string | undefined): PageInfo;
   domainToMatchPatterns(domain: string): string[];
   isRestrictedUrl(url: string | undefined): boolean;
-  isWhitelisted(hostnameOrUrl: string, whitelist: string[]): boolean;
-  normalizeWhitelist(domains: unknown): string[];
-  parseWhitelistFile(text: string): string[] | null;
+  matchingRule(hostnameOrUrl: string, rules: SiteRules): { key: string; hide: boolean } | null;
+  normalizeRules(raw: unknown): SiteRules;
+  parseRulesFile(text: string): SiteRules | null;
+  resolveHide(hostnameOrUrl: string, rules: SiteRules, defaultHide: boolean): boolean;
+  ruleKey(raw: unknown): string;
+  rulesToScopes(rules: SiteRules, defaultHide: boolean): { matches: string[]; excludeMatches: string[] }[];
   sanitizeDomain(raw: unknown): string;
-  serializeDomains(domains: string[]): string;
-  shouldHideOn(
-    url: string | undefined,
-    state: Pick<SyncState, 'scrollbarHidden' | 'whitelist'> & { listMode?: ListMode },
-  ): boolean;
-  whitelistToExcludeMatches(whitelist: string[]): string[];
+  serializeRules(rules: SiteRules): string;
+  setSiteRule(rules: SiteRules, host: string, hide: boolean, defaultHide: boolean): SiteRules;
+  shouldHideOn(url: string | undefined, state: Pick<SyncState, 'scrollbarHidden' | 'rules'>): boolean;
 }
 
 interface ScrollHideStorageApi {
   applyTheme(theme: string, target?: Pick<Element, 'setAttribute' | 'removeAttribute'>): void;
   getHideCount(): Promise<number>;
   getSyncState(): Promise<SyncState>;
+  migrateLegacySettings(): Promise<void>;
   normalizeSyncState(raw: unknown): SyncState;
   parseBackup(data: unknown): Partial<SyncState> | null;
   setHideCount(count: number): Promise<void>;

@@ -3,22 +3,13 @@
         "message": "Piilota Vierityspalkki"
     },
     "extDesc": {
-        "message": "Piilottaa vierityspalkit automaattisesti. Tukee poikkeuslistaa ja kytkintä."
+        "message": "Piilottaa vierityspalkit automaattisesti siistimmän käyttöliittymän vuoksi. Tukee sivustokohtaisia sääntöjä ja nopeaa vaihtoa."
     },
     "restrictedNotice": {
         "message": "Rajoitettu sivu"
     },
-    "whitelistedNotice": {
-        "message": "Poikkeusluettelossa"
-    },
     "cantAddPage": {
         "message": "Virheellinen sivu"
-    },
-    "addCurrentHost": {
-        "message": "Lisää sivusto sallittujen listalle"
-    },
-    "removeCurrentHost": {
-        "message": "Poista sivusto sallittujen listalta"
     },
     "reloadTab": {
         "message": "Lataa sivu uudelleen"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "Tila"
     },
-    "statsExceptions": {
-        "message": "Poikkeukset"
-    },
     "statsCleaned": {
         "message": "Piilotettu"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "Pois käytöstä"
-    },
-    "statusWhitelisted": {
-        "message": "Sallittu"
     },
     "statusRestricted": {
         "message": "Rajoitettu"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "Tumma"
     },
-    "tabWhitelist": {
-        "message": "Poikkeuslista"
-    },
     "tabReport": {
         "message": "Ilmoita"
     },
@@ -75,10 +57,10 @@
         "message": "Yleiset asetukset"
     },
     "enableHideScrollbar": {
-        "message": "Ota vierityspalkkien piilotus käyttöön"
+        "message": "Piilota vierityspalkit oletuksena"
     },
     "enableHideScrollbarDesc": {
-        "message": "Piilota vierityspalkit automaattisesti kaikilla sivustoilla, ellei niitä ole poikkeuslistalla."
+        "message": "Koskee sivustoja, joilla ei ole omaa sääntöä."
     },
     "statsGroup": {
         "message": "Tilastot"
@@ -96,7 +78,7 @@
         "message": "Varmuuskopiointi ja palautus"
     },
     "backupDesc": {
-        "message": "Vie tai tuo ScrollHide-asetukset ja poikkeuslistan verkkotunnukset."
+        "message": "Vie tai tuo ScrollHide-asetukset ja sivustosäännöt."
     },
     "backupExport": {
         "message": "Varmuuskopioi tiedostoon"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "Palauta oletukset"
     },
-    "btnApply": {
-        "message": "Käytä muutokset"
-    },
-    "btnRevert": {
-        "message": "Palauta"
-    },
     "btnImportAppend": {
         "message": "Tuo ja lisää"
     },
     "btnExport": {
         "message": "Vie"
-    },
-    "whitelistWarning": {
-        "message": "! tai # -merkillä alkavat rivit käsitellään kommentteina."
     },
     "reportDesc": {
         "message": "Löysitkö sivuston, jolla vierityspalkit näkyvät yhä, tai kohtasitko virheen? Lähetä ilmoitus, niin voimme lisätä tuen ja parantaa yhteensopivuutta!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "Muutokset tallennettu"
     },
-    "msgChangesApplied": {
-        "message": "Muutokset otettu käyttöön"
-    },
     "msgInvalidConfig": {
         "message": "Virheellinen asetustiedosto."
     },
@@ -171,10 +141,7 @@
         "message": "JSON-varmuuskopiotiedoston jäsentäminen epäonnistui."
     },
     "msgConfirmReset": {
-        "message": "Haluatko varmasti palauttaa kaikki asetukset ja poikkeuslistan oletusarvoihin?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "Virheellinen poikkeuslistan JSON-muoto. Odotettiin verkkotunnusten taulukkoa tai oliota, joka sisältää \"whitelist\"-taulukon."
+        "message": "Haluatko varmasti palauttaa kaikki asetukset ja sivustosäännöt oletuksiin?"
     },
     "msgNoValidDomains": {
         "message": "Tiedostosta ei löytynyt kelvollisia verkkotunnuksia."
@@ -203,30 +170,44 @@
         "message": "Nollaa laskuri napsauttamalla"
     },
     "toggleScrollbarTitle": {
-        "message": "Vaihda vierityspalkin piilotusta"
-    },
-    "whitelistPlaceholder": {
-        "message": "! Kirjoita verkkotunnukset tähän, yksi riviä kohden\nexample.com\n*.youtube.com"
+        "message": "Piilota tai näytä vierityspalkit tällä sivustolla"
     },
     "toggleScrollbarCommand": {
         "message": "Vaihda vierityspalkin piilotus/näyttö"
     },
-    "listModeTitle": {
-        "message": "Sivustoluettelon tila"
+    "tabRules": {
+        "message": "Sivustosäännöt"
     },
-    "listModeDesc": {
-        "message": "Valitse, miten luettelon sivustoja käytetään."
+    "statsRules": {
+        "message": "Sivustosäännöt"
     },
-    "listModeExclude": {
-        "message": "Piilota kaikkialla paitsi luettelon sivustoilla"
+    "rulesDesc": {
+        "message": "Piilota tai näytä vierityspalkit tietyillä sivustoilla. Muut sivustot noudattavat oletusta kohdassa ”Yleiset asetukset”. Tarkin sääntö on voimassa."
     },
-    "listModeInclude": {
-        "message": "Piilota vain luettelon sivustoilla"
+    "ruleDomainPlaceholder": {
+        "message": "example.com tai *.example.com"
     },
-    "notListedNotice": {
-        "message": "Ei luettelossa"
+    "btnAddRule": {
+        "message": "Lisää"
     },
-    "statusNotListed": {
-        "message": "Luettelon ulkopuolella"
+    "btnRemoveRule": {
+        "message": "Poista sääntö"
+    },
+    "rulesEmpty": {
+        "message": "Ei vielä sivustosääntöjä."
+    },
+    "msgInvalidDomain": {
+        "message": "Anna kelvollinen verkkotunnus, esim. example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "Virheellinen tiedosto. Odotettiin yhtä sääntöä riviä kohden (example.com hide), JSON-taulukkoa verkkotunnuksista tai asetusten varmuuskopiota."
+    },
+    "ruleNotice": {
+        "message": "Sivustosääntö: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

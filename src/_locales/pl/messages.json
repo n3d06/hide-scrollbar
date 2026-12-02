@@ -3,22 +3,13 @@
         "message": "Ukryj Pasek Przewijania"
     },
     "extDesc": {
-        "message": "Automatycznie ukrywa paski przewijania. Obsługuje białą listę i przełączanie."
+        "message": "Automatycznie ukrywa paski przewijania, aby interfejs był czystszy. Obsługuje reguły dla witryn i szybkie przełączanie."
     },
     "restrictedNotice": {
         "message": "Strona z ograniczonym dostępem"
     },
-    "whitelistedNotice": {
-        "message": "Na liście wyjątków"
-    },
     "cantAddPage": {
         "message": "Nieprawidłowa strona"
-    },
-    "addCurrentHost": {
-        "message": "Dodaj witrynę do białej listy"
-    },
-    "removeCurrentHost": {
-        "message": "Usuń witrynę z białej listy"
     },
     "reloadTab": {
         "message": "Odśwież stronę"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "Status"
     },
-    "statsExceptions": {
-        "message": "Wyjątki"
-    },
     "statsCleaned": {
         "message": "Ukryte"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "Wyłączony"
-    },
-    "statusWhitelisted": {
-        "message": "Biała lista"
     },
     "statusRestricted": {
         "message": "Ograniczony"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "Ciemny"
     },
-    "tabWhitelist": {
-        "message": "Lista wyjątków"
-    },
     "tabReport": {
         "message": "Zgłoś"
     },
@@ -75,10 +57,10 @@
         "message": "Ustawienia ogólne"
     },
     "enableHideScrollbar": {
-        "message": "Włącz ukrywanie pasków przewijania"
+        "message": "Domyślnie ukrywaj paski przewijania"
     },
     "enableHideScrollbarDesc": {
-        "message": "Automatycznie ukrywaj paski przewijania na wszystkich stronach, chyba że są na liście wyjątków."
+        "message": "Dotyczy witryn bez własnej reguły."
     },
     "statsGroup": {
         "message": "Statystyki"
@@ -96,7 +78,7 @@
         "message": "Kopia zapasowa i przywracanie"
     },
     "backupDesc": {
-        "message": "Eksportuj lub importuj konfigurację ScrollHide i domeny z listy wyjątków."
+        "message": "Eksportuj lub importuj konfigurację ScrollHide i reguły witryn."
     },
     "backupExport": {
         "message": "Utwórz kopię do pliku"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "Przywróć ustawienia domyślne"
     },
-    "btnApply": {
-        "message": "Zastosuj zmiany"
-    },
-    "btnRevert": {
-        "message": "Cofnij"
-    },
     "btnImportAppend": {
         "message": "Importuj i dołącz"
     },
     "btnExport": {
         "message": "Eksportuj"
-    },
-    "whitelistWarning": {
-        "message": "Wiersze zaczynające się od ! lub # są traktowane jako komentarze."
     },
     "reportDesc": {
         "message": "Znalazłeś stronę, na której paski przewijania nadal są widoczne, lub napotkałeś błąd? Wyślij zgłoszenie, abyśmy mogli dodać obsługę i poprawić zgodność!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "Zmiany zapisane"
     },
-    "msgChangesApplied": {
-        "message": "Zmiany zastosowane"
-    },
     "msgInvalidConfig": {
         "message": "Nieprawidłowy plik konfiguracji."
     },
@@ -171,10 +141,7 @@
         "message": "Nie udało się przetworzyć pliku JSON kopii zapasowej."
     },
     "msgConfirmReset": {
-        "message": "Czy na pewno chcesz przywrócić domyślne wartości wszystkich ustawień i listy wyjątków?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "Nieprawidłowy format JSON listy wyjątków. Oczekiwano tablicy domen lub obiektu zawierającego tablicę \"whitelist\"."
+        "message": "Czy na pewno chcesz przywrócić domyślne wszystkie ustawienia i reguły witryn?"
     },
     "msgNoValidDomains": {
         "message": "W pliku nie znaleziono prawidłowych domen."
@@ -203,30 +170,44 @@
         "message": "Kliknij, aby zresetować licznik"
     },
     "toggleScrollbarTitle": {
-        "message": "Przełącz ukrywanie paska przewijania"
-    },
-    "whitelistPlaceholder": {
-        "message": "! Wpisz domeny, po jednej w wierszu\nexample.com\n*.youtube.com"
+        "message": "Ukryj lub pokaż paski przewijania na tej witrynie"
     },
     "toggleScrollbarCommand": {
         "message": "Przełącz ukrywanie/pokazywanie paska przewijania"
     },
-    "listModeTitle": {
-        "message": "Tryb listy witryn"
+    "tabRules": {
+        "message": "Reguły witryn"
     },
-    "listModeDesc": {
-        "message": "Wybierz, jak używane są witryny z listy."
+    "statsRules": {
+        "message": "Reguły witryn"
     },
-    "listModeExclude": {
-        "message": "Ukrywaj wszędzie oprócz witryn z listy"
+    "rulesDesc": {
+        "message": "Ukrywaj lub pokazuj paski przewijania na wybranych witrynach. Pozostałe witryny korzystają z ustawienia domyślnego w sekcji „Ustawienia ogólne”. Obowiązuje najbardziej szczegółowa reguła."
     },
-    "listModeInclude": {
-        "message": "Ukrywaj tylko na witrynach z listy"
+    "ruleDomainPlaceholder": {
+        "message": "example.com lub *.example.com"
     },
-    "notListedNotice": {
-        "message": "Brak na liście"
+    "btnAddRule": {
+        "message": "Dodaj"
     },
-    "statusNotListed": {
-        "message": "Poza listą"
+    "btnRemoveRule": {
+        "message": "Usuń regułę"
+    },
+    "rulesEmpty": {
+        "message": "Brak reguł witryn."
+    },
+    "msgInvalidDomain": {
+        "message": "Wpisz prawidłową domenę, np. example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "Nieprawidłowy plik. Oczekiwano jednej reguły w wierszu (example.com hide), tablicy JSON z domenami lub kopii zapasowej ustawień."
+    },
+    "ruleNotice": {
+        "message": "Reguła witryny: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

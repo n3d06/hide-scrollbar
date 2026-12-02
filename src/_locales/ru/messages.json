@@ -3,22 +3,13 @@
         "message": "Скрыть полосу прокрутки"
     },
     "extDesc": {
-        "message": "Автоматически скрывает полосы прокрутки для более чистого интерфейса. Поддерживает белый список и переключатель."
+        "message": "Автоматически скрывает полосы прокрутки для чистого интерфейса. Правила для отдельных сайтов и быстрое переключение."
     },
     "restrictedNotice": {
         "message": "Ограниченная страница"
     },
-    "whitelistedNotice": {
-        "message": "В списке исключений"
-    },
     "cantAddPage": {
         "message": "Недопустимая страница"
-    },
-    "addCurrentHost": {
-        "message": "Добавить сайт в белый список"
-    },
-    "removeCurrentHost": {
-        "message": "Удалить сайт из белого списка"
     },
     "reloadTab": {
         "message": "Перезагрузить страницу"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "Статус"
     },
-    "statsExceptions": {
-        "message": "Исключений"
-    },
     "statsCleaned": {
         "message": "Скрыто"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "Отключен"
-    },
-    "statusWhitelisted": {
-        "message": "В белом списке"
     },
     "statusRestricted": {
         "message": "Ограничено"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "Темная"
     },
-    "tabWhitelist": {
-        "message": "Белый список"
-    },
     "tabReport": {
         "message": "Отчет об ошибке"
     },
@@ -75,10 +57,10 @@
         "message": "Основные настройки"
     },
     "enableHideScrollbar": {
-        "message": "Включить скрытие полосы прокрутки"
+        "message": "Скрывать полосы прокрутки по умолчанию"
     },
     "enableHideScrollbarDesc": {
-        "message": "Автоматически скрывать полосы прокрутки на всех сайтах, кроме белого списка."
+        "message": "Действует для сайтов без собственного правила."
     },
     "statsGroup": {
         "message": "Статистика"
@@ -96,7 +78,7 @@
         "message": "Резервное копирование и восстановление"
     },
     "backupDesc": {
-        "message": "Экспорт или импорт конфигурации ScrollHide и доменов белого списка."
+        "message": "Экспорт или импорт конфигурации ScrollHide и правил для сайтов."
     },
     "backupExport": {
         "message": "Создать резервную копию"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "Сбросить настройки по умолчанию"
     },
-    "btnApply": {
-        "message": "Применить изменения"
-    },
-    "btnRevert": {
-        "message": "Отменить"
-    },
     "btnImportAppend": {
         "message": "Импортировать и добавить"
     },
     "btnExport": {
         "message": "Экспорт"
-    },
-    "whitelistWarning": {
-        "message": "Строки, начинающиеся с ! или #, считаются комментариями."
     },
     "reportDesc": {
         "message": "Нашли сайт с видимыми полосами прокрутки или баг? Отправьте отчет для улучшения совместимости!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "Изменения сохранены"
     },
-    "msgChangesApplied": {
-        "message": "Изменения применены"
-    },
     "msgInvalidConfig": {
         "message": "Недопустимый файл конфигурации."
     },
@@ -171,10 +141,7 @@
         "message": "Не удалось разобрать JSON-файл резервной копии."
     },
     "msgConfirmReset": {
-        "message": "Вы действительно хотите сбросить все настройки и белый список до значений по умолчанию?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "Недопустимый формат JSON белого списка. Ожидается массив доменов или объект с массивом \"whitelist\"."
+        "message": "Вы уверены, что хотите сбросить все настройки и правила для сайтов?"
     },
     "msgNoValidDomains": {
         "message": "В файле не найдено допустимых доменов."
@@ -203,30 +170,44 @@
         "message": "Нажмите, чтобы сбросить счётчик"
     },
     "toggleScrollbarTitle": {
-        "message": "Переключить скрытие полосы прокрутки"
-    },
-    "whitelistPlaceholder": {
-        "message": "! Введите домены, по одному в строке\nexample.com\n*.youtube.com"
+        "message": "Скрыть или показать полосы прокрутки на этом сайте"
     },
     "toggleScrollbarCommand": {
         "message": "Скрыть/показать полосу прокрутки"
     },
-    "listModeTitle": {
-        "message": "Режим списка сайтов"
+    "tabRules": {
+        "message": "Правила для сайтов"
     },
-    "listModeDesc": {
-        "message": "Выберите, как использовать сайты из списка."
+    "statsRules": {
+        "message": "Правила сайтов"
     },
-    "listModeExclude": {
-        "message": "Скрывать везде, кроме сайтов из списка"
+    "rulesDesc": {
+        "message": "Скрывайте или показывайте полосы прокрутки на отдельных сайтах. Остальные сайты следуют значению по умолчанию в разделе «Основные настройки». Действует самое точное правило."
     },
-    "listModeInclude": {
-        "message": "Скрывать только на сайтах из списка"
+    "ruleDomainPlaceholder": {
+        "message": "example.com или *.example.com"
     },
-    "notListedNotice": {
-        "message": "Нет в списке"
+    "btnAddRule": {
+        "message": "Добавить"
     },
-    "statusNotListed": {
-        "message": "Не в списке"
+    "btnRemoveRule": {
+        "message": "Удалить правило"
+    },
+    "rulesEmpty": {
+        "message": "Правил для сайтов пока нет."
+    },
+    "msgInvalidDomain": {
+        "message": "Введите корректный домен, например example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "Неверный файл. Ожидается одно правило на строку (example.com hide), JSON-массив доменов или резервная копия настроек."
+    },
+    "ruleNotice": {
+        "message": "Правило сайта: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

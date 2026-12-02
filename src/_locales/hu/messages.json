@@ -3,22 +3,13 @@
         "message": "Görgetősáv Elrejtése"
     },
     "extDesc": {
-        "message": "Automatikusan elrejti a görgetősávokat. Támogatja a kivétellistát és a váltást."
+        "message": "Automatikusan elrejti a görgetősávokat a letisztultabb felületért. Támogatja a webhelyenkénti szabályokat és a gyors váltást."
     },
     "restrictedNotice": {
         "message": "Korlátozott oldal"
     },
-    "whitelistedNotice": {
-        "message": "A kivétellistában"
-    },
     "cantAddPage": {
         "message": "Érvénytelen oldal"
-    },
-    "addCurrentHost": {
-        "message": "Webhely hozzáadása a kivételekhez"
-    },
-    "removeCurrentHost": {
-        "message": "Webhely eltávolítása a kivételek közül"
     },
     "reloadTab": {
         "message": "Oldal újratöltése"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "Státusz"
     },
-    "statsExceptions": {
-        "message": "Kivételek"
-    },
     "statsCleaned": {
         "message": "Elrejtve"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "Kikapcsolva"
-    },
-    "statusWhitelisted": {
-        "message": "Kivétel"
     },
     "statusRestricted": {
         "message": "Korlátozott"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "Sötét"
     },
-    "tabWhitelist": {
-        "message": "Kivételek listája"
-    },
     "tabReport": {
         "message": "Hibajelentés"
     },
@@ -75,10 +57,10 @@
         "message": "Általános beállítások"
     },
     "enableHideScrollbar": {
-        "message": "Görgetősáv elrejtésének engedélyezése"
+        "message": "Görgetősávok elrejtése alapértelmezésként"
     },
     "enableHideScrollbarDesc": {
-        "message": "A görgetősávok automatikus elrejtése minden webhelyen, kivéve a kivételek listájára felvetteket."
+        "message": "Azokra a webhelyekre vonatkozik, amelyeknek nincs szabálya."
     },
     "statsGroup": {
         "message": "Statisztika"
@@ -96,7 +78,7 @@
         "message": "Mentés és visszaállítás"
     },
     "backupDesc": {
-        "message": "A ScrollHide konfigurációjának és a kivételek listájának exportálása vagy importálása."
+        "message": "Exportálja vagy importálja a ScrollHide beállításait és webhelyszabályait."
     },
     "backupExport": {
         "message": "Mentés fájlba"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "Alapértelmezések visszaállítása"
     },
-    "btnApply": {
-        "message": "Módosítások alkalmazása"
-    },
-    "btnRevert": {
-        "message": "Visszavonás"
-    },
     "btnImportAppend": {
         "message": "Importálás és hozzáfűzés"
     },
     "btnExport": {
         "message": "Exportálás"
-    },
-    "whitelistWarning": {
-        "message": "A ! vagy # jellel kezdődő sorok megjegyzésnek számítanak."
     },
     "reportDesc": {
         "message": "Talált olyan webhelyet, ahol még látszanak a görgetősávok, vagy hibába ütközött? Küldjön jelentést, hogy támogatást adhassunk hozzá és javíthassuk a kompatibilitást!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "Módosítások mentve"
     },
-    "msgChangesApplied": {
-        "message": "Módosítások alkalmazva"
-    },
     "msgInvalidConfig": {
         "message": "Érvénytelen konfigurációs fájl."
     },
@@ -171,10 +141,7 @@
         "message": "A JSON biztonsági mentés fájl feldolgozása sikertelen."
     },
     "msgConfirmReset": {
-        "message": "Biztosan visszaállítja az összes beállítást és a kivételek listáját az alapértelmezettre?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "Érvénytelen kivétellista JSON-formátum. Domének tömbje vagy \"whitelist\" tömböt tartalmazó objektum szükséges."
+        "message": "Biztosan visszaállítja az összes beállítást és webhelyszabályt az alapértelmezettre?"
     },
     "msgNoValidDomains": {
         "message": "A fájlban nem található érvényes domainbejegyzés."
@@ -203,30 +170,44 @@
         "message": "Kattintson a számláló nullázásához"
     },
     "toggleScrollbarTitle": {
-        "message": "Görgetősáv elrejtésének váltása"
-    },
-    "whitelistPlaceholder": {
-        "message": "! Írja be a doméneket, soronként egyet\nexample.com\n*.youtube.com"
+        "message": "Görgetősávok elrejtése vagy megjelenítése ezen a webhelyen"
     },
     "toggleScrollbarCommand": {
         "message": "Görgetősáv elrejtése/megjelenítése"
     },
-    "listModeTitle": {
-        "message": "Webhelylista módja"
+    "tabRules": {
+        "message": "Webhelyszabályok"
     },
-    "listModeDesc": {
-        "message": "Válassza ki, hogyan legyenek használva a listán szereplő webhelyek."
+    "statsRules": {
+        "message": "Webhelyszabályok"
     },
-    "listModeExclude": {
-        "message": "Elrejtés mindenhol, kivéve a listán szereplő webhelyeken"
+    "rulesDesc": {
+        "message": "Görgetősávok elrejtése vagy megjelenítése adott webhelyeken. A többi webhely a(z) „Általános beállítások” részben megadott alapértelmezést követi. A legpontosabb szabály érvényes."
     },
-    "listModeInclude": {
-        "message": "Elrejtés csak a listán szereplő webhelyeken"
+    "ruleDomainPlaceholder": {
+        "message": "example.com vagy *.example.com"
     },
-    "notListedNotice": {
-        "message": "Nincs a listán"
+    "btnAddRule": {
+        "message": "Hozzáadás"
     },
-    "statusNotListed": {
-        "message": "Listán kívül"
+    "btnRemoveRule": {
+        "message": "Szabály törlése"
+    },
+    "rulesEmpty": {
+        "message": "Még nincsenek webhelyszabályok."
+    },
+    "msgInvalidDomain": {
+        "message": "Adjon meg érvényes domaint, pl. example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "Érvénytelen fájl. Soronként egy szabály (example.com hide), domainek JSON-tömbje vagy beállítás-biztonsági mentés szükséges."
+    },
+    "ruleNotice": {
+        "message": "Webhelyszabály: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

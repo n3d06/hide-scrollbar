@@ -3,22 +3,13 @@
         "message": "Hide Scrollbar"
     },
     "extDesc": {
-        "message": "Automatically hides scrollbars for a cleaner interface. Supports whitelist and toggle."
+        "message": "Automatically hides scrollbars for a cleaner interface. Supports per-site rules and a quick toggle."
     },
     "restrictedNotice": {
         "message": "Restricted page"
     },
-    "whitelistedNotice": {
-        "message": "In exception list"
-    },
     "cantAddPage": {
         "message": "Invalid page"
-    },
-    "addCurrentHost": {
-        "message": "Add site to whitelist"
-    },
-    "removeCurrentHost": {
-        "message": "Remove site from whitelist"
     },
     "reloadTab": {
         "message": "Reload page"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "Status"
     },
-    "statsExceptions": {
-        "message": "Exceptions"
-    },
     "statsCleaned": {
         "message": "Cleaned"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "Disabled"
-    },
-    "statusWhitelisted": {
-        "message": "Whitelisted"
     },
     "statusRestricted": {
         "message": "Restricted"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "Dark"
     },
-    "tabWhitelist": {
-        "message": "Whitelist"
-    },
     "tabReport": {
         "message": "Report"
     },
@@ -75,10 +57,10 @@
         "message": "General Settings"
     },
     "enableHideScrollbar": {
-        "message": "Enable Scrollbar Hiding"
+        "message": "Hide scrollbars by default"
     },
     "enableHideScrollbarDesc": {
-        "message": "Automatically hide scrollbars across all websites unless whitelisted."
+        "message": "Applies to sites without a site rule."
     },
     "statsGroup": {
         "message": "Statistics"
@@ -96,7 +78,7 @@
         "message": "Backup and Restore"
     },
     "backupDesc": {
-        "message": "Export or import your ScrollHide configuration and whitelist domains."
+        "message": "Export or import your ScrollHide configuration and site rules."
     },
     "backupExport": {
         "message": "Backup to file"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "Reset to defaults"
     },
-    "btnApply": {
-        "message": "Apply changes"
-    },
-    "btnRevert": {
-        "message": "Revert"
-    },
     "btnImportAppend": {
         "message": "Import and append"
     },
     "btnExport": {
         "message": "Export"
-    },
-    "whitelistWarning": {
-        "message": "Lines starting with ! or # are treated as comments."
     },
     "reportDesc": {
         "message": "Found a website where scrollbars are still visible, or encountered a bug? Submit a report so we can add support and improve compatibility!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "Changes saved"
     },
-    "msgChangesApplied": {
-        "message": "Changes applied"
-    },
     "msgInvalidConfig": {
         "message": "Invalid configuration file."
     },
@@ -171,10 +141,7 @@
         "message": "Failed to parse backup JSON file."
     },
     "msgConfirmReset": {
-        "message": "Are you sure you want to reset all settings and whitelist to default?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "Invalid whitelist JSON format. Expected an array of domains or an object containing a \"whitelist\" array."
+        "message": "Are you sure you want to reset all settings and site rules to default?"
     },
     "msgNoValidDomains": {
         "message": "No valid domain entries found in the file."
@@ -203,30 +170,44 @@
         "message": "Click to reset counter"
     },
     "toggleScrollbarTitle": {
-        "message": "Toggle hiding scrollbar"
-    },
-    "whitelistPlaceholder": {
-        "message": "! Enter domains here, one per line\nexample.com\n*.youtube.com"
+        "message": "Hide or show scrollbars on this site"
     },
     "toggleScrollbarCommand": {
         "message": "Toggle Hide/Show Scrollbar"
     },
-    "listModeTitle": {
-        "message": "Site list mode"
+    "tabRules": {
+        "message": "Site rules"
     },
-    "listModeDesc": {
-        "message": "Choose how the sites in the list are used."
+    "statsRules": {
+        "message": "Site rules"
     },
-    "listModeExclude": {
-        "message": "Hide everywhere except listed sites"
+    "rulesDesc": {
+        "message": "Hide or show scrollbars on specific sites. Other sites follow the default in \"General Settings\". The most specific rule wins."
     },
-    "listModeInclude": {
-        "message": "Hide only on listed sites"
+    "ruleDomainPlaceholder": {
+        "message": "example.com or *.example.com"
     },
-    "notListedNotice": {
-        "message": "Not in the list"
+    "btnAddRule": {
+        "message": "Add"
     },
-    "statusNotListed": {
-        "message": "Not listed"
+    "btnRemoveRule": {
+        "message": "Remove rule"
+    },
+    "rulesEmpty": {
+        "message": "No site rules yet."
+    },
+    "msgInvalidDomain": {
+        "message": "Enter a valid domain, such as example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "Invalid file. Expected one rule per line (example.com hide), a JSON array of domains, or a settings backup."
+    },
+    "ruleNotice": {
+        "message": "Site rule: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

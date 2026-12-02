@@ -3,22 +3,13 @@
         "message": "Masquer la barre de défilement"
     },
     "extDesc": {
-        "message": "Masque automatiquement les barres de défilement pour une interface plus épurée. Prend en charge la liste blanche et l'activation rapide."
+        "message": "Masque automatiquement les barres de défilement pour une interface épurée. Règles par site et basculement rapide."
     },
     "restrictedNotice": {
         "message": "Page restreinte"
     },
-    "whitelistedNotice": {
-        "message": "Dans la liste d'exceptions"
-    },
     "cantAddPage": {
         "message": "Page non valide"
-    },
-    "addCurrentHost": {
-        "message": "Ajouter le site à la liste blanche"
-    },
-    "removeCurrentHost": {
-        "message": "Retirer le site de la liste blanche"
     },
     "reloadTab": {
         "message": "Recharger la page"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "Statut"
     },
-    "statsExceptions": {
-        "message": "Exceptions"
-    },
     "statsCleaned": {
         "message": "Masquées"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "Désactivé"
-    },
-    "statusWhitelisted": {
-        "message": "En liste blanche"
     },
     "statusRestricted": {
         "message": "Restreint"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "Sombre"
     },
-    "tabWhitelist": {
-        "message": "Liste blanche"
-    },
     "tabReport": {
         "message": "Signaler"
     },
@@ -75,10 +57,10 @@
         "message": "Paramètres généraux"
     },
     "enableHideScrollbar": {
-        "message": "Activer le masquage des barres"
+        "message": "Masquer les barres de défilement par défaut"
     },
     "enableHideScrollbarDesc": {
-        "message": "Masque automatiquement les barres de défilement sur tous les sites web, sauf ceux de la liste blanche."
+        "message": "S’applique aux sites sans règle."
     },
     "statsGroup": {
         "message": "Statistiques"
@@ -96,7 +78,7 @@
         "message": "Sauvegarde et restauration"
     },
     "backupDesc": {
-        "message": "Exportez ou importez votre configuration ScrollHide et vos domaines de liste blanche."
+        "message": "Exportez ou importez votre configuration ScrollHide et vos règles par site."
     },
     "backupExport": {
         "message": "Sauvegarder dans un fichier"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "Rétablir les paramètres par défaut"
     },
-    "btnApply": {
-        "message": "Appliquer les modifications"
-    },
-    "btnRevert": {
-        "message": "Rétablir"
-    },
     "btnImportAppend": {
         "message": "Importer et ajouter"
     },
     "btnExport": {
         "message": "Exporter"
-    },
-    "whitelistWarning": {
-        "message": "Les lignes commençant par ! ou # sont traitées comme des commentaires."
     },
     "reportDesc": {
         "message": "Vous avez trouvé un site web où les barres sont visibles ou rencontré un bug ? Envoyez un rapport pour nous aider à améliorer la compatibilité !"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "Modifications enregistrées"
     },
-    "msgChangesApplied": {
-        "message": "Modifications appliquées"
-    },
     "msgInvalidConfig": {
         "message": "Fichier de configuration non valide."
     },
@@ -171,10 +141,7 @@
         "message": "Impossible d'analyser le fichier JSON de sauvegarde."
     },
     "msgConfirmReset": {
-        "message": "Voulez-vous vraiment réinitialiser tous les paramètres et la liste blanche aux valeurs par défaut ?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "Format JSON de liste blanche non valide. Un tableau de domaines ou un objet contenant un tableau « whitelist » est attendu."
+        "message": "Voulez-vous vraiment réinitialiser tous les paramètres et règles par site ?"
     },
     "msgNoValidDomains": {
         "message": "Aucune entrée de domaine valide trouvée dans le fichier."
@@ -203,30 +170,44 @@
         "message": "Cliquez pour réinitialiser le compteur"
     },
     "toggleScrollbarTitle": {
-        "message": "Activer/désactiver le masquage de la barre de défilement"
-    },
-    "whitelistPlaceholder": {
-        "message": "! Saisissez les domaines ici, un par ligne\nexample.com\n*.youtube.com"
+        "message": "Masquer ou afficher les barres de défilement sur ce site"
     },
     "toggleScrollbarCommand": {
         "message": "Masquer/afficher la barre de défilement"
     },
-    "listModeTitle": {
-        "message": "Mode de la liste de sites"
+    "tabRules": {
+        "message": "Règles par site"
     },
-    "listModeDesc": {
-        "message": "Choisissez comment les sites de la liste sont utilisés."
+    "statsRules": {
+        "message": "Règles par site"
     },
-    "listModeExclude": {
-        "message": "Masquer partout sauf sur les sites de la liste"
+    "rulesDesc": {
+        "message": "Masquez ou affichez les barres de défilement sur des sites précis. Les autres sites suivent le réglage par défaut de « Paramètres généraux ». La règle la plus précise l’emporte."
     },
-    "listModeInclude": {
-        "message": "Masquer uniquement sur les sites de la liste"
+    "ruleDomainPlaceholder": {
+        "message": "example.com ou *.example.com"
     },
-    "notListedNotice": {
-        "message": "Absent de la liste"
+    "btnAddRule": {
+        "message": "Ajouter"
     },
-    "statusNotListed": {
-        "message": "Non listé"
+    "btnRemoveRule": {
+        "message": "Supprimer la règle"
+    },
+    "rulesEmpty": {
+        "message": "Aucune règle pour le moment."
+    },
+    "msgInvalidDomain": {
+        "message": "Saisissez un domaine valide, par exemple example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "Fichier non valide. Attendu : une règle par ligne (example.com hide), un tableau JSON de domaines ou une sauvegarde des paramètres."
+    },
+    "ruleNotice": {
+        "message": "Règle du site : $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

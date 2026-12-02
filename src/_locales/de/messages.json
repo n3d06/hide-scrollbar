@@ -3,22 +3,13 @@
         "message": "Scrollleiste ausblenden"
     },
     "extDesc": {
-        "message": "Blendet Scrollleisten für eine sauberere Benutzeroberfläche automatisch aus. Unterstützt Whitelist und Umschaltung."
+        "message": "Blendet Bildlaufleisten automatisch aus für eine aufgeräumte Oberfläche. Unterstützt Regeln pro Website und schnelles Umschalten."
     },
     "restrictedNotice": {
         "message": "Eingeschränkte Seite"
     },
-    "whitelistedNotice": {
-        "message": "In der Ausnahmeliste"
-    },
     "cantAddPage": {
         "message": "Ungültige Seite"
-    },
-    "addCurrentHost": {
-        "message": "Seite zur Whitelist hinzufügen"
-    },
-    "removeCurrentHost": {
-        "message": "Seite von Whitelist entfernen"
     },
     "reloadTab": {
         "message": "Seite neu laden"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "Status"
     },
-    "statsExceptions": {
-        "message": "Ausnahmen"
-    },
     "statsCleaned": {
         "message": "Ausgeblendet"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "Deaktiviert"
-    },
-    "statusWhitelisted": {
-        "message": "Auf der Whitelist"
     },
     "statusRestricted": {
         "message": "Eingeschränkt"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "Dunkel"
     },
-    "tabWhitelist": {
-        "message": "Whitelist"
-    },
     "tabReport": {
         "message": "Problem melden"
     },
@@ -75,10 +57,10 @@
         "message": "Allgemeine Einstellungen"
     },
     "enableHideScrollbar": {
-        "message": "Scrollleisten-Ausblendung aktivieren"
+        "message": "Bildlaufleisten standardmäßig ausblenden"
     },
     "enableHideScrollbarDesc": {
-        "message": "Scrollleisten auf allen Websites automatisch ausblenden, außer auf Whitelist-Seiten."
+        "message": "Gilt für Websites ohne eigene Regel."
     },
     "statsGroup": {
         "message": "Statistiken"
@@ -96,7 +78,7 @@
         "message": "Sicherung und Wiederherstellung"
     },
     "backupDesc": {
-        "message": "Exportieren oder importieren Sie Ihre ScrollHide-Konfiguration und Whitelist-Domains."
+        "message": "Exportiere oder importiere deine ScrollHide-Konfiguration und Website-Regeln."
     },
     "backupExport": {
         "message": "In Datei sichern"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "Auf Standardwerte zurücksetzen"
     },
-    "btnApply": {
-        "message": "Änderungen anwenden"
-    },
-    "btnRevert": {
-        "message": "Rückgängig"
-    },
     "btnImportAppend": {
         "message": "Importieren und anhängen"
     },
     "btnExport": {
         "message": "Exportieren"
-    },
-    "whitelistWarning": {
-        "message": "Zeilen, die mit ! oder # beginnen, werden als Kommentare behandelt."
     },
     "reportDesc": {
         "message": "Haben Sie eine Website mit sichtbaren Scrollleisten oder einen Fehler gefunden? Senden Sie einen Bericht für bessere Kompatibilität!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "Änderungen gespeichert"
     },
-    "msgChangesApplied": {
-        "message": "Änderungen übernommen"
-    },
     "msgInvalidConfig": {
         "message": "Ungültige Konfigurationsdatei."
     },
@@ -171,10 +141,7 @@
         "message": "Die JSON-Sicherungsdatei konnte nicht gelesen werden."
     },
     "msgConfirmReset": {
-        "message": "Möchten Sie wirklich alle Einstellungen und die Whitelist auf die Standardwerte zurücksetzen?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "Ungültiges Whitelist-JSON-Format. Erwartet wird ein Array von Domains oder ein Objekt mit einem „whitelist“-Array."
+        "message": "Möchtest du wirklich alle Einstellungen und Website-Regeln auf die Standardwerte zurücksetzen?"
     },
     "msgNoValidDomains": {
         "message": "Keine gültigen Domain-Einträge in der Datei gefunden."
@@ -203,30 +170,44 @@
         "message": "Klicken, um den Zähler zurückzusetzen"
     },
     "toggleScrollbarTitle": {
-        "message": "Ausblenden der Bildlaufleiste umschalten"
-    },
-    "whitelistPlaceholder": {
-        "message": "! Domains hier eingeben, eine pro Zeile\nexample.com\n*.youtube.com"
+        "message": "Bildlaufleisten auf dieser Website aus- oder einblenden"
     },
     "toggleScrollbarCommand": {
         "message": "Bildlaufleiste aus-/einblenden"
     },
-    "listModeTitle": {
-        "message": "Modus der Websiteliste"
+    "tabRules": {
+        "message": "Website-Regeln"
     },
-    "listModeDesc": {
-        "message": "Lege fest, wie die Websites in der Liste verwendet werden."
+    "statsRules": {
+        "message": "Website-Regeln"
     },
-    "listModeExclude": {
-        "message": "Überall ausblenden außer auf gelisteten Websites"
+    "rulesDesc": {
+        "message": "Bildlaufleisten auf bestimmten Websites aus- oder einblenden. Andere Websites folgen der Standardeinstellung unter „Allgemeine Einstellungen“. Die spezifischste Regel gilt."
     },
-    "listModeInclude": {
-        "message": "Nur auf gelisteten Websites ausblenden"
+    "ruleDomainPlaceholder": {
+        "message": "example.com oder *.example.com"
     },
-    "notListedNotice": {
-        "message": "Nicht in der Liste"
+    "btnAddRule": {
+        "message": "Hinzufügen"
     },
-    "statusNotListed": {
-        "message": "Nicht gelistet"
+    "btnRemoveRule": {
+        "message": "Regel entfernen"
+    },
+    "rulesEmpty": {
+        "message": "Noch keine Website-Regeln."
+    },
+    "msgInvalidDomain": {
+        "message": "Gib eine gültige Domain ein, z. B. example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "Ungültige Datei. Erwartet wird eine Regel pro Zeile (example.com hide), ein JSON-Array mit Domains oder eine Sicherung der Einstellungen."
+    },
+    "ruleNotice": {
+        "message": "Website-Regel: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

@@ -4,9 +4,9 @@ if (typeof importScripts === 'function') {
   importScripts('/shared/constants.js', '/shared/storage.js', '/features/whitelist.js');
 }
 
-const { getHideCount, getSyncState, normalizeSyncState, setHideCount } = globalThis.ScrollHideStorage;
-const { applyInFrame, buildMatcher, isRestrictedUrl, shouldHideOn, whitelistToExcludeMatches } =
-  globalThis.ScrollHideWhitelist;
+const { getHideCount, getSyncState, migrateLegacySettings, normalizeSyncState, setHideCount } =
+  globalThis.ScrollHideStorage;
+const { applyInFrame, buildMatcher, isRestrictedUrl, rulesToScopes, shouldHideOn } = globalThis.ScrollHideWhitelist;
 const { CSS_FILE, CSS_MARKER, ICONS, OFF_ATTR, SCRIPT_ID, STYLE_ID } = globalThis.ScrollHideConstants;
 
 const ignore = () => {};
@@ -88,36 +88,31 @@ const updateAllIcons = async (state, tabs) => {
 
 /* ── Registered CSS (new page loads) ──────────────────────── */
 
-const syncRegisteredCss = async ({ scrollbarHidden, whitelist, listMode }) => {
-  const [existing] = await chrome.scripting.getRegisteredContentScripts({ ids: [SCRIPT_ID] });
-  const patterns = whitelistToExcludeMatches(whitelist);
-  const onlyListed = listMode === 'include';
+const isOurScript = (id) => id === SCRIPT_ID || id.startsWith(`${SCRIPT_ID}-`);
 
-  // "Only listed sites" with an empty list hides nowhere (and matches: [] is rejected)
-  if (!scrollbarHidden || (onlyListed && !patterns.length)) {
-    if (existing) await chrome.scripting.unregisterContentScripts({ ids: [SCRIPT_ID] });
-    return;
+// One registration per scope: SCRIPT_ID for the default ("hide everywhere"), SCRIPT_ID-N for
+// groups of "hide" rules. Existing ones are updated in place, so new page loads never miss
+// the stylesheet while settings change.
+const syncRegisteredCss = async ({ scrollbarHidden, rules }) => {
+  const scopes = rulesToScopes(rules, scrollbarHidden);
+  const ruleScopes = scrollbarHidden ? scopes.slice(1) : scopes;
+  const wanted = [
+    ...(scrollbarHidden ? [{ id: SCRIPT_ID, ...scopes[0] }] : []),
+    ...ruleScopes.map((scope, i) => ({ id: `${SCRIPT_ID}-${i + 1}`, ...scope })),
+  ].map((script) => ({ ...script, css: [CSS_FILE] }));
+
+  const existing = new Set((await chrome.scripting.getRegisteredContentScripts()).map((s) => s.id).filter(isOurScript));
+  const toUpdate = wanted.filter((s) => existing.has(s.id));
+  const toRegister = wanted.filter((s) => !existing.has(s.id));
+  const stale = [...existing].filter((id) => !wanted.some((s) => s.id === id));
+
+  if (toUpdate.length) await chrome.scripting.updateContentScripts(toUpdate);
+  if (toRegister.length) {
+    await chrome.scripting.registerContentScripts(
+      toRegister.map((s) => ({ ...s, allFrames: true, runAt: 'document_start', persistAcrossSessions: true })),
+    );
   }
-
-  const scope = onlyListed
-    ? { matches: patterns, excludeMatches: [] }
-    : { matches: ['<all_urls>'], excludeMatches: patterns };
-  if (existing) {
-    // Atomic update: no window where new pages load without the stylesheet
-    await chrome.scripting.updateContentScripts([{ id: SCRIPT_ID, css: [CSS_FILE], ...scope }]);
-    return;
-  }
-
-  await chrome.scripting.registerContentScripts([
-    {
-      id: SCRIPT_ID,
-      ...scope,
-      css: [CSS_FILE],
-      allFrames: true,
-      runAt: 'document_start',
-      persistAcrossSessions: true,
-    },
-  ]);
+  if (stale.length) await chrome.scripting.unregisterContentScripts({ ids: stale });
 };
 
 /* ── Already-open tabs (no reload needed) ─────────────────── */
@@ -126,8 +121,8 @@ const FRAME_NAMES = { offAttr: OFF_ATTR, marker: CSS_MARKER, legacyStyleId: STYL
 
 // Brings already-open tabs in line with the state, without a reload. The stylesheet is
 // inserted only into frames that lack it, so pages that already have it are not restyled.
-const syncOpenTabs = async ({ scrollbarHidden, whitelist, listMode }, tabs) => {
-  const matcher = buildMatcher(whitelist);
+const syncOpenTabs = async ({ scrollbarHidden, rules }, tabs) => {
+  const matcher = buildMatcher(rules);
 
   await Promise.all(
     tabs.map(async (tab) => {
@@ -136,7 +131,7 @@ const syncOpenTabs = async ({ scrollbarHidden, whitelist, listMode }, tabs) => {
         const results = await chrome.scripting.executeScript({
           target: { tabId: tab.id, allFrames: true },
           func: applyInFrame,
-          args: [scrollbarHidden, matcher, FRAME_NAMES, listMode],
+          args: [scrollbarHidden, matcher, FRAME_NAMES],
         });
         const frameIds = results.filter((r) => r.result === true).map((r) => r.frameId);
         if (frameIds.length) {
@@ -165,6 +160,8 @@ const incrementHideCount = () =>
 /* ── Events ───────────────────────────────────────────────── */
 
 chrome.runtime.onInstalled.addListener(async () => {
+  await migrateLegacySettings().catch((err) => console.error('[Background] Migration failed', err));
+  cachedState = null;
   applyState(await getState());
 });
 
@@ -203,7 +200,7 @@ chrome.tabs.onActivated.addListener(async ({ tabId }) => {
 });
 
 chrome.storage.onChanged.addListener(async (changes, namespace) => {
-  if (namespace !== 'sync' || (!changes.scrollbarHidden && !changes.whitelist && !changes.listMode)) return;
+  if (namespace !== 'sync' || (!changes.scrollbarHidden && !changes.rules)) return;
   const state = { ...(await getState()) };
   for (const [key, { newValue }] of Object.entries(changes)) state[key] = newValue;
   cachedState = normalizeSyncState(state);

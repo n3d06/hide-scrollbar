@@ -5,8 +5,16 @@ require('../../src/shared/constants.js');
 require('../../src/features/whitelist.js');
 require('../../src/shared/storage.js');
 
-const { applyTheme, getHideCount, getSyncState, normalizeSyncState, parseBackup, setHideCount, setSyncValue } =
-  globalThis.ScrollHideStorage;
+const {
+  applyTheme,
+  getHideCount,
+  getSyncState,
+  migrateLegacySettings,
+  normalizeSyncState,
+  parseBackup,
+  setHideCount,
+  setSyncValue,
+} = globalThis.ScrollHideStorage;
 const { DEFAULT_SYNC_STATE } = globalThis.ScrollHideConstants;
 
 // Minimal chrome.storage mock with the MV3 Promise API
@@ -44,18 +52,14 @@ describe('normalizeSyncState', () => {
     assert.equal(normalizeSyncState({ scrollbarHidden: false }).scrollbarHidden, false);
   });
 
-  test('drops non-string whitelist entries and unknown themes', () => {
-    const state = normalizeSyncState({ whitelist: ['a.com', 1, null], theme: 'purple' });
-    assert.deepEqual(state.whitelist, ['a.com']);
+  test('cleans rules and drops unknown themes', () => {
+    const state = normalizeSyncState({ rules: { 'A.com': 'hide', 'b.com': 'nope' }, theme: 'purple' });
+    assert.deepEqual(state.rules, { 'a.com': 'hide' });
     assert.equal(state.theme, 'system');
   });
 
-  test('unknown list modes fall back to exclude', () => {
-    assert.equal(normalizeSyncState({ listMode: 'everything' }).listMode, 'exclude');
-  });
-
   test('keeps valid values', () => {
-    const raw = { scrollbarHidden: false, whitelist: ['a.com'], listMode: 'include', theme: 'dark' };
+    const raw = { scrollbarHidden: false, rules: { 'a.com': 'hide' }, theme: 'dark' };
     assert.deepEqual(normalizeSyncState(raw), raw);
   });
 });
@@ -63,15 +67,23 @@ describe('normalizeSyncState', () => {
 describe('parseBackup', () => {
   test('restores only valid keys', () => {
     assert.deepEqual(
-      parseBackup({
-        scrollbarHidden: 'yes',
-        whitelist: ['B.com', '# note', 'a.com'],
-        listMode: 'include',
-        theme: 'dark',
-        extra: 1,
-      }),
-      { whitelist: ['a.com', 'b.com'], listMode: 'include', theme: 'dark' },
+      parseBackup({ scrollbarHidden: 'yes', rules: { 'B.com': 'hide', '# note': 'show' }, theme: 'dark', extra: 1 }),
+      { rules: { 'b.com': 'hide' }, theme: 'dark' },
     );
+  });
+
+  test('a backup from before site rules: the whitelist becomes "show" rules', () => {
+    assert.deepEqual(parseBackup({ scrollbarHidden: true, whitelist: ['B.com', '# note', 'a.com'] }), {
+      scrollbarHidden: true,
+      rules: { 'a.com': 'show', 'b.com': 'show' },
+    });
+  });
+
+  test('a backup with listMode "include": "hide" rules, nothing hidden elsewhere', () => {
+    assert.deepEqual(parseBackup({ scrollbarHidden: true, whitelist: ['youtube.com'], listMode: 'include' }), {
+      scrollbarHidden: false,
+      rules: { 'youtube.com': 'hide' },
+    });
   });
 
   test('a partial backup leaves other settings out', () => {
@@ -83,10 +95,41 @@ describe('parseBackup', () => {
   });
 });
 
+describe('migrateLegacySettings', () => {
+  test('turns a stored whitelist into "show" rules and keeps the old key', async () => {
+    const { sync } = mockChrome({ sync: { scrollbarHidden: true, whitelist: ['a.com'] } });
+    await migrateLegacySettings();
+    assert.deepEqual(sync.data.rules, { 'a.com': 'show' });
+    assert.equal(sync.data.scrollbarHidden, true);
+    assert.deepEqual(sync.data.whitelist, ['a.com']);
+  });
+
+  test('listMode "include" becomes "hide" rules with the default set to show', async () => {
+    const { sync } = mockChrome({ sync: { scrollbarHidden: true, whitelist: ['youtube.com'], listMode: 'include' } });
+    await migrateLegacySettings();
+    assert.deepEqual(sync.data.rules, { 'youtube.com': 'hide' });
+    assert.equal(sync.data.scrollbarHidden, false);
+  });
+
+  test('runs once: existing rules are left alone', async () => {
+    const { sync } = mockChrome({ sync: { whitelist: ['a.com'], rules: { 'b.com': 'hide' } } });
+    await migrateLegacySettings();
+    assert.deepEqual(sync.data.rules, { 'b.com': 'hide' });
+  });
+
+  test('nothing to do for a fresh install or outside an extension', async () => {
+    const { sync } = mockChrome();
+    await migrateLegacySettings();
+    assert.equal(sync.data.rules, undefined);
+    delete globalThis.chrome;
+    await assert.doesNotReject(migrateLegacySettings());
+  });
+});
+
 describe('getSyncState', () => {
   test('fills in defaults for missing keys', async () => {
-    mockChrome({ sync: { whitelist: ['a.com'] } });
-    assert.deepEqual(await getSyncState(), { ...DEFAULT_SYNC_STATE, whitelist: ['a.com'] });
+    mockChrome({ sync: { rules: { 'a.com': 'hide' } } });
+    assert.deepEqual(await getSyncState(), { ...DEFAULT_SYNC_STATE, rules: { 'a.com': 'hide' } });
   });
 
   test('normalizes what is stored', async () => {

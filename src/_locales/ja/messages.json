@@ -3,22 +3,13 @@
         "message": "スクロールバーを隠す"
     },
     "extDesc": {
-        "message": "すっきりしたインターフェースのためにスクロールバーを自動で非表示にします。ホワイトリストと切り替えに対応。"
+        "message": "スクロールバーを自動で非表示にし、すっきりした画面にします。サイトごとのルールと素早い切り替えに対応。"
     },
     "restrictedNotice": {
         "message": "制限されたページ"
     },
-    "whitelistedNotice": {
-        "message": "例外リスト内"
-    },
     "cantAddPage": {
         "message": "無効なページ"
-    },
-    "addCurrentHost": {
-        "message": "ホワイトリストに追加"
-    },
-    "removeCurrentHost": {
-        "message": "ホワイトリストから削除"
     },
     "reloadTab": {
         "message": "ページを再読み込み"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "状態"
     },
-    "statsExceptions": {
-        "message": "例外数"
-    },
     "statsCleaned": {
         "message": "非表示数"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "無効"
-    },
-    "statusWhitelisted": {
-        "message": "ホワイトリスト登録済み"
     },
     "statusRestricted": {
         "message": "制限あり"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "ダーク"
     },
-    "tabWhitelist": {
-        "message": "ホワイトリスト"
-    },
     "tabReport": {
         "message": "問題の報告"
     },
@@ -75,10 +57,10 @@
         "message": "一般設定"
     },
     "enableHideScrollbar": {
-        "message": "スクロールバーの非表示を有効にする"
+        "message": "既定でスクロールバーを非表示"
     },
     "enableHideScrollbarDesc": {
-        "message": "ホワイトリスト以外のすべてのウェブサイトでスクロールバーを自動的に非表示にします。"
+        "message": "ルールのないサイトに適用されます。"
     },
     "statsGroup": {
         "message": "統計情報"
@@ -96,7 +78,7 @@
         "message": "バックアップと復元"
     },
     "backupDesc": {
-        "message": "ScrollHideの設定とホワイトリストドメインをエクスポートまたはインポートします。"
+        "message": "ScrollHide の設定とサイトルールをエクスポートまたはインポートします。"
     },
     "backupExport": {
         "message": "ファイルにバックアップ"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "初期設定に戻す"
     },
-    "btnApply": {
-        "message": "変更を適用"
-    },
-    "btnRevert": {
-        "message": "元に戻す"
-    },
     "btnImportAppend": {
         "message": "インポートして追加"
     },
     "btnExport": {
         "message": "エクスポート"
-    },
-    "whitelistWarning": {
-        "message": "! または # で始まる行はコメントとして扱われます。"
     },
     "reportDesc": {
         "message": "スクロールバーが表示されたままのサイトやバグを発見しましたか？互換性向上のためレポートをお寄せください！"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "変更を保存しました"
     },
-    "msgChangesApplied": {
-        "message": "変更を適用しました"
-    },
     "msgInvalidConfig": {
         "message": "無効な設定ファイルです。"
     },
@@ -171,10 +141,7 @@
         "message": "バックアップのJSONファイルを解析できませんでした。"
     },
     "msgConfirmReset": {
-        "message": "すべての設定とホワイトリストを初期状態にリセットしてもよろしいですか？"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "ホワイトリストのJSON形式が無効です。ドメインの配列、または「whitelist」配列を含むオブジェクトが必要です。"
+        "message": "すべての設定とサイトルールを既定値にリセットしますか？"
     },
     "msgNoValidDomains": {
         "message": "ファイルに有効なドメインがありません。"
@@ -203,30 +170,44 @@
         "message": "クリックしてカウンターをリセット"
     },
     "toggleScrollbarTitle": {
-        "message": "スクロールバーの非表示を切り替え"
-    },
-    "whitelistPlaceholder": {
-        "message": "! ドメインを1行に1つずつ入力\nexample.com\n*.youtube.com"
+        "message": "このサイトでスクロールバーを非表示または表示"
     },
     "toggleScrollbarCommand": {
         "message": "スクロールバーの表示/非表示を切り替え"
     },
-    "listModeTitle": {
-        "message": "サイトリストのモード"
+    "tabRules": {
+        "message": "サイトルール"
     },
-    "listModeDesc": {
-        "message": "リスト内のサイトの扱い方を選択します。"
+    "statsRules": {
+        "message": "サイトルール"
     },
-    "listModeExclude": {
-        "message": "リストのサイト以外ですべて非表示"
+    "rulesDesc": {
+        "message": "特定のサイトでスクロールバーを非表示または表示にします。その他のサイトは「一般設定」の既定に従います。最も具体的なルールが優先されます。"
     },
-    "listModeInclude": {
-        "message": "リストのサイトでのみ非表示"
+    "ruleDomainPlaceholder": {
+        "message": "example.com または *.example.com"
     },
-    "notListedNotice": {
-        "message": "リストにありません"
+    "btnAddRule": {
+        "message": "追加"
     },
-    "statusNotListed": {
-        "message": "リスト外"
+    "btnRemoveRule": {
+        "message": "ルールを削除"
+    },
+    "rulesEmpty": {
+        "message": "サイトルールはまだありません。"
+    },
+    "msgInvalidDomain": {
+        "message": "有効なドメインを入力してください（例: example.com）"
+    },
+    "msgInvalidRulesFile": {
+        "message": "無効なファイルです。1 行に 1 つのルール（example.com hide）、ドメインの JSON 配列、または設定のバックアップが必要です。"
+    },
+    "ruleNotice": {
+        "message": "サイトルール: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

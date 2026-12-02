@@ -3,22 +3,13 @@
         "message": "إخفاء شريط التمرير"
     },
     "extDesc": {
-        "message": "إخفاء أشرطة التمرير تلقائيًا للحصول على واجهة أكثر نظافة. يدعم القائمة البيضاء والتبديل."
+        "message": "يخفي أشرطة التمرير تلقائيًا لواجهة أنظف. يدعم قواعد لكل موقع وتبديلًا سريعًا."
     },
     "restrictedNotice": {
         "message": "صفحة مقيدة"
     },
-    "whitelistedNotice": {
-        "message": "في قائمة الاستثناءات"
-    },
     "cantAddPage": {
         "message": "صفحة غير صالحة"
-    },
-    "addCurrentHost": {
-        "message": "إضافة الموقع إلى القائمة البيضاء"
-    },
-    "removeCurrentHost": {
-        "message": "إزالة الموقع من القائمة البيضاء"
     },
     "reloadTab": {
         "message": "إعادة تحميل الصفحة"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "الحالة"
     },
-    "statsExceptions": {
-        "message": "الاستثناءات"
-    },
     "statsCleaned": {
         "message": "تم تنظيفها"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "معطل"
-    },
-    "statusWhitelisted": {
-        "message": "في القائمة البيضاء"
     },
     "statusRestricted": {
         "message": "مقيد"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "داكن"
     },
-    "tabWhitelist": {
-        "message": "القائمة البيضاء"
-    },
     "tabReport": {
         "message": "إبلاغ"
     },
@@ -75,10 +57,10 @@
         "message": "الإعدادات العامة"
     },
     "enableHideScrollbar": {
-        "message": "تمكين إخفاء شريط التمرير"
+        "message": "إخفاء أشرطة التمرير افتراضيًا"
     },
     "enableHideScrollbarDesc": {
-        "message": "إخفاء أشرطة التمرير تلقائيًا عبر جميع مواقع الويب ما لم تكن في القائمة البيضاء."
+        "message": "ينطبق على المواقع التي ليس لها قاعدة."
     },
     "statsGroup": {
         "message": "الإحصائيات"
@@ -96,7 +78,7 @@
         "message": "النسخ الاحتياطي والاستعادة"
     },
     "backupDesc": {
-        "message": "تصدير أو استيراد إعدادات ScrollHide ونطاقات القائمة البيضاء الخاصة بك."
+        "message": "تصدير أو استيراد إعدادات ScrollHide وقواعد المواقع."
     },
     "backupExport": {
         "message": "نسخ احتياطي إلى ملف"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "إعادة التعيين إلى الإعدادات الافتراضية"
     },
-    "btnApply": {
-        "message": "تطبيق التغييرات"
-    },
-    "btnRevert": {
-        "message": "تراجع"
-    },
     "btnImportAppend": {
         "message": "استيراد وإلحاق"
     },
     "btnExport": {
         "message": "تصدير"
-    },
-    "whitelistWarning": {
-        "message": "تعتبر الأسطر التي تبدأ بـ ! أو # تعليقات."
     },
     "reportDesc": {
         "message": "هل عثرت على موقع ويب لا تزال أشرطة التمرير فيه مرئية أو واجهت خطأ؟ أرسل تقريرًا لمساعدتنا في تحسين التوافق!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "تم حفظ التغييرات"
     },
-    "msgChangesApplied": {
-        "message": "تم تطبيق التغييرات"
-    },
     "msgInvalidConfig": {
         "message": "ملف الإعدادات غير صالح."
     },
@@ -171,10 +141,7 @@
         "message": "فشل تحليل ملف النسخة الاحتياطية JSON."
     },
     "msgConfirmReset": {
-        "message": "هل أنت متأكد أنك تريد إعادة ضبط جميع الإعدادات والقائمة البيضاء إلى الوضع الافتراضي؟"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "تنسيق JSON للقائمة البيضاء غير صالح. المتوقع مصفوفة نطاقات أو كائن يحتوي على مصفوفة \"whitelist\"."
+        "message": "هل أنت متأكد من إعادة تعيين جميع الإعدادات وقواعد المواقع إلى الوضع الافتراضي؟"
     },
     "msgNoValidDomains": {
         "message": "لم يتم العثور على أي نطاقات صالحة في الملف."
@@ -203,30 +170,44 @@
         "message": "انقر لإعادة ضبط العدّاد"
     },
     "toggleScrollbarTitle": {
-        "message": "تبديل إخفاء شريط التمرير"
-    },
-    "whitelistPlaceholder": {
-        "message": "! أدخل النطاقات هنا، نطاق في كل سطر\nexample.com\n*.youtube.com"
+        "message": "إخفاء أشرطة التمرير أو إظهارها في هذا الموقع"
     },
     "toggleScrollbarCommand": {
         "message": "تبديل إخفاء/إظهار شريط التمرير"
     },
-    "listModeTitle": {
-        "message": "وضع قائمة المواقع"
+    "tabRules": {
+        "message": "قواعد المواقع"
     },
-    "listModeDesc": {
-        "message": "اختر كيفية استخدام المواقع الموجودة في القائمة."
+    "statsRules": {
+        "message": "قواعد المواقع"
     },
-    "listModeExclude": {
-        "message": "الإخفاء في كل مكان باستثناء المواقع المدرجة"
+    "rulesDesc": {
+        "message": "إخفاء أشرطة التمرير أو إظهارها في مواقع محددة. تتبع المواقع الأخرى الإعداد الافتراضي في «الإعدادات العامة». تُطبَّق القاعدة الأكثر تحديدًا."
     },
-    "listModeInclude": {
-        "message": "الإخفاء في المواقع المدرجة فقط"
+    "ruleDomainPlaceholder": {
+        "message": "example.com أو *.example.com"
     },
-    "notListedNotice": {
-        "message": "غير موجود في القائمة"
+    "btnAddRule": {
+        "message": "إضافة"
     },
-    "statusNotListed": {
-        "message": "غير مدرج"
+    "btnRemoveRule": {
+        "message": "إزالة القاعدة"
+    },
+    "rulesEmpty": {
+        "message": "لا توجد قواعد مواقع بعد."
+    },
+    "msgInvalidDomain": {
+        "message": "أدخل نطاقًا صالحًا، مثل example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "ملف غير صالح. المتوقع قاعدة واحدة في كل سطر (example.com hide)، أو مصفوفة JSON من النطاقات، أو نسخة احتياطية للإعدادات."
+    },
+    "ruleNotice": {
+        "message": "قاعدة الموقع: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

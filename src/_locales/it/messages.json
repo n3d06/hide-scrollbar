@@ -3,22 +3,13 @@
         "message": "Nascondi Barra di Scorrimento"
     },
     "extDesc": {
-        "message": "Nasconde automaticamente le barre di scorrimento per un'interfaccia più pulita. Supporta whitelist e interruttore."
+        "message": "Nasconde automaticamente le barre di scorrimento per un’interfaccia più pulita. Supporta regole per sito e un interruttore rapido."
     },
     "restrictedNotice": {
         "message": "Pagina limitata"
     },
-    "whitelistedNotice": {
-        "message": "Nell'elenco eccezioni"
-    },
     "cantAddPage": {
         "message": "Pagina non valida"
-    },
-    "addCurrentHost": {
-        "message": "Aggiungi sito alla whitelist"
-    },
-    "removeCurrentHost": {
-        "message": "Rimuovi sito dalla whitelist"
     },
     "reloadTab": {
         "message": "Ricarica pagina"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "Stato"
     },
-    "statsExceptions": {
-        "message": "Eccezioni"
-    },
     "statsCleaned": {
         "message": "Nascoste"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "Disattivato"
-    },
-    "statusWhitelisted": {
-        "message": "In whitelist"
     },
     "statusRestricted": {
         "message": "Limitato"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "Scuro"
     },
-    "tabWhitelist": {
-        "message": "Whitelist"
-    },
     "tabReport": {
         "message": "Segnala"
     },
@@ -75,10 +57,10 @@
         "message": "Impostazioni Generali"
     },
     "enableHideScrollbar": {
-        "message": "Attiva nascondi barra di scorrimento"
+        "message": "Nascondi le barre di scorrimento per impostazione predefinita"
     },
     "enableHideScrollbarDesc": {
-        "message": "Nasconde automaticamente le barre di scorrimento su tutti i siti web tranne quelli in whitelist."
+        "message": "Vale per i siti senza una regola."
     },
     "statsGroup": {
         "message": "Statistiche"
@@ -96,7 +78,7 @@
         "message": "Backup e Ripristino"
     },
     "backupDesc": {
-        "message": "Esporta o importa la configurazione di ScrollHide e i domini in whitelist."
+        "message": "Esporta o importa la configurazione di ScrollHide e le regole dei siti."
     },
     "backupExport": {
         "message": "Backup su file"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "Ripristina impostazioni predefinite"
     },
-    "btnApply": {
-        "message": "Applica modifiche"
-    },
-    "btnRevert": {
-        "message": "Ripristina"
-    },
     "btnImportAppend": {
         "message": "Importa e aggiungi"
     },
     "btnExport": {
         "message": "Esporta"
-    },
-    "whitelistWarning": {
-        "message": "Le righe che iniziano con ! o # sono considerate commenti."
     },
     "reportDesc": {
         "message": "Hai trovato un sito con barre visibili o un bug? Invia una segnalazione per migliorare la compatibilità!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "Modifiche salvate"
     },
-    "msgChangesApplied": {
-        "message": "Modifiche applicate"
-    },
     "msgInvalidConfig": {
         "message": "File di configurazione non valido."
     },
@@ -171,10 +141,7 @@
         "message": "Impossibile analizzare il file JSON di backup."
     },
     "msgConfirmReset": {
-        "message": "Vuoi davvero ripristinare tutte le impostazioni e la whitelist ai valori predefiniti?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "Formato JSON della whitelist non valido. Previsto un array di domini o un oggetto contenente un array \"whitelist\"."
+        "message": "Vuoi davvero ripristinare tutte le impostazioni e le regole dei siti ai valori predefiniti?"
     },
     "msgNoValidDomains": {
         "message": "Nessun dominio valido trovato nel file."
@@ -203,30 +170,44 @@
         "message": "Fai clic per azzerare il contatore"
     },
     "toggleScrollbarTitle": {
-        "message": "Attiva/disattiva nascondi barra di scorrimento"
-    },
-    "whitelistPlaceholder": {
-        "message": "! Inserisci i domini qui, uno per riga\nexample.com\n*.youtube.com"
+        "message": "Nascondi o mostra le barre di scorrimento su questo sito"
     },
     "toggleScrollbarCommand": {
         "message": "Nascondi/mostra barra di scorrimento"
     },
-    "listModeTitle": {
-        "message": "Modalità elenco siti"
+    "tabRules": {
+        "message": "Regole dei siti"
     },
-    "listModeDesc": {
-        "message": "Scegli come vengono usati i siti dell'elenco."
+    "statsRules": {
+        "message": "Regole dei siti"
     },
-    "listModeExclude": {
-        "message": "Nascondi ovunque tranne sui siti dell'elenco"
+    "rulesDesc": {
+        "message": "Nascondi o mostra le barre di scorrimento su siti specifici. Gli altri siti seguono l’impostazione predefinita in «Impostazioni Generali». Vale la regola più specifica."
     },
-    "listModeInclude": {
-        "message": "Nascondi solo sui siti dell'elenco"
+    "ruleDomainPlaceholder": {
+        "message": "example.com o *.example.com"
     },
-    "notListedNotice": {
-        "message": "Non è nell'elenco"
+    "btnAddRule": {
+        "message": "Aggiungi"
     },
-    "statusNotListed": {
-        "message": "Non in elenco"
+    "btnRemoveRule": {
+        "message": "Rimuovi regola"
+    },
+    "rulesEmpty": {
+        "message": "Nessuna regola per ora."
+    },
+    "msgInvalidDomain": {
+        "message": "Inserisci un dominio valido, ad esempio example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "File non valido. È prevista una regola per riga (example.com hide), un array JSON di domini o un backup delle impostazioni."
+    },
+    "ruleNotice": {
+        "message": "Regola del sito: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

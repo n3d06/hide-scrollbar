@@ -3,22 +3,13 @@
         "message": "Itago ang Scrollbar"
     },
     "extDesc": {
-        "message": "Awtomatikong itinatago ang mga scrollbar. Sinusuportahan ang whitelist at toggle."
+        "message": "Awtomatikong itinatago ang mga scrollbar para sa mas malinis na interface. May panuntunan bawat site at mabilis na toggle."
     },
     "restrictedNotice": {
         "message": "Pinaghihigpitang pahina"
     },
-    "whitelistedNotice": {
-        "message": "Nasa listahan ng mga pagbubukod"
-    },
     "cantAddPage": {
         "message": "Maling pahina"
-    },
-    "addCurrentHost": {
-        "message": "Idagdag ang site sa whitelist"
-    },
-    "removeCurrentHost": {
-        "message": "Alisin ang site sa whitelist"
     },
     "reloadTab": {
         "message": "I-reload ang pahina"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "Katayuan"
     },
-    "statsExceptions": {
-        "message": "Mga Exception"
-    },
     "statsCleaned": {
         "message": "Naitago"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "Naka-disable"
-    },
-    "statusWhitelisted": {
-        "message": "Naka-whitelist"
     },
     "statusRestricted": {
         "message": "Pinaghihigpitan"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "Madilim"
     },
-    "tabWhitelist": {
-        "message": "Listahan ng Exception"
-    },
     "tabReport": {
         "message": "Mag-ulat"
     },
@@ -75,10 +57,10 @@
         "message": "Pangkalahatang Setting"
     },
     "enableHideScrollbar": {
-        "message": "I-enable ang Pagtatago ng Scrollbar"
+        "message": "Itago ang mga scrollbar bilang default"
     },
     "enableHideScrollbarDesc": {
-        "message": "Awtomatikong itago ang mga scrollbar sa lahat ng website maliban kung nasa listahan ng exception."
+        "message": "Nalalapat sa mga site na walang panuntunan."
     },
     "statsGroup": {
         "message": "Estadistika"
@@ -96,7 +78,7 @@
         "message": "Backup at Pag-restore"
     },
     "backupDesc": {
-        "message": "I-export o i-import ang iyong configuration ng ScrollHide at mga domain sa listahan ng exception."
+        "message": "I-export o i-import ang iyong ScrollHide configuration at mga panuntunan ng site."
     },
     "backupExport": {
         "message": "I-backup sa file"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "I-reset sa default"
     },
-    "btnApply": {
-        "message": "Ilapat ang mga pagbabago"
-    },
-    "btnRevert": {
-        "message": "Ibalik"
-    },
     "btnImportAppend": {
         "message": "I-import at idagdag"
     },
     "btnExport": {
         "message": "I-export"
-    },
-    "whitelistWarning": {
-        "message": "Ang mga linyang nagsisimula sa ! o # ay itinuturing na komento."
     },
     "reportDesc": {
         "message": "May nakita kang website na nakikita pa rin ang mga scrollbar, o nakaranas ng bug? Magsumite ng ulat para madagdagan namin ang suporta at mapabuti ang compatibility!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "Nai-save ang mga pagbabago"
     },
-    "msgChangesApplied": {
-        "message": "Nailapat ang mga pagbabago"
-    },
     "msgInvalidConfig": {
         "message": "Hindi wastong configuration file."
     },
@@ -171,10 +141,7 @@
         "message": "Nabigong i-parse ang backup na JSON file."
     },
     "msgConfirmReset": {
-        "message": "Sigurado ka bang gusto mong i-reset ang lahat ng setting at listahan ng exception sa default?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "Hindi wastong format ng JSON ng listahan ng exception. Inaasahan ang array ng mga domain o object na may \"whitelist\" array."
+        "message": "Sigurado ka bang gusto mong i-reset ang lahat ng setting at panuntunan ng site sa default?"
     },
     "msgNoValidDomains": {
         "message": "Walang nakitang wastong domain entry sa file."
@@ -203,30 +170,44 @@
         "message": "I-click para i-reset ang counter"
     },
     "toggleScrollbarTitle": {
-        "message": "I-toggle ang pagtatago ng scrollbar"
-    },
-    "whitelistPlaceholder": {
-        "message": "! Ilagay ang mga domain dito, isa bawat linya\nexample.com\n*.youtube.com"
+        "message": "Itago o ipakita ang mga scrollbar sa site na ito"
     },
     "toggleScrollbarCommand": {
         "message": "I-toggle ang pagtatago/pagpapakita ng scrollbar"
     },
-    "listModeTitle": {
-        "message": "Mode ng listahan ng site"
+    "tabRules": {
+        "message": "Mga panuntunan ng site"
     },
-    "listModeDesc": {
-        "message": "Piliin kung paano gagamitin ang mga site sa listahan."
+    "statsRules": {
+        "message": "Mga panuntunan ng site"
     },
-    "listModeExclude": {
-        "message": "Itago saanman maliban sa mga site sa listahan"
+    "rulesDesc": {
+        "message": "Itago o ipakita ang mga scrollbar sa partikular na mga site. Sinusunod ng ibang site ang default sa \"Pangkalahatang Setting\". Ang pinakaispesipikong panuntunan ang masusunod."
     },
-    "listModeInclude": {
-        "message": "Itago lamang sa mga site sa listahan"
+    "ruleDomainPlaceholder": {
+        "message": "example.com o *.example.com"
     },
-    "notListedNotice": {
-        "message": "Wala sa listahan"
+    "btnAddRule": {
+        "message": "Idagdag"
     },
-    "statusNotListed": {
-        "message": "Hindi nakalista"
+    "btnRemoveRule": {
+        "message": "Alisin ang panuntunan"
+    },
+    "rulesEmpty": {
+        "message": "Wala pang panuntunan ng site."
+    },
+    "msgInvalidDomain": {
+        "message": "Maglagay ng wastong domain, gaya ng example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "Di-wastong file. Inaasahan ang isang panuntunan bawat linya (example.com hide), isang JSON array ng mga domain, o isang backup ng mga setting."
+    },
+    "ruleNotice": {
+        "message": "Panuntunan ng site: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

@@ -15,9 +15,10 @@
         <div class="brand">
           <img src="assets/icons/icon48.png" alt="Hide Scrollbar" class="logo" />
           <span class="brand-name" data-i18n="extName">Hide Scrollbar</span>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <h1 class="page-title" data-i18n="settings">Settings</h1>
           <span class="version" id="extVersion">v2.2</span>
         </div>
-        <h1 class="page-title" data-i18n="settings">Settings</h1>
       </header>
 
       <div class="page-body">
@@ -27,7 +28,7 @@
             <button type="button" class="nav-item" data-nav="general" data-i18n="generalSettingsGroup">
               General Settings
             </button>
-            <button type="button" class="nav-item" data-nav="whitelist" data-i18n="tabWhitelist">Whitelist</button>
+            <button type="button" class="nav-item" data-nav="rules" data-i18n="tabRules">Site rules</button>
             <button type="button" class="nav-item" data-nav="data" data-i18n="statsGroup">Statistics</button>
             <button type="button" class="nav-item" data-nav="report" data-i18n="tabReport">Report</button>
           </nav>
@@ -96,10 +97,8 @@
             <div class="rows">
               <label class="row" for="settingHideScrollbar">
                 <div class="row-text">
-                  <div class="row-name" data-i18n="enableHideScrollbar">Enable Scrollbar Hiding</div>
-                  <div class="row-hint" data-i18n="enableHideScrollbarDesc">
-                    Automatically hide scrollbars across all websites unless whitelisted.
-                  </div>
+                  <div class="row-name" data-i18n="enableHideScrollbar">Hide scrollbars by default</div>
+                  <div class="row-hint" data-i18n="enableHideScrollbarDesc">Applies to sites without a site rule.</div>
                 </div>
                 <input type="checkbox" id="settingHideScrollbar" class="toggle" role="switch" />
               </label>
@@ -154,29 +153,16 @@
             </div>
           </section>
 
-          <!-- Whitelist -->
-          <section class="panel" data-panel="whitelist" hidden>
+          <!-- Site rules -->
+          <section class="panel" data-panel="rules" hidden>
             <div class="panel-head">
-              <h2 class="panel-title" data-i18n="tabWhitelist">Whitelist</h2>
+              <h2 class="panel-title" data-i18n="tabRules">Site rules</h2>
               <span id="saveIndicator" class="save-indicator" role="status"></span>
             </div>
-            <p class="panel-desc" data-i18n="whitelistWarning">
-              Sites listed here will keep their original scrollbars (one domain per line). Lines starting with ! or #
-              are comments.
+            <p class="panel-desc" data-i18n="rulesDesc">
+              Hide or show scrollbars on specific sites. Other sites follow the default in General Settings. The most
+              specific rule wins.
             </p>
-
-            <div class="rows">
-              <div class="row">
-                <div class="row-text">
-                  <div class="row-name" data-i18n="listModeTitle">Site list mode</div>
-                  <div class="row-hint" data-i18n="listModeDesc">Choose how the sites in the list are used.</div>
-                </div>
-                <select id="settingListMode" class="select-input">
-                  <option value="exclude" data-i18n="listModeExclude">Hide everywhere except listed sites</option>
-                  <option value="include" data-i18n="listModeInclude">Hide only on listed sites</option>
-                </select>
-              </div>
-            </div>
 
             <div class="editor">
               <div class="editor-head">
@@ -199,10 +185,10 @@
                       d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
                     ></path>
                   </svg>
-                  <span id="whitelistCount">0</span>
+                  <span id="rulesCount">0</span>
                 </span>
                 <div class="editor-actions">
-                  <button id="btnImportWhitelist" class="btn btn-ghost btn-sm">
+                  <button id="btnImportRules" class="btn btn-ghost btn-sm">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="14"
@@ -220,8 +206,8 @@
                     </svg>
                     <span data-i18n="btnImportAppend">Import and append</span>
                   </button>
-                  <input type="file" id="whitelistFileInput" accept=".txt,.json" hidden />
-                  <button id="btnExportWhitelist" class="btn btn-ghost btn-sm">
+                  <input type="file" id="rulesFileInput" accept=".txt,.json" hidden />
+                  <button id="btnExportRules" class="btn btn-ghost btn-sm">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="14"
@@ -242,31 +228,28 @@
                 </div>
               </div>
 
-              <div class="whitelist-editor-wrap">
-                <div class="editor-gutter" id="whitelistGutter" aria-hidden="true">1</div>
-                <textarea
-                  id="whitelistInput"
-                  class="whitelist-textarea"
+              <form id="ruleForm" class="rule-form">
+                <input
+                  id="ruleDomain"
+                  class="text-input"
+                  type="text"
                   spellcheck="false"
                   autocomplete="off"
-                  autocorrect="off"
                   autocapitalize="off"
-                  data-i18n="whitelistPlaceholder"
-                  placeholder="! Enter domains here, one per line&#10;example.com&#10;*.youtube.com"
-                ></textarea>
-              </div>
-            </div>
+                  aria-label="Domain"
+                  data-i18n="ruleDomainPlaceholder"
+                  data-i18n-aria-label="ruleDomainPlaceholder"
+                  placeholder="example.com or *.example.com"
+                />
+                <select id="ruleValue" class="select-input rule-select" aria-label="Hide or show">
+                  <option value="hide" data-i18n="toggleHide">Hide</option>
+                  <option value="show" data-i18n="toggleShow">Show</option>
+                </select>
+                <button type="submit" class="btn btn-primary btn-sm" data-i18n="btnAddRule">Add</button>
+              </form>
 
-            <div class="editor-footer">
-              <span class="kbd-hint" aria-hidden="true"><kbd id="saveShortcutMod">Ctrl</kbd><kbd>S</kbd></span>
-              <div class="btn-group">
-                <button id="btnRevertWhitelist" class="btn btn-secondary" disabled>
-                  <span data-i18n="btnRevert">Revert</span>
-                </button>
-                <button id="btnApplyWhitelist" class="btn btn-primary" disabled>
-                  <span data-i18n="btnApply">Apply changes</span>
-                </button>
-              </div>
+              <ul id="ruleList" class="rule-list"></ul>
+              <p id="rulesEmpty" class="rules-empty" data-i18n="rulesEmpty">No site rules yet.</p>
             </div>
           </section>
 
@@ -296,7 +279,7 @@
 
             <h2 class="panel-title spaced" data-i18n="backupGroup">Backup and Restore</h2>
             <p class="panel-desc" data-i18n="backupDesc">
-              Export or import your ScrollHide configuration and whitelist domains.
+              Export or import your ScrollHide configuration and site rules.
             </p>
             <div class="btn-group">
               <button id="btnExportSettings" class="btn btn-secondary">

@@ -3,22 +3,13 @@
         "message": "Skrýt Posuvník"
     },
     "extDesc": {
-        "message": "Automaticky skrývá posuvníky pro čistší rozhraní. Podporuje whitelist a přepínání."
+        "message": "Automaticky skrývá posuvníky pro čistší rozhraní. Podporuje pravidla pro jednotlivé weby a rychlé přepínání."
     },
     "restrictedNotice": {
         "message": "Omezená stránka"
     },
-    "whitelistedNotice": {
-        "message": "V seznamu výjimek"
-    },
     "cantAddPage": {
         "message": "Neplatná stránka"
-    },
-    "addCurrentHost": {
-        "message": "Přidat web na seznam výjimek"
-    },
-    "removeCurrentHost": {
-        "message": "Odebrat web ze seznamu výjimek"
     },
     "reloadTab": {
         "message": "Znovu načíst stránku"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "Stav"
     },
-    "statsExceptions": {
-        "message": "Výjimky"
-    },
     "statsCleaned": {
         "message": "Skryto"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "Vypnuto"
-    },
-    "statusWhitelisted": {
-        "message": "Výjimka"
     },
     "statusRestricted": {
         "message": "Omezeno"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "Tmavý"
     },
-    "tabWhitelist": {
-        "message": "Seznam výjimek"
-    },
     "tabReport": {
         "message": "Nahlásit"
     },
@@ -75,10 +57,10 @@
         "message": "Obecné nastavení"
     },
     "enableHideScrollbar": {
-        "message": "Povolit skrývání posuvníků"
+        "message": "Ve výchozím stavu skrývat posuvníky"
     },
     "enableHideScrollbarDesc": {
-        "message": "Automaticky skrývat posuvníky na všech webech, pokud nejsou na seznamu výjimek."
+        "message": "Platí pro weby bez vlastního pravidla."
     },
     "statsGroup": {
         "message": "Statistiky"
@@ -96,7 +78,7 @@
         "message": "Záloha a obnovení"
     },
     "backupDesc": {
-        "message": "Exportujte nebo importujte konfiguraci ScrollHide a domény ze seznamu výjimek."
+        "message": "Exportujte nebo importujte konfiguraci ScrollHide a pravidla webů."
     },
     "backupExport": {
         "message": "Zálohovat do souboru"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "Obnovit výchozí nastavení"
     },
-    "btnApply": {
-        "message": "Použít změny"
-    },
-    "btnRevert": {
-        "message": "Vrátit zpět"
-    },
     "btnImportAppend": {
         "message": "Importovat a připojit"
     },
     "btnExport": {
         "message": "Exportovat"
-    },
-    "whitelistWarning": {
-        "message": "Řádky začínající ! nebo # se považují za komentáře."
     },
     "reportDesc": {
         "message": "Našli jste web, kde jsou posuvníky stále vidět, nebo jste narazili na chybu? Odešlete hlášení, abychom mohli přidat podporu a zlepšit kompatibilitu!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "Změny uloženy"
     },
-    "msgChangesApplied": {
-        "message": "Změny použity"
-    },
     "msgInvalidConfig": {
         "message": "Neplatný konfigurační soubor."
     },
@@ -171,10 +141,7 @@
         "message": "Nepodařilo se zpracovat záložní soubor JSON."
     },
     "msgConfirmReset": {
-        "message": "Opravdu chcete obnovit výchozí hodnoty všech nastavení a seznamu výjimek?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "Neplatný formát JSON seznamu výjimek. Očekává se pole domén nebo objekt obsahující pole \"whitelist\"."
+        "message": "Opravdu chcete obnovit všechna nastavení a pravidla webů na výchozí hodnoty?"
     },
     "msgNoValidDomains": {
         "message": "V souboru nebyly nalezeny žádné platné domény."
@@ -203,30 +170,44 @@
         "message": "Kliknutím vynulujete počítadlo"
     },
     "toggleScrollbarTitle": {
-        "message": "Přepnout skrývání posuvníku"
-    },
-    "whitelistPlaceholder": {
-        "message": "! Zadejte domény, jednu na řádek\nexample.com\n*.youtube.com"
+        "message": "Skrýt nebo zobrazit posuvníky na tomto webu"
     },
     "toggleScrollbarCommand": {
         "message": "Přepnout skrytí/zobrazení posuvníku"
     },
-    "listModeTitle": {
-        "message": "Režim seznamu webů"
+    "tabRules": {
+        "message": "Pravidla webů"
     },
-    "listModeDesc": {
-        "message": "Vyberte, jak se použijí weby v seznamu."
+    "statsRules": {
+        "message": "Pravidla webů"
     },
-    "listModeExclude": {
-        "message": "Skrýt všude kromě webů v seznamu"
+    "rulesDesc": {
+        "message": "Skrýt nebo zobrazit posuvníky na konkrétních webech. Ostatní weby se řídí výchozím nastavením v části „Obecné nastavení“. Platí nejkonkrétnější pravidlo."
     },
-    "listModeInclude": {
-        "message": "Skrýt jen na webech v seznamu"
+    "ruleDomainPlaceholder": {
+        "message": "example.com nebo *.example.com"
     },
-    "notListedNotice": {
-        "message": "Není v seznamu"
+    "btnAddRule": {
+        "message": "Přidat"
     },
-    "statusNotListed": {
-        "message": "Mimo seznam"
+    "btnRemoveRule": {
+        "message": "Odebrat pravidlo"
+    },
+    "rulesEmpty": {
+        "message": "Zatím žádná pravidla webů."
+    },
+    "msgInvalidDomain": {
+        "message": "Zadejte platnou doménu, např. example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "Neplatný soubor. Očekává se jedno pravidlo na řádek (example.com hide), pole domén ve formátu JSON nebo záloha nastavení."
+    },
+    "ruleNotice": {
+        "message": "Pravidlo webu: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

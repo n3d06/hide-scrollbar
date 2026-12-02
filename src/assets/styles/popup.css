@@ -116,15 +116,12 @@ body {
 .status-dot.disabled {
   background: var(--border-strong);
 }
-.status-dot.whitelisted {
-  background: var(--warning);
-}
 .status-dot.restricted {
   background: var(--danger);
 }
 
 /* ── Notices ── */
-.whitelisted-notice,
+.rule-notice,
 .restricted-notice {
   display: none;
   align-items: center;
@@ -135,16 +132,16 @@ body {
   text-align: center;
 }
 
-.whitelisted-notice {
-  color: var(--warning);
-  background: color-mix(in srgb, var(--warning) 10%, var(--bg));
+.rule-notice {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
 }
 .restricted-notice {
   color: var(--danger);
   background: color-mix(in srgb, var(--danger) 10%, var(--bg));
 }
 
-.whitelisted-notice.visible,
+.rule-notice.visible,
 .restricted-notice.visible {
   display: flex;
 }
@@ -181,7 +178,7 @@ body {
 /* ── Toolbar ── */
 .toolbar {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .tool-btn {

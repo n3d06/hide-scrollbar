@@ -3,22 +3,13 @@
         "message": "스크롤바 숨기기"
     },
     "extDesc": {
-        "message": "더 깔끔한 인터페이스를 위해 스크롤바를 자동으로 숨깁니다. 예외 목록 및 켜기/끄기를 지원합니다."
+        "message": "스크롤바를 자동으로 숨겨 깔끔한 화면을 제공합니다. 사이트별 규칙과 빠른 전환을 지원합니다."
     },
     "restrictedNotice": {
         "message": "제한된 페이지"
     },
-    "whitelistedNotice": {
-        "message": "예외 목록에 있음"
-    },
     "cantAddPage": {
         "message": "유효하지 않은 페이지"
-    },
-    "addCurrentHost": {
-        "message": "화이트리스트에 추가"
-    },
-    "removeCurrentHost": {
-        "message": "화이트리스트에서 제거"
     },
     "reloadTab": {
         "message": "페이지 새로고침"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "상태"
     },
-    "statsExceptions": {
-        "message": "예외 수"
-    },
     "statsCleaned": {
         "message": "정리됨"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "비활성"
-    },
-    "statusWhitelisted": {
-        "message": "화이트리스트 등록됨"
     },
     "statusRestricted": {
         "message": "제한됨"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "다크 모드"
     },
-    "tabWhitelist": {
-        "message": "화이트리스트"
-    },
     "tabReport": {
         "message": "문제 보고"
     },
@@ -75,10 +57,10 @@
         "message": "일반 설정"
     },
     "enableHideScrollbar": {
-        "message": "스크롤바 숨기기 활성화"
+        "message": "기본적으로 스크롤바 숨기기"
     },
     "enableHideScrollbarDesc": {
-        "message": "화이트리스트에 등록되지 않은 모든 웹사이트에서 스크롤바를 자동으로 숨깁니다."
+        "message": "규칙이 없는 사이트에 적용됩니다."
     },
     "statsGroup": {
         "message": "통계"
@@ -96,7 +78,7 @@
         "message": "백업 및 복원"
     },
     "backupDesc": {
-        "message": "ScrollHide 설정과 화이트리스트 도메인을 내보내거나 가져옵니다."
+        "message": "ScrollHide 설정과 사이트 규칙을 내보내거나 가져옵니다."
     },
     "backupExport": {
         "message": "파일로 백업"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "기본값으로 초기화"
     },
-    "btnApply": {
-        "message": "변경사항 적용"
-    },
-    "btnRevert": {
-        "message": "되돌리기"
-    },
     "btnImportAppend": {
         "message": "가져와서 추가"
     },
     "btnExport": {
         "message": "내보내기"
-    },
-    "whitelistWarning": {
-        "message": "! 또는 # 으로 시작하는 줄은 주석으로 처리됩니다."
     },
     "reportDesc": {
         "message": "스크롤바가 남아있는 웹사이트나 버그를 발견하셨나요? 호환성 개선을 위해 보고서를 보내주세요!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "변경 사항이 저장되었습니다"
     },
-    "msgChangesApplied": {
-        "message": "변경 사항이 적용되었습니다"
-    },
     "msgInvalidConfig": {
         "message": "잘못된 설정 파일입니다."
     },
@@ -171,10 +141,7 @@
         "message": "백업 JSON 파일을 분석하지 못했습니다."
     },
     "msgConfirmReset": {
-        "message": "모든 설정과 화이트리스트를 기본값으로 초기화하시겠습니까?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "잘못된 화이트리스트 JSON 형식입니다. 도메인 배열 또는 \"whitelist\" 배열을 포함한 객체가 필요합니다."
+        "message": "모든 설정과 사이트 규칙을 기본값으로 재설정하시겠습니까?"
     },
     "msgNoValidDomains": {
         "message": "파일에서 유효한 도메인 항목을 찾지 못했습니다."
@@ -203,30 +170,44 @@
         "message": "클릭하여 카운터 초기화"
     },
     "toggleScrollbarTitle": {
-        "message": "스크롤바 숨기기 전환"
-    },
-    "whitelistPlaceholder": {
-        "message": "! 도메인을 한 줄에 하나씩 입력\nexample.com\n*.youtube.com"
+        "message": "이 사이트에서 스크롤바 숨기기 또는 표시"
     },
     "toggleScrollbarCommand": {
         "message": "스크롤바 숨기기/표시 전환"
     },
-    "listModeTitle": {
-        "message": "사이트 목록 모드"
+    "tabRules": {
+        "message": "사이트 규칙"
     },
-    "listModeDesc": {
-        "message": "목록의 사이트를 어떻게 사용할지 선택하세요."
+    "statsRules": {
+        "message": "사이트 규칙"
     },
-    "listModeExclude": {
-        "message": "목록의 사이트를 제외한 모든 곳에서 숨기기"
+    "rulesDesc": {
+        "message": "특정 사이트에서 스크롤바를 숨기거나 표시합니다. 다른 사이트는 '일반 설정'의 기본값을 따릅니다. 가장 구체적인 규칙이 적용됩니다."
     },
-    "listModeInclude": {
-        "message": "목록의 사이트에서만 숨기기"
+    "ruleDomainPlaceholder": {
+        "message": "example.com 또는 *.example.com"
     },
-    "notListedNotice": {
-        "message": "목록에 없음"
+    "btnAddRule": {
+        "message": "추가"
     },
-    "statusNotListed": {
-        "message": "목록 외"
+    "btnRemoveRule": {
+        "message": "규칙 삭제"
+    },
+    "rulesEmpty": {
+        "message": "아직 사이트 규칙이 없습니다."
+    },
+    "msgInvalidDomain": {
+        "message": "올바른 도메인을 입력하세요(예: example.com)"
+    },
+    "msgInvalidRulesFile": {
+        "message": "잘못된 파일입니다. 한 줄에 규칙 하나(example.com hide), 도메인 JSON 배열 또는 설정 백업이 필요합니다."
+    },
+    "ruleNotice": {
+        "message": "사이트 규칙: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

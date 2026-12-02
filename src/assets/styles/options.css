@@ -97,11 +97,11 @@ body {
   margin-bottom: 28px;
 }
 
+/* Logo · name / Settings · version, all on one line */
 .brand {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 14px;
   color: var(--muted);
   font-size: 13px;
 }
@@ -117,6 +117,11 @@ body {
   color: var(--text-soft);
 }
 
+.crumb-sep {
+  color: var(--muted);
+  opacity: 0.6;
+}
+
 .version {
   padding: 1px 7px;
   border: 1px solid var(--border);
@@ -126,11 +131,9 @@ body {
 }
 
 .page-title {
-  font-family: var(--serif);
-  font-size: 30px;
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
 }
 
 .page-body {
@@ -397,7 +400,7 @@ label.row {
   gap: 8px;
 }
 
-/* ── Whitelist editor ── */
+/* ── Site rules ── */
 .save-indicator {
   display: none;
   padding: 3px 10px;
@@ -451,81 +454,78 @@ label.row {
   gap: 2px;
 }
 
-.whitelist-editor-wrap {
+.rule-form {
   display: flex;
-  height: 320px;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
 }
 
-/* Line numbers sit in the text column: no background, no divider */
-.editor-gutter {
-  flex-shrink: 0;
-  min-width: 0; /* width follows the widest line number */
-  padding: 14px 0 14px 16px;
-  color: var(--border-strong);
+.text-input {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
   font-family: var(--mono);
-  font-size: 12px;
-  line-height: 22px;
-  text-align: end;
-  white-space: pre;
-  user-select: none;
-  overflow: hidden;
+  font-size: 13px;
 }
 
-.editor:focus-within .editor-gutter {
+.text-input::placeholder {
   color: var(--muted);
 }
 
-.whitelist-textarea {
-  flex: 1;
-  width: 100%;
-  height: 100%;
-  padding: 14px 16px 14px 14px;
-  border: 0;
-  outline: none;
-  resize: none;
-  background: transparent;
-  font-family: var(--mono);
-  font-size: 13px;
-  line-height: 22px;
-  white-space: pre;
-  overflow-wrap: normal;
+.rule-form .btn {
+  height: 34px;
+}
+
+.rule-select {
+  min-width: 96px;
+  height: 30px;
+}
+
+.rule-list {
+  max-height: 360px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   overflow: auto;
 }
 
-.whitelist-textarea:focus,
-.whitelist-textarea:focus-visible {
-  outline: none;
-}
-
-.whitelist-textarea::placeholder {
-  color: var(--muted);
-}
-
-.editor-footer {
+.rule-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
-  margin-top: 12px;
+  padding: 6px 8px 6px 14px;
+  border-bottom: 1px solid var(--border);
 }
 
-.kbd-hint {
-  display: inline-flex;
-  gap: 4px;
+.rule-row:last-child {
+  border-bottom: 0;
 }
 
-.kbd-hint kbd {
-  min-width: 22px;
-  padding: 1px 6px;
-  border: 1px solid var(--border-strong);
-  border-bottom-width: 2px;
-  border-radius: 5px;
-  background: var(--surface);
+.rule-domain {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rules-empty {
+  margin: 0;
+  padding: 24px 14px;
   color: var(--muted);
-  font-family: var(--font);
-  font-size: 11.5px;
+  font-size: 13px;
   text-align: center;
+}
+
+.rules-empty[hidden] {
+  display: none;
 }
 
 /* ── Statistics ── */
@@ -584,10 +584,6 @@ label.row {
     margin-bottom: 16px;
   }
 
-  .page-title {
-    font-size: 26px;
-  }
-
   .page-body {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
@@ -631,12 +627,12 @@ label.row {
     flex-wrap: nowrap;
   }
 
-  .whitelist-editor-wrap {
-    height: 240px;
+  .rule-list {
+    max-height: 280px;
   }
 }
 
-/* ── Hidden page scrollbar (the page still scrolls; the whitelist editor keeps its own) ── */
+/* ── Hidden page scrollbar (the page still scrolls; the rule list keeps its own) ── */
 html,
 body {
   scrollbar-width: none;

@@ -79,7 +79,7 @@ const createFakeChrome = ({ sync = {}, local = {}, tabs = [] } = {}) => {
       onRemoved: makeEvent(),
     },
     scripting: {
-      getRegisteredContentScripts: async ({ ids }) =>
+      getRegisteredContentScripts: async ({ ids = [...registered.keys()] } = {}) =>
         ids.filter((id) => registered.has(id)).map((id) => clone(registered.get(id))),
       registerContentScripts: async (scripts) => {
         for (const s of scripts) {

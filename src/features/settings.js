@@ -3,7 +3,8 @@
   const { BACKUP_FILENAME, DEFAULT_SYNC_STATE } = globalThis.ScrollHideConstants;
   const { applyTheme, getHideCount, getSyncState, parseBackup, setHideCount, setSyncValue } =
     globalThis.ScrollHideStorage;
-  const { normalizeWhitelist, parseWhitelistFile, serializeDomains } = globalThis.ScrollHideWhitelist;
+  const { domainToMatchPatterns, normalizeRules, parseRulesFile, ruleKey, serializeRules } =
+    globalThis.ScrollHideWhitelist;
 
   const isFirefox = chrome.runtime.getURL('').startsWith('moz-extension:');
   const version = chrome.runtime.getManifest().version;
@@ -12,19 +13,18 @@
   const ui = {
     hideScrollbar: $('settingHideScrollbar', HTMLInputElement),
     theme: $('settingTheme', HTMLSelectElement),
-    listMode: $('settingListMode', HTMLSelectElement),
     configureShortcuts: $('btnConfigureShortcuts', HTMLButtonElement),
-    // Whitelist editor
-    applyWhitelist: $('btnApplyWhitelist', HTMLButtonElement),
-    revertWhitelist: $('btnRevertWhitelist', HTMLButtonElement),
-    importWhitelist: $('btnImportWhitelist', HTMLButtonElement),
-    exportWhitelist: $('btnExportWhitelist', HTMLButtonElement),
-    whitelistFile: $('whitelistFileInput', HTMLInputElement),
+    // Site rules
     saveIndicator: $('saveIndicator'),
-    gutter: $('whitelistGutter'),
-    whitelistCount: $('whitelistCount'),
-    saveShortcutMod: $('saveShortcutMod'),
-    editor: $('whitelistInput', HTMLTextAreaElement),
+    rulesCount: $('rulesCount'),
+    importRules: $('btnImportRules', HTMLButtonElement),
+    exportRules: $('btnExportRules', HTMLButtonElement),
+    rulesFile: $('rulesFileInput', HTMLInputElement),
+    ruleForm: $('ruleForm', HTMLFormElement),
+    ruleDomain: $('ruleDomain', HTMLInputElement),
+    ruleValue: $('ruleValue', HTMLSelectElement),
+    ruleList: $('ruleList', HTMLUListElement),
+    rulesEmpty: $('rulesEmpty'),
     // Statistics & backup
     cleanedCount: $('statCleanedCount'),
     resetCleaned: $('btnResetCleaned', HTMLButtonElement),
@@ -68,46 +68,61 @@
     return () => input.click();
   };
 
-  /* ── Whitelist editor ─────────────────────────────────────── */
+  /* ── Site rules ───────────────────────────────────────────── */
 
-  // Text of the whitelist as last saved; the editor is "dirty" when it differs
-  let savedWhitelistText = '';
+  /** @type {SiteRules} */
+  let rules = {};
 
-  const getEditorText = () => ui.editor.value;
-  const isEditorDirty = () => getEditorText() !== savedWhitelistText;
+  const REMOVE_ICON =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
 
-  const updateLineNumbers = () => {
-    const lines = getEditorText().split('\n');
-    ui.gutter.textContent = lines.map((_, i) => i + 1).join('\n');
-    ui.whitelistCount.textContent = normalizeWhitelist(lines).length.toLocaleString();
+  const renderRules = (next) => {
+    rules = next;
+    const entries = Object.entries(rules);
+    ui.ruleList.replaceChildren(
+      ...entries.map(([domain, value]) => {
+        const row = document.createElement('li');
+        row.className = 'rule-row';
+
+        const name = document.createElement('span');
+        name.className = 'rule-domain';
+        name.textContent = domain;
+        name.title = domain;
+
+        // Same options as the "add" form, already translated
+        const select = /** @type {HTMLSelectElement} */ (ui.ruleValue.cloneNode(true));
+        select.removeAttribute('id');
+        select.value = value;
+        select.dataset.domain = domain;
+        select.setAttribute('aria-label', domain);
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'btn btn-ghost btn-sm';
+        remove.dataset.remove = domain;
+        remove.title = getMessage('btnRemoveRule');
+        remove.setAttribute('aria-label', `${getMessage('btnRemoveRule')}: ${domain}`);
+        remove.innerHTML = REMOVE_ICON;
+
+        row.append(name, select, remove);
+        return row;
+      }),
+    );
+    ui.rulesEmpty.hidden = entries.length > 0;
+    ui.rulesCount.textContent = entries.length.toLocaleString();
   };
 
-  const updateDirtyState = () => {
-    const dirty = isEditorDirty();
-    ui.applyWhitelist.disabled = !dirty;
-    ui.revertWhitelist.disabled = !dirty;
-  };
-
-  const setEditorText = (text) => {
-    ui.editor.value = text;
-    updateLineNumbers();
-    updateDirtyState();
-  };
-
-  // A whitelist saved elsewhere (popup, other device) replaces the editor unless it has unsaved edits
-  const showSavedWhitelist = (whitelist) => {
-    const keepEdits = isEditorDirty();
-    savedWhitelistText = serializeDomains(whitelist);
-    if (keepEdits) updateDirtyState();
-    else setEditorText(savedWhitelistText);
-  };
-
-  const applyWhitelistChanges = async () => {
-    const text = getEditorText();
-    await setSyncValue({ whitelist: normalizeWhitelist(text.split('\n')) });
-    savedWhitelistText = text;
-    updateDirtyState();
-    showToast(getMessage('msgChangesApplied'));
+  const saveRules = async (next) => {
+    renderRules(normalizeRules(next));
+    try {
+      await setSyncValue({ rules });
+      showToast(getMessage('msgChangesSaved'));
+    } catch (err) {
+      // e.g. sync storage quota: show what is actually saved
+      console.error('[Settings] Failed to save rules', err);
+      alert(String(err?.message ?? err));
+      renderRules((await getSyncState()).rules);
+    }
   };
 
   /* ── State ────────────────────────────────────────────────── */
@@ -115,15 +130,13 @@
   const renderState = (state) => {
     ui.hideScrollbar.checked = state.scrollbarHidden;
     ui.theme.value = state.theme;
-    ui.listMode.value = state.listMode;
     applyTheme(state.theme);
   };
 
   const loadAllState = async () => {
     const [state, hideCount] = await Promise.all([getSyncState(), getHideCount()]);
     renderState(state);
-    savedWhitelistText = serializeDomains(state.whitelist);
-    setEditorText(savedWhitelistText);
+    renderRules(state.rules);
     ui.cleanedCount.textContent = hideCount.toLocaleString();
   };
 
@@ -138,10 +151,6 @@
     setSyncValue({ theme: /** @type {Theme} */ (ui.theme.value) }); // <select> only offers valid themes
   });
 
-  ui.listMode.addEventListener('change', () => {
-    setSyncValue({ listMode: /** @type {ListMode} */ (ui.listMode.value) }); // <select> only offers valid modes
-  });
-
   ui.configureShortcuts.addEventListener('click', () => {
     // Firefox (min version 140) has a dedicated API; extensions can't open about:addons directly
     // @types/chrome doesn't know this Firefox-only API
@@ -149,54 +158,57 @@
     else chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
   });
 
-  /* ── Whitelist editor events ──────────────────────────────── */
+  /* ── Site rules events ────────────────────────────────────── */
 
-  ui.editor.addEventListener('scroll', () => {
-    ui.gutter.scrollTop = ui.editor.scrollTop;
-  });
-
-  ui.editor.addEventListener('input', () => {
-    updateLineNumbers();
-    updateDirtyState();
-  });
-
-  ui.editor.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
-      e.preventDefault();
-      applyWhitelistChanges();
+  ui.ruleForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const domain = ruleKey(ui.ruleDomain.value);
+    // A rule the browser can't match would never apply
+    if (!domainToMatchPatterns(domain).length) {
+      showToast(getMessage('msgInvalidDomain'));
+      ui.ruleDomain.focus();
+      return;
     }
+    saveRules({ ...rules, [domain]: ui.ruleValue.value });
+    ui.ruleDomain.value = '';
   });
 
-  ui.applyWhitelist.addEventListener('click', applyWhitelistChanges);
-  ui.revertWhitelist.addEventListener('click', () => setEditorText(savedWhitelistText));
-
-  ui.exportWhitelist.addEventListener('click', () => {
-    downloadFile('scrollhide-whitelist.txt', getEditorText(), 'text/plain;charset=utf-8');
+  ui.ruleList.addEventListener('change', (e) => {
+    const select = e.target;
+    if (!(select instanceof HTMLSelectElement) || !select.dataset.domain) return;
+    saveRules({ ...rules, [select.dataset.domain]: select.value });
   });
 
-  ui.importWhitelist.addEventListener(
+  ui.ruleList.addEventListener('click', (e) => {
+    const button = e.target instanceof Element ? e.target.closest('[data-remove]') : null;
+    if (!(button instanceof HTMLElement) || !button.dataset.remove) return;
+    const next = { ...rules };
+    delete next[button.dataset.remove];
+    saveRules(next);
+  });
+
+  ui.exportRules.addEventListener('click', () => {
+    downloadFile('scrollhide-rules.txt', serializeRules(rules), 'text/plain;charset=utf-8');
+  });
+
+  ui.importRules.addEventListener(
     'click',
-    pickFile(ui.whitelistFile, (text) => {
-      const lines = parseWhitelistFile(text);
-      if (lines === null) {
-        alert(getMessage('msgInvalidWhitelistJson'));
+    pickFile(ui.rulesFile, (text) => {
+      const imported = parseRulesFile(text);
+      if (imported === null) {
+        alert(getMessage('msgInvalidRulesFile'));
         return;
       }
-      if (lines.length === 0) {
+      const count = Object.keys(imported).length;
+      if (count === 0) {
         alert(getMessage('msgNoValidDomains'));
         return;
       }
-      // Appended for review; nothing is saved until "Apply"
-      const current = getEditorText().trim();
-      setEditorText([current, ...lines].filter(Boolean).join('\n'));
-      showToast(getMessage('msgImportedDomains', [String(lines.length)]));
+      // Imported rules are added; for a domain already listed, the file wins
+      saveRules({ ...rules, ...imported });
+      showToast(getMessage('msgImportedDomains', [String(count)]));
     }),
   );
-
-  // Warn before closing the tab with unsaved whitelist edits
-  window.addEventListener('beforeunload', (e) => {
-    if (isEditorDirty()) e.preventDefault();
-  });
 
   /* ── Statistics & backup ──────────────────────────────────── */
 
@@ -276,7 +288,7 @@
     if (namespace !== 'sync') return;
     const state = await getSyncState();
     renderState(state);
-    if (changes.whitelist) showSavedWhitelist(state.whitelist);
+    if (changes.rules) renderRules(state.rules);
   });
 
   /* ── Sidebar navigation ───────────────────────────────────── */
@@ -306,7 +318,6 @@
   /* ── Init ─────────────────────────────────────────────────── */
 
   applyI18n();
-  if (/Mac|iPhone|iPad/.test(navigator.platform)) ui.saveShortcutMod.textContent = '⌘';
   showPanel(location.hash.slice(1));
   ui.version.textContent = `v${version}`;
   loadAllState().catch((err) => console.error('[Settings] Failed to load', err));

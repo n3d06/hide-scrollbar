@@ -3,22 +3,13 @@
         "message": "Skjul Rullepanel"
     },
     "extDesc": {
-        "message": "Skjuler automatisk rullepaneler for en renere grænseflade. Understøtter whitelist."
+        "message": "Skjuler automatisk rullebjælker for en renere brugerflade. Understøtter regler pr. websted og hurtig til/fra."
     },
     "restrictedNotice": {
         "message": "Begrænset side"
     },
-    "whitelistedNotice": {
-        "message": "På undtagelseslisten"
-    },
     "cantAddPage": {
         "message": "Ugyldig side"
-    },
-    "addCurrentHost": {
-        "message": "Tilføj websted til undtagelser"
-    },
-    "removeCurrentHost": {
-        "message": "Fjern websted fra undtagelser"
     },
     "reloadTab": {
         "message": "Genindlæs side"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "Status"
     },
-    "statsExceptions": {
-        "message": "Undtagelser"
-    },
     "statsCleaned": {
         "message": "Skjult"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "Deaktiveret"
-    },
-    "statusWhitelisted": {
-        "message": "Undtaget"
     },
     "statusRestricted": {
         "message": "Begrænset"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "Mørk"
     },
-    "tabWhitelist": {
-        "message": "Undtagelsesliste"
-    },
     "tabReport": {
         "message": "Rapportér"
     },
@@ -75,10 +57,10 @@
         "message": "Generelle indstillinger"
     },
     "enableHideScrollbar": {
-        "message": "Aktivér skjulning af rullebjælker"
+        "message": "Skjul rullebjælker som standard"
     },
     "enableHideScrollbarDesc": {
-        "message": "Skjul automatisk rullebjælker på alle websteder, medmindre de er på undtagelseslisten."
+        "message": "Gælder for websteder uden en regel."
     },
     "statsGroup": {
         "message": "Statistik"
@@ -96,7 +78,7 @@
         "message": "Sikkerhedskopiering og gendannelse"
     },
     "backupDesc": {
-        "message": "Eksportér eller importér din ScrollHide-konfiguration og undtagelsesdomæner."
+        "message": "Eksportér eller importér din ScrollHide-konfiguration og dine webstedsregler."
     },
     "backupExport": {
         "message": "Sikkerhedskopiér til fil"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "Nulstil til standard"
     },
-    "btnApply": {
-        "message": "Anvend ændringer"
-    },
-    "btnRevert": {
-        "message": "Fortryd"
-    },
     "btnImportAppend": {
         "message": "Importér og tilføj"
     },
     "btnExport": {
         "message": "Eksportér"
-    },
-    "whitelistWarning": {
-        "message": "Linjer, der starter med ! eller #, behandles som kommentarer."
     },
     "reportDesc": {
         "message": "Har du fundet et websted, hvor rullebjælker stadig er synlige, eller en fejl? Send en rapport, så vi kan tilføje understøttelse og forbedre kompatibiliteten!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "Ændringer gemt"
     },
-    "msgChangesApplied": {
-        "message": "Ændringer anvendt"
-    },
     "msgInvalidConfig": {
         "message": "Ugyldig konfigurationsfil."
     },
@@ -171,10 +141,7 @@
         "message": "Kunne ikke læse JSON-sikkerhedskopien."
     },
     "msgConfirmReset": {
-        "message": "Er du sikker på, at du vil nulstille alle indstillinger og undtagelseslisten til standard?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "Ugyldigt JSON-format for undtagelsesliste. Forventer en liste af domæner eller et objekt med en \"whitelist\"-liste."
+        "message": "Er du sikker på, at du vil nulstille alle indstillinger og webstedsregler til standard?"
     },
     "msgNoValidDomains": {
         "message": "Ingen gyldige domæneposter fundet i filen."
@@ -203,30 +170,44 @@
         "message": "Klik for at nulstille tælleren"
     },
     "toggleScrollbarTitle": {
-        "message": "Slå skjulning af rullebjælke til/fra"
-    },
-    "whitelistPlaceholder": {
-        "message": "! Indtast domæner her, ét pr. linje\nexample.com\n*.youtube.com"
+        "message": "Skjul eller vis rullebjælker på dette websted"
     },
     "toggleScrollbarCommand": {
         "message": "Skift mellem skjul/vis rullebjælke"
     },
-    "listModeTitle": {
-        "message": "Tilstand for webstedsliste"
+    "tabRules": {
+        "message": "Webstedsregler"
     },
-    "listModeDesc": {
-        "message": "Vælg, hvordan webstederne på listen bruges."
+    "statsRules": {
+        "message": "Webstedsregler"
     },
-    "listModeExclude": {
-        "message": "Skjul overalt undtagen på websteder på listen"
+    "rulesDesc": {
+        "message": "Skjul eller vis rullebjælker på bestemte websteder. Andre websteder følger standarden under “Generelle indstillinger”. Den mest specifikke regel gælder."
     },
-    "listModeInclude": {
-        "message": "Skjul kun på websteder på listen"
+    "ruleDomainPlaceholder": {
+        "message": "example.com eller *.example.com"
     },
-    "notListedNotice": {
-        "message": "Ikke på listen"
+    "btnAddRule": {
+        "message": "Tilføj"
     },
-    "statusNotListed": {
-        "message": "Ikke listet"
+    "btnRemoveRule": {
+        "message": "Fjern regel"
+    },
+    "rulesEmpty": {
+        "message": "Ingen webstedsregler endnu."
+    },
+    "msgInvalidDomain": {
+        "message": "Indtast et gyldigt domæne, f.eks. example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "Ugyldig fil. Forventet én regel pr. linje (example.com hide), et JSON-array med domæner eller en sikkerhedskopi af indstillingerne."
+    },
+    "ruleNotice": {
+        "message": "Webstedsregel: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

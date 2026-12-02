@@ -3,22 +3,13 @@
         "message": "Ocultar Barra de Rolagem"
     },
     "extDesc": {
-        "message": "Oculta automaticamente as barras de rolagem para uma interface mais limpa. Suporta lista de exceções e alternância."
+        "message": "Oculta automaticamente as barras de rolagem para uma interface mais limpa. Suporta regras por site e alternância rápida."
     },
     "restrictedNotice": {
         "message": "Página restrita"
     },
-    "whitelistedNotice": {
-        "message": "Na lista de exceções"
-    },
     "cantAddPage": {
         "message": "Página inválida"
-    },
-    "addCurrentHost": {
-        "message": "Adicionar site à lista permitida"
-    },
-    "removeCurrentHost": {
-        "message": "Remover site da lista permitida"
     },
     "reloadTab": {
         "message": "Recarregar página"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "Status"
     },
-    "statsExceptions": {
-        "message": "Exceções"
-    },
     "statsCleaned": {
         "message": "Ocultadas"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "Desativado"
-    },
-    "statusWhitelisted": {
-        "message": "Na lista permitida"
     },
     "statusRestricted": {
         "message": "Restrito"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "Escuro"
     },
-    "tabWhitelist": {
-        "message": "Lista Permitida"
-    },
     "tabReport": {
         "message": "Relatar"
     },
@@ -75,10 +57,10 @@
         "message": "Configurações Gerais"
     },
     "enableHideScrollbar": {
-        "message": "Ativar ocultação da barra de rolagem"
+        "message": "Ocultar barras de rolagem por padrão"
     },
     "enableHideScrollbarDesc": {
-        "message": "Oculta automaticamente as barras de rolagem em todos os sites, exceto na lista permitida."
+        "message": "Vale para sites sem regra própria."
     },
     "statsGroup": {
         "message": "Estatísticas"
@@ -96,7 +78,7 @@
         "message": "Backup e Restauração"
     },
     "backupDesc": {
-        "message": "Exporte ou importe suas configurações do ScrollHide e domínios da lista permitida."
+        "message": "Exporte ou importe sua configuração do ScrollHide e as regras de sites."
     },
     "backupExport": {
         "message": "Fazer backup em arquivo"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "Restaurar padrões"
     },
-    "btnApply": {
-        "message": "Aplicar alterações"
-    },
-    "btnRevert": {
-        "message": "Reverter"
-    },
     "btnImportAppend": {
         "message": "Importar e anexar"
     },
     "btnExport": {
         "message": "Exportar"
-    },
-    "whitelistWarning": {
-        "message": "Linhas iniciadas com ! ou # são tratadas como comentários."
     },
     "reportDesc": {
         "message": "Encontrou um site com barras visíveis ou um erro? Envie um relatório para melhorarmos a compatibilidade!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "Alterações salvas"
     },
-    "msgChangesApplied": {
-        "message": "Alterações aplicadas"
-    },
     "msgInvalidConfig": {
         "message": "Arquivo de configuração inválido."
     },
@@ -171,10 +141,7 @@
         "message": "Falha ao analisar o arquivo JSON de backup."
     },
     "msgConfirmReset": {
-        "message": "Tem certeza de que deseja redefinir todas as configurações e a lista de exceções para o padrão?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "Formato JSON da lista de exceções inválido. Esperado um array de domínios ou um objeto com um array \"whitelist\"."
+        "message": "Tem certeza de que deseja redefinir todas as configurações e regras de sites para o padrão?"
     },
     "msgNoValidDomains": {
         "message": "Nenhuma entrada de domínio válida encontrada no arquivo."
@@ -203,30 +170,44 @@
         "message": "Clique para redefinir o contador"
     },
     "toggleScrollbarTitle": {
-        "message": "Alternar ocultação da barra de rolagem"
-    },
-    "whitelistPlaceholder": {
-        "message": "! Digite os domínios aqui, um por linha\nexample.com\n*.youtube.com"
+        "message": "Ocultar ou mostrar as barras de rolagem neste site"
     },
     "toggleScrollbarCommand": {
         "message": "Alternar ocultar/mostrar barra de rolagem"
     },
-    "listModeTitle": {
-        "message": "Modo da lista de sites"
+    "tabRules": {
+        "message": "Regras de sites"
     },
-    "listModeDesc": {
-        "message": "Escolha como os sites da lista são usados."
+    "statsRules": {
+        "message": "Regras de sites"
     },
-    "listModeExclude": {
-        "message": "Ocultar em todos os lugares, exceto nos sites da lista"
+    "rulesDesc": {
+        "message": "Oculte ou mostre as barras de rolagem em sites específicos. Os demais sites seguem o padrão em \"Configurações Gerais\". Vale a regra mais específica."
     },
-    "listModeInclude": {
-        "message": "Ocultar apenas nos sites da lista"
+    "ruleDomainPlaceholder": {
+        "message": "example.com ou *.example.com"
     },
-    "notListedNotice": {
-        "message": "Não está na lista"
+    "btnAddRule": {
+        "message": "Adicionar"
     },
-    "statusNotListed": {
-        "message": "Fora da lista"
+    "btnRemoveRule": {
+        "message": "Remover regra"
+    },
+    "rulesEmpty": {
+        "message": "Nenhuma regra de site ainda."
+    },
+    "msgInvalidDomain": {
+        "message": "Digite um domínio válido, como example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "Arquivo inválido. Esperado: uma regra por linha (example.com hide), um array JSON de domínios ou um backup das configurações."
+    },
+    "ruleNotice": {
+        "message": "Regra do site: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

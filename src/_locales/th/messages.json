@@ -3,22 +3,13 @@
         "message": "ซ่อนแถบเลื่อน"
     },
     "extDesc": {
-        "message": "ซ่อนแถบเลื่อนโดยอัตโนมัติเพื่ออินเทอร์เฟซที่สะอาดยิ่งขึ้น รองรับรายการที่อนุญาตและปุ่มเปิดปิด"
+        "message": "ซ่อนแถบเลื่อนโดยอัตโนมัติเพื่ออินเทอร์เฟซที่สะอาดตา รองรับกฎรายเว็บไซต์และการสลับอย่างรวดเร็ว"
     },
     "restrictedNotice": {
         "message": "หน้าที่ถูกจำกัด"
     },
-    "whitelistedNotice": {
-        "message": "อยู่ในรายการยกเว้น"
-    },
     "cantAddPage": {
         "message": "หน้าไม่ถูกต้อง"
-    },
-    "addCurrentHost": {
-        "message": "เพิ่มไซต์ลงในรายการที่อนุญาต"
-    },
-    "removeCurrentHost": {
-        "message": "ลบไซต์ออกจากรายการที่อนุญาต"
     },
     "reloadTab": {
         "message": "โหลดหน้านี้ใหม่"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "สถานะ"
     },
-    "statsExceptions": {
-        "message": "ข้อยกเว้น"
-    },
     "statsCleaned": {
         "message": "ล้างแล้ว"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "ปิดใช้งาน"
-    },
-    "statusWhitelisted": {
-        "message": "อยู่ในรายการที่อนุญาต"
     },
     "statusRestricted": {
         "message": "ถูกจำกัด"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "โหมดมืด"
     },
-    "tabWhitelist": {
-        "message": "รายการที่อนุญาต"
-    },
     "tabReport": {
         "message": "รายงานปัญหา"
     },
@@ -75,10 +57,10 @@
         "message": "การตั้งค่าทั่วไป"
     },
     "enableHideScrollbar": {
-        "message": "เปิดใช้งานการซ่อนแถบเลื่อน"
+        "message": "ซ่อนแถบเลื่อนเป็นค่าเริ่มต้น"
     },
     "enableHideScrollbarDesc": {
-        "message": "ซ่อนแถบเลื่อนบนทุกเว็บไซต์โดยอัตโนมัติ ยกเว้นในรายการที่อนุญาต"
+        "message": "ใช้กับเว็บไซต์ที่ไม่มีกฎ"
     },
     "statsGroup": {
         "message": "สถิติ"
@@ -96,7 +78,7 @@
         "message": "การสำรองข้อมูลและการกู้คืน"
     },
     "backupDesc": {
-        "message": "ส่งออกหรือนำเข้าการกำหนดค่า ScrollHide และโดเมนรายการที่อนุญาตของคุณ"
+        "message": "ส่งออกหรือนำเข้าการกำหนดค่า ScrollHide และกฎของเว็บไซต์"
     },
     "backupExport": {
         "message": "สำรองข้อมูลไปยังไฟล์"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "รีเซ็ตเป็นค่าเริ่มต้น"
     },
-    "btnApply": {
-        "message": "นำการเปลี่ยนแปลงไปใช้"
-    },
-    "btnRevert": {
-        "message": "ย้อนกลับ"
-    },
     "btnImportAppend": {
         "message": "นำเข้าและต่อท้าย"
     },
     "btnExport": {
         "message": "ส่งออก"
-    },
-    "whitelistWarning": {
-        "message": "บรรทัดที่ขึ้นต้นด้วย ! หรือ # จะถือเป็นความคิดเห็น"
     },
     "reportDesc": {
         "message": "พบเว็บไซต์ที่ยังแสดงแถบเลื่อนหรือพบบั๊ก? ส่งรายงานเพื่อให้เราปรับปรุงความเข้ากันได้!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "บันทึกการเปลี่ยนแปลงแล้ว"
     },
-    "msgChangesApplied": {
-        "message": "ใช้การเปลี่ยนแปลงแล้ว"
-    },
     "msgInvalidConfig": {
         "message": "ไฟล์การกำหนดค่าไม่ถูกต้อง"
     },
@@ -171,10 +141,7 @@
         "message": "แยกวิเคราะห์ไฟล์ JSON สำรองไม่สำเร็จ"
     },
     "msgConfirmReset": {
-        "message": "แน่ใจหรือไม่ว่าต้องการรีเซ็ตการตั้งค่าทั้งหมดและรายการยกเว้นเป็นค่าเริ่มต้น"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "รูปแบบ JSON ของรายการยกเว้นไม่ถูกต้อง ต้องเป็นอาร์เรย์ของโดเมนหรืออ็อบเจกต์ที่มีอาร์เรย์ \"whitelist\""
+        "message": "แน่ใจหรือไม่ว่าต้องการรีเซ็ตการตั้งค่าและกฎของเว็บไซต์ทั้งหมดเป็นค่าเริ่มต้น?"
     },
     "msgNoValidDomains": {
         "message": "ไม่พบโดเมนที่ถูกต้องในไฟล์"
@@ -203,30 +170,44 @@
         "message": "คลิกเพื่อรีเซ็ตตัวนับ"
     },
     "toggleScrollbarTitle": {
-        "message": "สลับการซ่อนแถบเลื่อน"
-    },
-    "whitelistPlaceholder": {
-        "message": "! ใส่โดเมนที่นี่ บรรทัดละหนึ่งโดเมน\nexample.com\n*.youtube.com"
+        "message": "ซ่อนหรือแสดงแถบเลื่อนบนเว็บไซต์นี้"
     },
     "toggleScrollbarCommand": {
         "message": "สลับซ่อน/แสดงแถบเลื่อน"
     },
-    "listModeTitle": {
-        "message": "โหมดรายการเว็บไซต์"
+    "tabRules": {
+        "message": "กฎของเว็บไซต์"
     },
-    "listModeDesc": {
-        "message": "เลือกวิธีใช้เว็บไซต์ในรายการ"
+    "statsRules": {
+        "message": "กฎของเว็บไซต์"
     },
-    "listModeExclude": {
-        "message": "ซ่อนทุกที่ยกเว้นเว็บไซต์ในรายการ"
+    "rulesDesc": {
+        "message": "ซ่อนหรือแสดงแถบเลื่อนบนเว็บไซต์ที่ระบุ เว็บไซต์อื่นจะใช้ค่าเริ่มต้นใน \"การตั้งค่าทั่วไป\" กฎที่เจาะจงที่สุดจะถูกใช้"
     },
-    "listModeInclude": {
-        "message": "ซ่อนเฉพาะเว็บไซต์ในรายการ"
+    "ruleDomainPlaceholder": {
+        "message": "example.com หรือ *.example.com"
     },
-    "notListedNotice": {
-        "message": "ไม่อยู่ในรายการ"
+    "btnAddRule": {
+        "message": "เพิ่ม"
     },
-    "statusNotListed": {
-        "message": "นอกรายการ"
+    "btnRemoveRule": {
+        "message": "ลบกฎ"
+    },
+    "rulesEmpty": {
+        "message": "ยังไม่มีกฎของเว็บไซต์"
+    },
+    "msgInvalidDomain": {
+        "message": "ป้อนโดเมนที่ถูกต้อง เช่น example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "ไฟล์ไม่ถูกต้อง ต้องเป็นกฎหนึ่งข้อต่อบรรทัด (example.com hide) อาร์เรย์ JSON ของโดเมน หรือไฟล์สำรองการตั้งค่า"
+    },
+    "ruleNotice": {
+        "message": "กฎของเว็บไซต์: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

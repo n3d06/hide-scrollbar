@@ -3,22 +3,13 @@
         "message": "Ẩn Thanh Cuộn"
     },
     "extDesc": {
-        "message": "Tự động ẩn thanh cuộn để giao diện gọn gàng hơn. Hỗ trợ whitelist và bật/tắt."
+        "message": "Tự động ẩn thanh cuộn cho giao diện gọn gàng hơn. Hỗ trợ quy tắc theo từng trang và bật/tắt nhanh."
     },
     "restrictedNotice": {
         "message": "Trang bị giới hạn"
     },
-    "whitelistedNotice": {
-        "message": "Trang trong ngoại lệ"
-    },
     "cantAddPage": {
         "message": "Trang không hợp lệ"
-    },
-    "addCurrentHost": {
-        "message": "Thêm trang vào danh sách trắng"
-    },
-    "removeCurrentHost": {
-        "message": "Xóa trang khỏi danh sách trắng"
     },
     "reloadTab": {
         "message": "Tải lại trang"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "Trạng thái"
     },
-    "statsExceptions": {
-        "message": "Ngoại lệ"
-    },
     "statsCleaned": {
         "message": "Đã ẩn"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "Đang tắt"
-    },
-    "statusWhitelisted": {
-        "message": "Ngoại lệ"
     },
     "statusRestricted": {
         "message": "Giới hạn"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "Tối"
     },
-    "tabWhitelist": {
-        "message": "Ngoại lệ"
-    },
     "tabReport": {
         "message": "Báo cáo"
     },
@@ -75,10 +57,10 @@
         "message": "Cài đặt chung"
     },
     "enableHideScrollbar": {
-        "message": "Bật ẩn thanh cuộn"
+        "message": "Ẩn thanh cuộn theo mặc định"
     },
     "enableHideScrollbarDesc": {
-        "message": "Tự động ẩn thanh cuộn trên mọi trang web trừ danh sách ngoại lệ."
+        "message": "Áp dụng cho các trang chưa có quy tắc riêng."
     },
     "statsGroup": {
         "message": "Thống kê"
@@ -96,7 +78,7 @@
         "message": "Sao lưu & Khôi phục"
     },
     "backupDesc": {
-        "message": "Xuất hoặc nhập cấu hình và danh sách trang ngoại lệ của bạn."
+        "message": "Xuất hoặc nhập cấu hình ScrollHide và các quy tắc trang web."
     },
     "backupExport": {
         "message": "Sao lưu ra tệp"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "Đặt lại mặc định"
     },
-    "btnApply": {
-        "message": "Áp dụng thay đổi"
-    },
-    "btnRevert": {
-        "message": "Hoàn tác"
-    },
     "btnImportAppend": {
         "message": "Nhập và thêm tiếp"
     },
     "btnExport": {
         "message": "Xuất danh sách"
-    },
-    "whitelistWarning": {
-        "message": "Các dòng bắt đầu bằng ! hoặc # được coi là ghi chú."
     },
     "reportDesc": {
         "message": "Tìm thấy trang web chưa ẩn thanh cuộn hoặc gặp lỗi? Hãy gửi báo cáo để chúng tôi hỗ trợ và hoàn thiện hơn!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "Đã lưu thay đổi"
     },
-    "msgChangesApplied": {
-        "message": "Đã áp dụng thay đổi"
-    },
     "msgInvalidConfig": {
         "message": "Tệp cấu hình không hợp lệ."
     },
@@ -171,10 +141,7 @@
         "message": "Không thể phân tích tệp JSON sao lưu."
     },
     "msgConfirmReset": {
-        "message": "Bạn có chắc muốn đặt lại toàn bộ cài đặt và danh sách ngoại lệ về mặc định không?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "Định dạng JSON danh sách ngoại lệ không hợp lệ. Cần một mảng tên miền hoặc một đối tượng chứa mảng \"whitelist\"."
+        "message": "Bạn có chắc muốn đặt lại toàn bộ cài đặt và quy tắc trang web về mặc định?"
     },
     "msgNoValidDomains": {
         "message": "Không tìm thấy tên miền hợp lệ nào trong tệp."
@@ -203,30 +170,44 @@
         "message": "Nhấp để đặt lại bộ đếm"
     },
     "toggleScrollbarTitle": {
-        "message": "Bật/tắt ẩn thanh cuộn"
-    },
-    "whitelistPlaceholder": {
-        "message": "! Nhập tên miền ở đây, mỗi dòng một tên\nexample.com\n*.youtube.com"
+        "message": "Ẩn hoặc hiện thanh cuộn trên trang này"
     },
     "toggleScrollbarCommand": {
         "message": "Bật/tắt ẩn thanh cuộn"
     },
-    "listModeTitle": {
-        "message": "Chế độ danh sách"
+    "tabRules": {
+        "message": "Quy tắc trang web"
     },
-    "listModeDesc": {
-        "message": "Chọn cách áp dụng các trang trong danh sách."
+    "statsRules": {
+        "message": "Quy tắc trang"
     },
-    "listModeExclude": {
-        "message": "Ẩn ở mọi trang trừ trang trong danh sách"
+    "rulesDesc": {
+        "message": "Ẩn hoặc hiện thanh cuộn trên từng trang web. Các trang khác theo mặc định trong \"Cài đặt chung\". Quy tắc cụ thể nhất sẽ được áp dụng."
     },
-    "listModeInclude": {
-        "message": "Chỉ ẩn ở trang trong danh sách"
+    "ruleDomainPlaceholder": {
+        "message": "example.com hoặc *.example.com"
     },
-    "notListedNotice": {
-        "message": "Không có trong danh sách"
+    "btnAddRule": {
+        "message": "Thêm"
     },
-    "statusNotListed": {
-        "message": "Không trong danh sách"
+    "btnRemoveRule": {
+        "message": "Xoá quy tắc"
+    },
+    "rulesEmpty": {
+        "message": "Chưa có quy tắc nào."
+    },
+    "msgInvalidDomain": {
+        "message": "Hãy nhập tên miền hợp lệ, ví dụ example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "Tệp không hợp lệ. Cần mỗi dòng một quy tắc (example.com hide), một mảng JSON các tên miền, hoặc tệp sao lưu cài đặt."
+    },
+    "ruleNotice": {
+        "message": "Quy tắc trang: $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }

@@ -3,22 +3,13 @@
         "message": "លាក់របាររមូរ"
     },
     "extDesc": {
-        "message": "លាក់របាររំកិល។ គាំទ្របញ្ជីស។"
+        "message": "លាក់របាររំកិលដោយស្វ័យប្រវត្តិ ដើម្បីចំណុចប្រទាក់ស្អាតជាងមុន។ គាំទ្រច្បាប់តាមគេហទំព័រ និងការបិទ/បើករហ័ស។"
     },
     "restrictedNotice": {
         "message": "ទំព័រមានកម្រិត"
     },
-    "whitelistedNotice": {
-        "message": "បញ្ជីលើកលែង"
-    },
     "cantAddPage": {
         "message": "ទំព័រមិនត្រឹមត្រូវ"
-    },
-    "addCurrentHost": {
-        "message": "បន្ថែមគេហទំព័រទៅបញ្ជីស"
-    },
-    "removeCurrentHost": {
-        "message": "ដកគេហទំព័រចេញពីបញ្ជីស"
     },
     "reloadTab": {
         "message": "ផ្ទុកទំព័រឡើងវិញ"
@@ -29,9 +20,6 @@
     "statsStatus": {
         "message": "ស្ថានភាព"
     },
-    "statsExceptions": {
-        "message": "ការលើកលែង"
-    },
     "statsCleaned": {
         "message": "បានលាក់"
     },
@@ -40,9 +28,6 @@
     },
     "statusDisabled": {
         "message": "បានបិទ"
-    },
-    "statusWhitelisted": {
-        "message": "បញ្ជីស"
     },
     "statusRestricted": {
         "message": "បានកម្រិត"
@@ -62,9 +47,6 @@
     "themeDark": {
         "message": "ងងឹត"
     },
-    "tabWhitelist": {
-        "message": "បញ្ជីលើកលែង"
-    },
     "tabReport": {
         "message": "រាយការណ៍"
     },
@@ -75,10 +57,10 @@
         "message": "ការកំណត់ទូទៅ"
     },
     "enableHideScrollbar": {
-        "message": "បើកការលាក់របារអូស"
+        "message": "លាក់របាររំកិលតាមលំនាំដើម"
     },
     "enableHideScrollbarDesc": {
-        "message": "លាក់របារអូសដោយស្វ័យប្រវត្តិនៅគ្រប់គេហទំព័រ លុះត្រាតែស្ថិតក្នុងបញ្ជីលើកលែង។"
+        "message": "អនុវត្តចំពោះគេហទំព័រដែលគ្មានច្បាប់។"
     },
     "statsGroup": {
         "message": "ស្ថិតិ"
@@ -96,7 +78,7 @@
         "message": "បម្រុងទុក និងស្ដារ"
     },
     "backupDesc": {
-        "message": "នាំចេញ ឬនាំចូលការកំណត់ ScrollHide និងដែននៅក្នុងបញ្ជីលើកលែងរបស់អ្នក។"
+        "message": "នាំចេញ ឬនាំចូលការកំណត់ ScrollHide និងច្បាប់គេហទំព័ររបស់អ្នក។"
     },
     "backupExport": {
         "message": "បម្រុងទុកទៅឯកសារ"
@@ -107,20 +89,11 @@
     "backupReset": {
         "message": "កំណត់ឡើងវិញទៅលំនាំដើម"
     },
-    "btnApply": {
-        "message": "អនុវត្តការផ្លាស់ប្ដូរ"
-    },
-    "btnRevert": {
-        "message": "ត្រឡប់"
-    },
     "btnImportAppend": {
         "message": "នាំចូល និងបន្ថែម"
     },
     "btnExport": {
         "message": "នាំចេញ"
-    },
-    "whitelistWarning": {
-        "message": "បន្ទាត់ដែលចាប់ផ្ដើមដោយ ! ឬ # ត្រូវបានចាត់ទុកជាមតិយោបល់។"
     },
     "reportDesc": {
         "message": "រកឃើញគេហទំព័រដែលនៅតែឃើញរបារអូស ឬជួបបញ្ហា? សូមដាក់ជូនរបាយការណ៍ដើម្បីឱ្យយើងបន្ថែមការគាំទ្រ និងកែលម្អភាពឆបគ្នា!"
@@ -158,9 +131,6 @@
     "msgChangesSaved": {
         "message": "បានរក្សាទុកការផ្លាស់ប្ដូរ"
     },
-    "msgChangesApplied": {
-        "message": "បានអនុវត្តការផ្លាស់ប្ដូរ"
-    },
     "msgInvalidConfig": {
         "message": "ឯកសារកំណត់រចនាសម្ព័ន្ធមិនត្រឹមត្រូវ។"
     },
@@ -171,10 +141,7 @@
         "message": "មិនអាចវិភាគឯកសារ JSON បម្រុងទុកបានទេ។"
     },
     "msgConfirmReset": {
-        "message": "តើអ្នកប្រាកដថាចង់កំណត់ការកំណត់ទាំងអស់ និងបញ្ជីលើកលែងឡើងវិញទៅលំនាំដើមមែនទេ?"
-    },
-    "msgInvalidWhitelistJson": {
-        "message": "ទម្រង់ JSON នៃបញ្ជីលើកលែងមិនត្រឹមត្រូវ។ ត្រូវការអារេនៃដែន ឬវត្ថុដែលមានអារេ \"whitelist\"។"
+        "message": "តើអ្នកប្រាកដថាចង់កំណត់ការកំណត់ និងច្បាប់គេហទំព័រទាំងអស់ឡើងវិញទៅលំនាំដើមទេ?"
     },
     "msgNoValidDomains": {
         "message": "រកមិនឃើញធាតុដែនត្រឹមត្រូវក្នុងឯកសារទេ។"
@@ -203,30 +170,44 @@
         "message": "ចុចដើម្បីកំណត់ខ្ទង់រាប់ឡើងវិញ"
     },
     "toggleScrollbarTitle": {
-        "message": "បិទ/បើកការលាក់របារអូស"
-    },
-    "whitelistPlaceholder": {
-        "message": "! បញ្ចូលដែននៅទីនេះ មួយបន្ទាត់ម្ដង\nexample.com\n*.youtube.com"
+        "message": "លាក់ ឬបង្ហាញរបាររំកិលនៅលើគេហទំព័រនេះ"
     },
     "toggleScrollbarCommand": {
         "message": "បិទ/បើកការលាក់/បង្ហាញរបារអូស"
     },
-    "listModeTitle": {
-        "message": "របៀបបញ្ជីគេហទំព័រ"
+    "tabRules": {
+        "message": "ច្បាប់គេហទំព័រ"
     },
-    "listModeDesc": {
-        "message": "ជ្រើសរើសរបៀបប្រើគេហទំព័រក្នុងបញ្ជី។"
+    "statsRules": {
+        "message": "ច្បាប់គេហទំព័រ"
     },
-    "listModeExclude": {
-        "message": "លាក់គ្រប់ទីកន្លែង លើកលែងតែគេហទំព័រក្នុងបញ្ជី"
+    "rulesDesc": {
+        "message": "លាក់ ឬបង្ហាញរបាររំកិលនៅលើគេហទំព័រជាក់លាក់។ គេហទំព័រផ្សេងទៀតធ្វើតាមលំនាំដើមក្នុង «ការកំណត់ទូទៅ»។ ច្បាប់ដែលជាក់លាក់បំផុតត្រូវបានអនុវត្ត។"
     },
-    "listModeInclude": {
-        "message": "លាក់តែលើគេហទំព័រក្នុងបញ្ជីប៉ុណ្ណោះ"
+    "ruleDomainPlaceholder": {
+        "message": "example.com ឬ *.example.com"
     },
-    "notListedNotice": {
-        "message": "មិនមានក្នុងបញ្ជី"
+    "btnAddRule": {
+        "message": "បន្ថែម"
     },
-    "statusNotListed": {
-        "message": "មិនក្នុងបញ្ជី"
+    "btnRemoveRule": {
+        "message": "លុបច្បាប់"
+    },
+    "rulesEmpty": {
+        "message": "មិនទាន់មានច្បាប់គេហទំព័រនៅឡើយទេ។"
+    },
+    "msgInvalidDomain": {
+        "message": "សូមបញ្ចូលដែនដែលត្រឹមត្រូវ ដូចជា example.com"
+    },
+    "msgInvalidRulesFile": {
+        "message": "ឯកសារមិនត្រឹមត្រូវ។ ត្រូវការច្បាប់មួយក្នុងមួយបន្ទាត់ (example.com hide) អារេ JSON នៃដែន ឬឯកសារបម្រុងទុកការកំណត់។"
+    },
+    "ruleNotice": {
+        "message": "ច្បាប់គេហទំព័រ៖ $RULE$",
+        "placeholders": {
+            "rule": {
+                "content": "$1"
+            }
+        }
     }
 }
