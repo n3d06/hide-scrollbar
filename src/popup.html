@@ -19,8 +19,8 @@
         class="segmented active"
         role="switch"
         aria-checked="true"
-        title="Hide or show scrollbars on this site"
-        aria-label="Hide or show scrollbars on this site"
+        title="Toggle hiding scrollbar"
+        aria-label="Toggle hiding scrollbar"
         data-i18n-title="toggleScrollbarTitle"
         data-i18n-aria-label="toggleScrollbarTitle"
       >
@@ -33,6 +33,14 @@
       <li class="stat-row">
         <span class="stat-label" data-i18n="statsStatus">Status</span>
         <span id="statusValue" class="status-dot active" title="Status" data-i18n-title="statsStatus"></span>
+      </li>
+      <li class="stat-row">
+        <label class="stat-label" for="siteRule" data-i18n="siteRuleLabel">This site</label>
+        <select id="siteRule" class="rule-select">
+          <option value="" data-i18n="ruleDefault">Default</option>
+          <option value="hide" data-i18n="toggleHide">Hide</option>
+          <option value="show" data-i18n="toggleShow">Show</option>
+        </select>
       </li>
       <li class="stat-row">
         <span class="stat-label" data-i18n="statsRules">Site rules</span>

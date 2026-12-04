@@ -170,7 +170,7 @@
         "message": "ចុចដើម្បីកំណត់ខ្ទង់រាប់ឡើងវិញ"
     },
     "toggleScrollbarTitle": {
-        "message": "លាក់ ឬបង្ហាញរបាររំកិលនៅលើគេហទំព័រនេះ"
+        "message": "បិទ/បើកការលាក់របារអូស"
     },
     "toggleScrollbarCommand": {
         "message": "បិទ/បើកការលាក់/បង្ហាញរបារអូស"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "គេហទំព័រនេះ"
+    },
+    "ruleDefault": {
+        "message": "លំនាំដើម"
     }
 }

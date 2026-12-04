@@ -120,6 +120,23 @@ body {
   background: var(--danger);
 }
 
+/* Per-site rule picker */
+.rule-select {
+  height: 24px;
+  max-width: 110px;
+  padding: 0 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.rule-select:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
 /* ── Notices ── */
 .rule-notice,
 .restricted-notice {

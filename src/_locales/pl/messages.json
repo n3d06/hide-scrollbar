@@ -170,7 +170,7 @@
         "message": "Kliknij, aby zresetować licznik"
     },
     "toggleScrollbarTitle": {
-        "message": "Ukryj lub pokaż paski przewijania na tej witrynie"
+        "message": "Przełącz ukrywanie paska przewijania"
     },
     "toggleScrollbarCommand": {
         "message": "Przełącz ukrywanie/pokazywanie paska przewijania"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "Ta witryna"
+    },
+    "ruleDefault": {
+        "message": "Domyślnie"
     }
 }

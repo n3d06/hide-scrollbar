@@ -170,7 +170,7 @@
         "message": "Nollaa laskuri napsauttamalla"
     },
     "toggleScrollbarTitle": {
-        "message": "Piilota tai näytä vierityspalkit tällä sivustolla"
+        "message": "Vaihda vierityspalkin piilotusta"
     },
     "toggleScrollbarCommand": {
         "message": "Vaihda vierityspalkin piilotus/näyttö"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "Tämä sivusto"
+    },
+    "ruleDefault": {
+        "message": "Oletus"
     }
 }

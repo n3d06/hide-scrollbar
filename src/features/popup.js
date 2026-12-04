@@ -1,11 +1,12 @@
 (() => {
   const { applyI18n, getMessage } = globalThis.ScrollHideI18n;
   const { applyTheme, getHideCount, getSyncState, normalizeSyncState, setSyncValue } = globalThis.ScrollHideStorage;
-  const { describeUrl, matchingRule, setSiteRule } = globalThis.ScrollHideWhitelist;
+  const { describeUrl, matchingRule, ruleKey, setSiteRule } = globalThis.ScrollHideWhitelist;
 
   const { getElement: $ } = globalThis.ScrollHideDom;
   const ui = {
     toggle: $('toggleScroll', HTMLButtonElement),
+    siteRule: $('siteRule', HTMLSelectElement),
     domain: $('domainDisplay'),
     status: $('statusValue'),
     rules: $('rulesCount'),
@@ -35,16 +36,19 @@
   /* ── Rendering ────────────────────────────────────────────── */
 
   const render = () => {
-    // The Hide/Show control is for this site: it sets a rule, so it needs a host
+    // A site rule needs a host; the Hide/Show switch is the default for every site
     const canSetRule = !!page.host && !page.restricted;
+    const ownKey = canSetRule ? ruleKey(page.host) : '';
     const rule = canSetRule ? matchingRule(page.host, state.rules) : null;
     const hiding = !page.restricted && (rule?.hide ?? state.scrollbarHidden);
 
     ui.domain.textContent = page.label || getMessage('cantAddPage');
 
-    ui.toggle.classList.toggle('active', hiding);
-    ui.toggle.setAttribute('aria-checked', String(hiding));
-    ui.toggle.disabled = !canSetRule;
+    ui.toggle.classList.toggle('active', state.scrollbarHidden);
+    ui.toggle.setAttribute('aria-checked', String(state.scrollbarHidden));
+
+    ui.siteRule.value = state.rules[ownKey] ?? '';
+    ui.siteRule.disabled = !canSetRule;
 
     let status = 'disabled';
     if (page.restricted) status = 'restricted';
@@ -55,9 +59,10 @@
     ui.rules.textContent = String(Object.keys(state.rules).length);
 
     ui.restrictedNotice.classList.toggle('visible', page.restricted);
-    // Which rule decides this site (it may be a wildcard such as *.google.com)
-    ui.ruleNotice.textContent = rule ? getMessage('ruleNotice', [rule.key]) : '';
-    ui.ruleNotice.classList.toggle('visible', !!rule);
+    // A broader rule (such as *.google.com) decides this site
+    const inherited = rule && rule.key !== ownKey;
+    ui.ruleNotice.textContent = inherited ? getMessage('ruleNotice', [rule.key]) : '';
+    ui.ruleNotice.classList.toggle('visible', !!inherited);
 
     ui.reloadTab.disabled = page.restricted;
   };
@@ -85,9 +90,13 @@
     // Segmented control: clicking the side that is already selected does nothing
     const segment = e.target instanceof Element ? e.target.closest('[data-value]') : null;
     const isHideSegment = segment?.getAttribute('data-value') === 'hide';
-    const hiding = ui.toggle.classList.contains('active');
-    if (!page.host || page.restricted || (segment && isHideSegment === hiding)) return;
-    save({ rules: setSiteRule(state.rules, page.host, !hiding, state.scrollbarHidden) });
+    if (segment && isHideSegment === state.scrollbarHidden) return;
+    save({ scrollbarHidden: !state.scrollbarHidden });
+  });
+
+  ui.siteRule.addEventListener('change', () => {
+    const value = ui.siteRule.value;
+    save({ rules: setSiteRule(state.rules, page.host, value === 'hide' || value === 'show' ? value : null) });
   });
 
   ui.reloadTab.addEventListener('click', async () => {

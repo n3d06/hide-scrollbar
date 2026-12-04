@@ -170,7 +170,7 @@
         "message": "Fă clic pentru a reseta contorul"
     },
     "toggleScrollbarTitle": {
-        "message": "Ascunde sau afișează barele de derulare pe acest site"
+        "message": "Comută ascunderea barei de derulare"
     },
     "toggleScrollbarCommand": {
         "message": "Comută ascunderea/afișarea barei de derulare"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "Acest site"
+    },
+    "ruleDefault": {
+        "message": "Implicit"
     }
 }

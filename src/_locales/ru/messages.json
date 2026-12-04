@@ -170,7 +170,7 @@
         "message": "Нажмите, чтобы сбросить счётчик"
     },
     "toggleScrollbarTitle": {
-        "message": "Скрыть или показать полосы прокрутки на этом сайте"
+        "message": "Переключить скрытие полосы прокрутки"
     },
     "toggleScrollbarCommand": {
         "message": "Скрыть/показать полосу прокрутки"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "Этот сайт"
+    },
+    "ruleDefault": {
+        "message": "По умолчанию"
     }
 }

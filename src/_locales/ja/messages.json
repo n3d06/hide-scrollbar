@@ -170,7 +170,7 @@
         "message": "クリックしてカウンターをリセット"
     },
     "toggleScrollbarTitle": {
-        "message": "このサイトでスクロールバーを非表示または表示"
+        "message": "スクロールバーの非表示を切り替え"
     },
     "toggleScrollbarCommand": {
         "message": "スクロールバーの表示/非表示を切り替え"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "このサイト"
+    },
+    "ruleDefault": {
+        "message": "デフォルト"
     }
 }

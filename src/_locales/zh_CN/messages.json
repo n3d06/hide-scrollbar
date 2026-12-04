@@ -170,7 +170,7 @@
         "message": "点击重置计数"
     },
     "toggleScrollbarTitle": {
-        "message": "在此网站上隐藏或显示滚动条"
+        "message": "切换隐藏滚动条"
     },
     "toggleScrollbarCommand": {
         "message": "切换隐藏/显示滚动条"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "此网站"
+    },
+    "ruleDefault": {
+        "message": "默认"
     }
 }

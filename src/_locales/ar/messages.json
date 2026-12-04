@@ -170,7 +170,7 @@
         "message": "انقر لإعادة ضبط العدّاد"
     },
     "toggleScrollbarTitle": {
-        "message": "إخفاء أشرطة التمرير أو إظهارها في هذا الموقع"
+        "message": "تبديل إخفاء شريط التمرير"
     },
     "toggleScrollbarCommand": {
         "message": "تبديل إخفاء/إظهار شريط التمرير"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "هذا الموقع"
+    },
+    "ruleDefault": {
+        "message": "افتراضي"
     }
 }

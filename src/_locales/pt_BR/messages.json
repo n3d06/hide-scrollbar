@@ -170,7 +170,7 @@
         "message": "Clique para redefinir o contador"
     },
     "toggleScrollbarTitle": {
-        "message": "Ocultar ou mostrar as barras de rolagem neste site"
+        "message": "Alternar ocultação da barra de rolagem"
     },
     "toggleScrollbarCommand": {
         "message": "Alternar ocultar/mostrar barra de rolagem"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "Este site"
+    },
+    "ruleDefault": {
+        "message": "Padrão"
     }
 }

@@ -170,7 +170,7 @@
         "message": "클릭하여 카운터 초기화"
     },
     "toggleScrollbarTitle": {
-        "message": "이 사이트에서 스크롤바 숨기기 또는 표시"
+        "message": "스크롤바 숨기기 전환"
     },
     "toggleScrollbarCommand": {
         "message": "스크롤바 숨기기/표시 전환"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "이 사이트"
+    },
+    "ruleDefault": {
+        "message": "기본값"
     }
 }

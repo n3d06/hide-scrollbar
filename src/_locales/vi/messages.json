@@ -170,7 +170,7 @@
         "message": "Nhấp để đặt lại bộ đếm"
     },
     "toggleScrollbarTitle": {
-        "message": "Ẩn hoặc hiện thanh cuộn trên trang này"
+        "message": "Bật/tắt ẩn thanh cuộn"
     },
     "toggleScrollbarCommand": {
         "message": "Bật/tắt ẩn thanh cuộn"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "Trang này"
+    },
+    "ruleDefault": {
+        "message": "Mặc định"
     }
 }

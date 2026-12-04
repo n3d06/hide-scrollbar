@@ -170,7 +170,7 @@
         "message": "I-click para i-reset ang counter"
     },
     "toggleScrollbarTitle": {
-        "message": "Itago o ipakita ang mga scrollbar sa site na ito"
+        "message": "I-toggle ang pagtatago ng scrollbar"
     },
     "toggleScrollbarCommand": {
         "message": "I-toggle ang pagtatago/pagpapakita ng scrollbar"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "Site na ito"
+    },
+    "ruleDefault": {
+        "message": "Default na setting"
     }
 }

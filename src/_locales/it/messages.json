@@ -170,7 +170,7 @@
         "message": "Fai clic per azzerare il contatore"
     },
     "toggleScrollbarTitle": {
-        "message": "Nascondi o mostra le barre di scorrimento su questo sito"
+        "message": "Attiva/disattiva nascondi barra di scorrimento"
     },
     "toggleScrollbarCommand": {
         "message": "Nascondi/mostra barra di scorrimento"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "Questo sito"
+    },
+    "ruleDefault": {
+        "message": "Predefinito"
     }
 }

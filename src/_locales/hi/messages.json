@@ -170,7 +170,7 @@
         "message": "काउंटर रीसेट करने के लिए क्लिक करें"
     },
     "toggleScrollbarTitle": {
-        "message": "इस साइट पर स्क्रॉलबार छिपाएँ या दिखाएँ"
+        "message": "स्क्रॉलबार छिपाना चालू/बंद करें"
     },
     "toggleScrollbarCommand": {
         "message": "स्क्रॉलबार छिपाएँ/दिखाएँ टॉगल करें"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "यह साइट"
+    },
+    "ruleDefault": {
+        "message": "डिफ़ॉल्ट"
     }
 }

@@ -170,7 +170,7 @@
         "message": "คลิกเพื่อรีเซ็ตตัวนับ"
     },
     "toggleScrollbarTitle": {
-        "message": "ซ่อนหรือแสดงแถบเลื่อนบนเว็บไซต์นี้"
+        "message": "สลับการซ่อนแถบเลื่อน"
     },
     "toggleScrollbarCommand": {
         "message": "สลับซ่อน/แสดงแถบเลื่อน"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "เว็บไซต์นี้"
+    },
+    "ruleDefault": {
+        "message": "ค่าเริ่มต้น"
     }
 }

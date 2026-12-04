@@ -170,7 +170,7 @@
         "message": "Klicka för att nollställa räknaren"
     },
     "toggleScrollbarTitle": {
-        "message": "Dölj eller visa rullningslister på den här webbplatsen"
+        "message": "Slå på/av döljning av rullningslist"
     },
     "toggleScrollbarCommand": {
         "message": "Dölj/visa rullningslist"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "Den här webbplatsen"
+    },
+    "ruleDefault": {
+        "message": "Standard"
     }
 }

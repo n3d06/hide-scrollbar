@@ -170,7 +170,7 @@
         "message": "Click to reset counter"
     },
     "toggleScrollbarTitle": {
-        "message": "Hide or show scrollbars on this site"
+        "message": "Toggle hiding scrollbar"
     },
     "toggleScrollbarCommand": {
         "message": "Toggle Hide/Show Scrollbar"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "This site"
+    },
+    "ruleDefault": {
+        "message": "Default"
     }
 }

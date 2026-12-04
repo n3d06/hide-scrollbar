@@ -155,20 +155,18 @@
   const resolveHide = (hostnameOrUrl, rules, defaultHide) => matchingRule(hostnameOrUrl, rules)?.hide ?? defaultHide;
 
   /**
-   * The rules after choosing hide/show for one site (from the popup). The site gets its own
-   * rule only if it would otherwise end up with the other value, so the list stays short.
+   * The rules after picking a rule for one site in the popup; null removes its own rule.
    * @param {SiteRules} rules
    * @param {string} host
-   * @param {boolean} hide
-   * @param {boolean} defaultHide
+   * @param {'hide' | 'show' | null} value
    * @returns {SiteRules}
    */
-  const setSiteRule = (rules, host, hide, defaultHide) => {
+  const setSiteRule = (rules, host, value) => {
     const key = ruleKey(host);
     if (!key) return rules;
     const next = { ...rules };
     delete next[key];
-    if (resolveHide(host, next, defaultHide) !== hide) next[key] = hide ? 'hide' : 'show';
+    if (value) next[key] = value;
     return normalizeRules(next);
   };
 
@@ -280,16 +278,17 @@
       return { label: '', host: '', restricted };
     }
 
-    const { RESTRICTED_PROTOCOLS = [] } = getConstants();
-    if (parsed.protocol === 'about:') return { label: parsed.href, host: '', restricted };
-    if (parsed.protocol === 'file:') {
-      const fileName = parsed.pathname.split('/').filter(Boolean).pop();
-      return { label: fileName ? `file://.../${fileName}` : 'file://local-file', host: '', restricted };
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return { label: parsed.hostname, host: parsed.hostname, restricted };
     }
-    if (RESTRICTED_PROTOCOLS.includes(parsed.protocol)) {
-      return { label: `${parsed.protocol}//${parsed.hostname}`, host: '', restricted };
-    }
-    return { label: parsed.hostname, host: parsed.hostname, restricted };
+    // Other pages get a fake hostname, named the way uBlock Origin does:
+    // chrome://extensions -> extensions.chrome-scheme, about:addons -> addons.about-scheme,
+    // file:///a.html -> file-scheme
+    const scheme = `${parsed.protocol.slice(0, -1)}-scheme`;
+    let label = scheme;
+    if (parsed.hostname) label = `${parsed.hostname}.${scheme}`;
+    else if (parsed.protocol === 'about:' && parsed.pathname) label = `${parsed.pathname}.${scheme}`;
+    return { label, host: '', restricted };
   };
 
   /**

@@ -170,7 +170,7 @@
         "message": "Kliknutím vynulujete počítadlo"
     },
     "toggleScrollbarTitle": {
-        "message": "Skrýt nebo zobrazit posuvníky na tomto webu"
+        "message": "Přepnout skrývání posuvníku"
     },
     "toggleScrollbarCommand": {
         "message": "Přepnout skrytí/zobrazení posuvníku"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "Tento web"
+    },
+    "ruleDefault": {
+        "message": "Výchozí"
     }
 }

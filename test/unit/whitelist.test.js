@@ -149,27 +149,20 @@ describe('matchingRule', () => {
 });
 
 describe('setSiteRule', () => {
-  test('adds a rule only when the site would otherwise get the other value', () => {
-    assert.deepEqual(setSiteRule({}, 'www.youtube.com', true, false), { 'youtube.com': 'hide' });
-    assert.deepEqual(setSiteRule({}, 'youtube.com', true, true), {});
+  test('sets the rule for the site (www is the same site)', () => {
+    assert.deepEqual(setSiteRule({}, 'www.youtube.com', 'hide'), { 'youtube.com': 'hide' });
+    assert.deepEqual(setSiteRule({ 'youtube.com': 'hide' }, 'youtube.com', 'show'), { 'youtube.com': 'show' });
   });
 
-  test('switching back to the default removes the rule', () => {
-    assert.deepEqual(setSiteRule({ 'youtube.com': 'hide' }, 'youtube.com', false, false), {});
-  });
-
-  test('overrides a broader rule with a rule for this site', () => {
-    const rules = { '*.google.com': 'show' };
-    assert.deepEqual(setSiteRule(rules, 'mail.google.com', true, true), {
-      '*.google.com': 'show',
-      'mail.google.com': 'hide',
-    });
-    assert.deepEqual(setSiteRule(rules, 'mail.google.com', false, true), rules);
+  test('null removes only the site’s own rule', () => {
+    const rules = { '*.google.com': 'show', 'mail.google.com': 'hide' };
+    assert.deepEqual(setSiteRule(rules, 'mail.google.com', null), { '*.google.com': 'show' });
+    assert.deepEqual(setSiteRule(rules, 'maps.google.com', null), rules);
   });
 
   test('a host that cannot be a rule changes nothing', () => {
     const rules = { 'a.com': 'hide' };
-    assert.equal(setSiteRule(rules, '', true, false), rules);
+    assert.equal(setSiteRule(rules, '', 'hide'), rules);
   });
 });
 
@@ -382,25 +375,29 @@ describe('describeUrl', () => {
     });
   });
 
-  test('browser page: scheme and host, restricted', () => {
+  test('browser page: host.scheme-scheme (as uBlock Origin shows it), restricted', () => {
     assert.deepEqual(describeUrl('chrome://settings/privacy'), {
-      label: 'chrome://settings',
+      label: 'settings.chrome-scheme',
       host: '',
       restricted: true,
     });
   });
 
-  test('about: page keeps the full URL', () => {
-    assert.equal(describeUrl('about:blank').label, 'about:blank');
+  test('about: page uses its path, as uBlock Origin does', () => {
+    assert.equal(describeUrl('about:addons').label, 'addons.about-scheme');
+    assert.equal(describeUrl('about:blank').label, 'blank.about-scheme');
   });
 
-  test('local file shows the file name only, cannot get a rule', () => {
+  test('extension page uses its host', () => {
+    assert.equal(describeUrl('moz-extension://abc-123/options.html').label, 'abc-123.moz-extension-scheme');
+  });
+
+  test('local file shows only the scheme, cannot get a rule', () => {
     assert.deepEqual(describeUrl('file:///home/me/secret/report.html'), {
-      label: 'file://.../report.html',
+      label: 'file-scheme',
       host: '',
       restricted: false,
     });
-    assert.equal(describeUrl('file:///').label, 'file://local-file');
   });
 
   test('store page has a host but is restricted', () => {

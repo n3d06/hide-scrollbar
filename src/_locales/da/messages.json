@@ -170,7 +170,7 @@
         "message": "Klik for at nulstille tælleren"
     },
     "toggleScrollbarTitle": {
-        "message": "Skjul eller vis rullebjælker på dette websted"
+        "message": "Slå skjulning af rullebjælke til/fra"
     },
     "toggleScrollbarCommand": {
         "message": "Skift mellem skjul/vis rullebjælke"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "Dette websted"
+    },
+    "ruleDefault": {
+        "message": "Standard"
     }
 }

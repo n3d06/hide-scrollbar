@@ -60,7 +60,7 @@ interface ScrollHideWhitelistApi {
   rulesToScopes(rules: SiteRules, defaultHide: boolean): { matches: string[]; excludeMatches: string[] }[];
   sanitizeDomain(raw: unknown): string;
   serializeRules(rules: SiteRules): string;
-  setSiteRule(rules: SiteRules, host: string, hide: boolean, defaultHide: boolean): SiteRules;
+  setSiteRule(rules: SiteRules, host: string, value: 'hide' | 'show' | null): SiteRules;
   shouldHideOn(url: string | undefined, state: Pick<SyncState, 'scrollbarHidden' | 'rules'>): boolean;
 }
 

@@ -170,7 +170,7 @@
         "message": "Klik untuk mengatur ulang penghitung"
     },
     "toggleScrollbarTitle": {
-        "message": "Sembunyikan atau tampilkan scrollbar di situs ini"
+        "message": "Aktifkan/nonaktifkan penyembunyian scrollbar"
     },
     "toggleScrollbarCommand": {
         "message": "Alihkan sembunyikan/tampilkan scrollbar"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "Situs ini"
+    },
+    "ruleDefault": {
+        "message": "Bawaan"
     }
 }

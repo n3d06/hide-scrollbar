@@ -170,7 +170,7 @@
         "message": "Klik om de teller te resetten"
     },
     "toggleScrollbarTitle": {
-        "message": "Schuifbalken op deze site verbergen of tonen"
+        "message": "Scrollbalk verbergen aan/uit"
     },
     "toggleScrollbarCommand": {
         "message": "Scrollbalk verbergen/tonen"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "Deze site"
+    },
+    "ruleDefault": {
+        "message": "Standaard"
     }
 }

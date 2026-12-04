@@ -170,7 +170,7 @@
         "message": "Sayacı sıfırlamak için tıklayın"
     },
     "toggleScrollbarTitle": {
-        "message": "Bu sitede kaydırma çubuklarını gizle veya göster"
+        "message": "Kaydırma çubuğunu gizlemeyi aç/kapat"
     },
     "toggleScrollbarCommand": {
         "message": "Kaydırma çubuğunu gizle/göster"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "Bu site"
+    },
+    "ruleDefault": {
+        "message": "Varsayılan"
     }
 }

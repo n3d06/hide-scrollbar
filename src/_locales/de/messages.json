@@ -170,7 +170,7 @@
         "message": "Klicken, um den Zähler zurückzusetzen"
     },
     "toggleScrollbarTitle": {
-        "message": "Bildlaufleisten auf dieser Website aus- oder einblenden"
+        "message": "Ausblenden der Bildlaufleiste umschalten"
     },
     "toggleScrollbarCommand": {
         "message": "Bildlaufleiste aus-/einblenden"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "Diese Website"
+    },
+    "ruleDefault": {
+        "message": "Standard"
     }
 }

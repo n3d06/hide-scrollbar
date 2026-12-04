@@ -170,7 +170,7 @@
         "message": "Haz clic para restablecer el contador"
     },
     "toggleScrollbarTitle": {
-        "message": "Ocultar o mostrar las barras de desplazamiento en este sitio"
+        "message": "Alternar ocultar barra de desplazamiento"
     },
     "toggleScrollbarCommand": {
         "message": "Alternar ocultar/mostrar barra de desplazamiento"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "Este sitio"
+    },
+    "ruleDefault": {
+        "message": "Predeterminado"
     }
 }

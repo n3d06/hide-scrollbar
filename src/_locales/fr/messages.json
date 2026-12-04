@@ -170,7 +170,7 @@
         "message": "Cliquez pour réinitialiser le compteur"
     },
     "toggleScrollbarTitle": {
-        "message": "Masquer ou afficher les barres de défilement sur ce site"
+        "message": "Activer/désactiver le masquage de la barre de défilement"
     },
     "toggleScrollbarCommand": {
         "message": "Masquer/afficher la barre de défilement"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "Ce site"
+    },
+    "ruleDefault": {
+        "message": "Par défaut"
     }
 }

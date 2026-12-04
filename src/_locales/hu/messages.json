@@ -170,7 +170,7 @@
         "message": "Kattintson a számláló nullázásához"
     },
     "toggleScrollbarTitle": {
-        "message": "Görgetősávok elrejtése vagy megjelenítése ezen a webhelyen"
+        "message": "Görgetősáv elrejtésének váltása"
     },
     "toggleScrollbarCommand": {
         "message": "Görgetősáv elrejtése/megjelenítése"
@@ -209,5 +209,11 @@
                 "content": "$1"
             }
         }
+    },
+    "siteRuleLabel": {
+        "message": "Ez a webhely"
+    },
+    "ruleDefault": {
+        "message": "Alapértelmezett"
     }
 }
