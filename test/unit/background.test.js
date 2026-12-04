@@ -42,6 +42,7 @@ describe('install', () => {
       matches: ['<all_urls>'],
       excludeMatches: ['*://shop.com/*', '*://www.shop.com/*'],
       css: ['assets/styles/hide-scrollbar.css'],
+      matchOriginAsFallback: true,
       allFrames: true,
       runAt: 'document_start',
       persistAcrossSessions: true,
@@ -127,6 +128,7 @@ describe('site rule changes', () => {
         css: ['assets/styles/hide-scrollbar.css'],
         matches: ['<all_urls>'],
         excludeMatches: ['*://video.com/*', '*://www.video.com/*'],
+        matchOriginAsFallback: true,
       },
     ]);
     assert.equal(chrome.calls.register.length + chrome.calls.unregister.length, 0);

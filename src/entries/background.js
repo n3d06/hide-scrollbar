@@ -99,7 +99,9 @@ const syncRegisteredCss = async ({ scrollbarHidden, rules }) => {
   const wanted = [
     ...(scrollbarHidden ? [{ id: SCRIPT_ID, ...scopes[0] }] : []),
     ...ruleScopes.map((scope, i) => ({ id: `${SCRIPT_ID}-${i + 1}`, ...scope })),
-  ].map((script) => ({ ...script, css: [CSS_FILE] }));
+    // matchOriginAsFallback: also about:blank / blob: / data: frames, matched by the page that made them.
+    // It goes in updates too, so registrations saved by older versions pick it up.
+  ].map((script) => ({ ...script, css: [CSS_FILE], matchOriginAsFallback: true }));
 
   const existing = new Set((await chrome.scripting.getRegisteredContentScripts()).map((s) => s.id).filter(isOurScript));
   const toUpdate = wanted.filter((s) => existing.has(s.id));
