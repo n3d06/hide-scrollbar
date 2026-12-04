@@ -194,7 +194,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
+  height: 35px; /* + the toolbar's 1px top border = 36px, as tall as the header */
   padding: 0;
   border: 0;
   border-inline-end: 1px solid var(--border);
