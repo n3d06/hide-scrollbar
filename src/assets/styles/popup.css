@@ -18,11 +18,24 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
-/* ── Hero: power button ── */
+/* ── All sites: label + Hide | Show switch ── */
 .hero {
   display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 14px;
+}
+
+/* The two middle sections: same height, a touch off the popup background */
+.site,
+.hero {
   justify-content: center;
-  padding: 14px;
+  min-height: 88px;
+  background: color-mix(in srgb, var(--text) 3%, var(--bg));
+}
+
+.hero-label {
+  color: var(--muted);
 }
 
 /* Segmented Hide | Show control */
@@ -79,28 +92,32 @@ body {
   text-overflow: ellipsis;
 }
 
-/* ── Stats list ── */
-.stats-list {
-  list-style: none;
-  border-top: 1px solid var(--border);
-}
-
-.stat-row {
+/* ── This site: rule picker + what it does now ── */
+.site {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 32px;
+  flex-direction: column;
+  /* Same space above, between and below the two lines */
+  justify-content: space-evenly;
   padding: 0 14px;
   border-bottom: 1px solid var(--border);
 }
 
-.stat-label {
+.site-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.site-label {
   color: var(--muted);
 }
 
-.stat-val {
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
+.status-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
 }
 
 .status-dot {
@@ -118,6 +135,10 @@ body {
 }
 .status-dot.restricted {
   background: var(--danger);
+}
+
+.status-line.restricted {
+  color: var(--danger);
 }
 
 /* Per-site rule picker */
@@ -138,8 +159,7 @@ body {
 }
 
 /* ── Notices ── */
-.rule-notice,
-.restricted-notice {
+.rule-notice {
   display: none;
   align-items: center;
   justify-content: center;
@@ -153,13 +173,8 @@ body {
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 10%, var(--bg));
 }
-.restricted-notice {
-  color: var(--danger);
-  background: color-mix(in srgb, var(--danger) 10%, var(--bg));
-}
 
-.rule-notice.visible,
-.restricted-notice.visible {
+.rule-notice.visible {
   display: flex;
 }
 
@@ -195,6 +210,7 @@ body {
 /* ── Toolbar ── */
 .toolbar {
   display: grid;
+  border-top: 1px solid var(--border);
   grid-template-columns: repeat(2, 1fr);
 }
 

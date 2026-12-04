@@ -17,21 +17,6 @@
     "settings": {
         "message": "설정"
     },
-    "statsStatus": {
-        "message": "상태"
-    },
-    "statsCleaned": {
-        "message": "정리됨"
-    },
-    "statusActive": {
-        "message": "활성"
-    },
-    "statusDisabled": {
-        "message": "비활성"
-    },
-    "statusRestricted": {
-        "message": "제한됨"
-    },
     "themeTitle": {
         "message": "테마"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "사이트 규칙"
     },
-    "statsRules": {
-        "message": "사이트 규칙"
-    },
     "rulesDesc": {
         "message": "특정 사이트에서 스크롤바를 숨기거나 표시합니다. 다른 사이트는 '일반 설정'의 기본값을 따릅니다. 가장 구체적인 규칙이 적용됩니다."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "기본값"
+    },
+    "allSitesLabel": {
+        "message": "모든 사이트"
+    },
+    "statusHidden": {
+        "message": "스크롤바 숨김"
+    },
+    "statusShown": {
+        "message": "스크롤바 표시"
     }
 }

@@ -17,21 +17,6 @@
     "settings": {
         "message": "Inställningar"
     },
-    "statsStatus": {
-        "message": "Status"
-    },
-    "statsCleaned": {
-        "message": "Dolda"
-    },
-    "statusActive": {
-        "message": "Aktiv"
-    },
-    "statusDisabled": {
-        "message": "Inaktiverad"
-    },
-    "statusRestricted": {
-        "message": "Begränsad"
-    },
     "themeTitle": {
         "message": "Tema"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Webbplatsregler"
     },
-    "statsRules": {
-        "message": "Webbplatsregler"
-    },
     "rulesDesc": {
         "message": "Dölj eller visa rullningslister på vissa webbplatser. Övriga webbplatser följer standardvalet under ”Allmänna inställningar”. Den mest specifika regeln gäller."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "Standard"
+    },
+    "allSitesLabel": {
+        "message": "Alla webbplatser"
+    },
+    "statusHidden": {
+        "message": "Rullningslister dolda"
+    },
+    "statusShown": {
+        "message": "Rullningslister visas"
     }
 }

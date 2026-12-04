@@ -17,21 +17,6 @@
     "settings": {
         "message": "Ayarlar"
     },
-    "statsStatus": {
-        "message": "Durum"
-    },
-    "statsCleaned": {
-        "message": "Gizlenen"
-    },
-    "statusActive": {
-        "message": "Etkin"
-    },
-    "statusDisabled": {
-        "message": "Devre dışı"
-    },
-    "statusRestricted": {
-        "message": "Kısıtlı"
-    },
     "themeTitle": {
         "message": "Tema"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Site kuralları"
     },
-    "statsRules": {
-        "message": "Site kuralları"
-    },
     "rulesDesc": {
         "message": "Belirli sitelerde kaydırma çubuklarını gizleyin veya gösterin. Diğer siteler \"Genel ayarlar\" bölümündeki varsayılanı izler. En belirgin kural geçerlidir."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "Varsayılan"
+    },
+    "allSitesLabel": {
+        "message": "Tüm siteler"
+    },
+    "statusHidden": {
+        "message": "Kaydırma çubukları gizli"
+    },
+    "statusShown": {
+        "message": "Kaydırma çubukları görünür"
     }
 }

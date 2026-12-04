@@ -17,21 +17,6 @@
     "settings": {
         "message": "設定"
     },
-    "statsStatus": {
-        "message": "狀態"
-    },
-    "statsCleaned": {
-        "message": "已清理"
-    },
-    "statusActive": {
-        "message": "已啟用"
-    },
-    "statusDisabled": {
-        "message": "已停用"
-    },
-    "statusRestricted": {
-        "message": "受限頁面"
-    },
     "themeTitle": {
         "message": "介面佈景"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "網站規則"
     },
-    "statsRules": {
-        "message": "網站規則"
-    },
     "rulesDesc": {
         "message": "在特定網站上隱藏或顯示捲軸。其他網站遵循「一般設定」中的預設值。以最具體的規則為準。"
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "預設"
+    },
+    "allSitesLabel": {
+        "message": "所有網站"
+    },
+    "statusHidden": {
+        "message": "捲軸已隱藏"
+    },
+    "statusShown": {
+        "message": "捲軸已顯示"
     }
 }

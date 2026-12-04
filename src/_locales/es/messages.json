@@ -17,21 +17,6 @@
     "settings": {
         "message": "Configuración"
     },
-    "statsStatus": {
-        "message": "Estado"
-    },
-    "statsCleaned": {
-        "message": "Ocultadas"
-    },
-    "statusActive": {
-        "message": "Activo"
-    },
-    "statusDisabled": {
-        "message": "Desactivado"
-    },
-    "statusRestricted": {
-        "message": "Restringido"
-    },
     "themeTitle": {
         "message": "Tema"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Reglas de sitios"
     },
-    "statsRules": {
-        "message": "Reglas de sitios"
-    },
     "rulesDesc": {
         "message": "Oculta o muestra las barras de desplazamiento en sitios concretos. Los demás sitios siguen la opción predeterminada de «Configuración general». Se aplica la regla más específica."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "Predeterminado"
+    },
+    "allSitesLabel": {
+        "message": "Todos los sitios"
+    },
+    "statusHidden": {
+        "message": "Barras de desplazamiento ocultas"
+    },
+    "statusShown": {
+        "message": "Barras de desplazamiento visibles"
     }
 }

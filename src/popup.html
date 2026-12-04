@@ -13,7 +13,32 @@
       <div id="domainDisplay" class="domain-display">&nbsp;</div>
     </header>
 
+    <!-- This site: its rule and what it does now -->
+    <section class="site">
+      <div class="site-row">
+        <label class="site-label" for="siteRule" data-i18n="siteRuleLabel">This site</label>
+        <select id="siteRule" class="rule-select">
+          <option value="" data-i18n="ruleDefault">Default</option>
+          <option value="hide" data-i18n="toggleHide">Hide</option>
+          <option value="show" data-i18n="toggleShow">Show</option>
+        </select>
+      </div>
+      <div class="status-line" role="status">
+        <span id="statusValue" class="status-dot"></span>
+        <span id="statusText"></span>
+      </div>
+    </section>
+
+    <div id="ruleNotice" class="rule-notice" role="status"></div>
+
+    <div id="permissionNotice" class="permission-notice">
+      <span data-i18n="permissionNotice">Site access is off</span>
+      <button id="grantPermissionBtn" class="notice-btn" data-i18n="grantPermission">Allow</button>
+    </div>
+
+    <!-- All sites: the default for sites without a rule -->
     <section class="hero">
+      <div class="hero-label" data-i18n="allSitesLabel">All sites</div>
       <button
         id="toggleScroll"
         class="segmented active"
@@ -28,40 +53,6 @@
         <span class="seg seg-show" data-value="show" data-i18n="toggleShow">Show</span>
       </button>
     </section>
-
-    <ul class="stats-list">
-      <li class="stat-row">
-        <span class="stat-label" data-i18n="statsStatus">Status</span>
-        <span id="statusValue" class="status-dot active" title="Status" data-i18n-title="statsStatus"></span>
-      </li>
-      <li class="stat-row">
-        <label class="stat-label" for="siteRule" data-i18n="siteRuleLabel">This site</label>
-        <select id="siteRule" class="rule-select">
-          <option value="" data-i18n="ruleDefault">Default</option>
-          <option value="hide" data-i18n="toggleHide">Hide</option>
-          <option value="show" data-i18n="toggleShow">Show</option>
-        </select>
-      </li>
-      <li class="stat-row">
-        <span class="stat-label" data-i18n="statsRules">Site rules</span>
-        <span id="rulesCount" class="stat-val">0</span>
-      </li>
-      <li class="stat-row">
-        <span class="stat-label" data-i18n="statsCleaned">Cleaned</span>
-        <span id="cleanedCount" class="stat-val">0</span>
-      </li>
-    </ul>
-
-    <div id="permissionNotice" class="permission-notice">
-      <span data-i18n="permissionNotice">Site access is off</span>
-      <button id="grantPermissionBtn" class="notice-btn" data-i18n="grantPermission">Allow</button>
-    </div>
-
-    <div id="ruleNotice" class="rule-notice" role="status"></div>
-
-    <div id="restrictedNotice" class="restricted-notice" data-i18n="restrictedNotice">
-      Extension can't work on this page
-    </div>
 
     <footer class="toolbar">
       <button

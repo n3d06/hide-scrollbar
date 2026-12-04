@@ -17,21 +17,6 @@
     "settings": {
         "message": "Indstillinger"
     },
-    "statsStatus": {
-        "message": "Status"
-    },
-    "statsCleaned": {
-        "message": "Skjult"
-    },
-    "statusActive": {
-        "message": "Aktiv"
-    },
-    "statusDisabled": {
-        "message": "Deaktiveret"
-    },
-    "statusRestricted": {
-        "message": "Begrænset"
-    },
     "themeTitle": {
         "message": "Tema"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Webstedsregler"
     },
-    "statsRules": {
-        "message": "Webstedsregler"
-    },
     "rulesDesc": {
         "message": "Skjul eller vis rullebjælker på bestemte websteder. Andre websteder følger standarden under “Generelle indstillinger”. Den mest specifikke regel gælder."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "Standard"
+    },
+    "allSitesLabel": {
+        "message": "Alle websteder"
+    },
+    "statusHidden": {
+        "message": "Rullepaneler skjult"
+    },
+    "statusShown": {
+        "message": "Rullepaneler vist"
     }
 }

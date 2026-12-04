@@ -17,21 +17,6 @@
     "settings": {
         "message": "Definições"
     },
-    "statsStatus": {
-        "message": "Estado"
-    },
-    "statsCleaned": {
-        "message": "Ocultados"
-    },
-    "statusActive": {
-        "message": "Ativo"
-    },
-    "statusDisabled": {
-        "message": "Desativado"
-    },
-    "statusRestricted": {
-        "message": "Restrito"
-    },
     "themeTitle": {
         "message": "Tema"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Regras de sites"
     },
-    "statsRules": {
-        "message": "Regras de sites"
-    },
     "rulesDesc": {
         "message": "Oculte ou mostre as barras de deslocamento em sites específicos. Os restantes sites seguem a predefinição em \"Definições gerais\". Aplica-se a regra mais específica."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "Predefinição"
+    },
+    "allSitesLabel": {
+        "message": "Todos os sites"
+    },
+    "statusHidden": {
+        "message": "Barras de deslocamento ocultas"
+    },
+    "statusShown": {
+        "message": "Barras de deslocamento visíveis"
     }
 }

@@ -17,21 +17,6 @@
     "settings": {
         "message": "Asetukset"
     },
-    "statsStatus": {
-        "message": "Tila"
-    },
-    "statsCleaned": {
-        "message": "Piilotettu"
-    },
-    "statusActive": {
-        "message": "Aktiivinen"
-    },
-    "statusDisabled": {
-        "message": "Pois käytöstä"
-    },
-    "statusRestricted": {
-        "message": "Rajoitettu"
-    },
     "themeTitle": {
         "message": "Teema"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Sivustosäännöt"
     },
-    "statsRules": {
-        "message": "Sivustosäännöt"
-    },
     "rulesDesc": {
         "message": "Piilota tai näytä vierityspalkit tietyillä sivustoilla. Muut sivustot noudattavat oletusta kohdassa ”Yleiset asetukset”. Tarkin sääntö on voimassa."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "Oletus"
+    },
+    "allSitesLabel": {
+        "message": "Kaikki sivustot"
+    },
+    "statusHidden": {
+        "message": "Vierityspalkit piilotettu"
+    },
+    "statusShown": {
+        "message": "Vierityspalkit näkyvissä"
     }
 }

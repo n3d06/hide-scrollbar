@@ -17,21 +17,6 @@
     "settings": {
         "message": "सेटिंग्स"
     },
-    "statsStatus": {
-        "message": "स्थिति"
-    },
-    "statsCleaned": {
-        "message": "साफ किए गए"
-    },
-    "statusActive": {
-        "message": "सक्रिय"
-    },
-    "statusDisabled": {
-        "message": "अक्षम"
-    },
-    "statusRestricted": {
-        "message": "प्रतिबंधित"
-    },
     "themeTitle": {
         "message": "थीम"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "साइट नियम"
     },
-    "statsRules": {
-        "message": "साइट नियम"
-    },
     "rulesDesc": {
         "message": "विशिष्ट साइटों पर स्क्रॉलबार छिपाएँ या दिखाएँ। अन्य साइटें \"सामान्य सेटिंग्स\" में दिए डिफ़ॉल्ट का पालन करती हैं। सबसे विशिष्ट नियम लागू होता है।"
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "डिफ़ॉल्ट"
+    },
+    "allSitesLabel": {
+        "message": "सभी साइटें"
+    },
+    "statusHidden": {
+        "message": "स्क्रॉलबार छिपे हैं"
+    },
+    "statusShown": {
+        "message": "स्क्रॉलबार दिख रहे हैं"
     }
 }

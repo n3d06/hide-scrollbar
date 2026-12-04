@@ -17,21 +17,6 @@
     "settings": {
         "message": "Impostazioni"
     },
-    "statsStatus": {
-        "message": "Stato"
-    },
-    "statsCleaned": {
-        "message": "Nascoste"
-    },
-    "statusActive": {
-        "message": "Attivo"
-    },
-    "statusDisabled": {
-        "message": "Disattivato"
-    },
-    "statusRestricted": {
-        "message": "Limitato"
-    },
     "themeTitle": {
         "message": "Tema"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Regole dei siti"
     },
-    "statsRules": {
-        "message": "Regole dei siti"
-    },
     "rulesDesc": {
         "message": "Nascondi o mostra le barre di scorrimento su siti specifici. Gli altri siti seguono l’impostazione predefinita in «Impostazioni Generali». Vale la regola più specifica."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "Predefinito"
+    },
+    "allSitesLabel": {
+        "message": "Tutti i siti"
+    },
+    "statusHidden": {
+        "message": "Barre di scorrimento nascoste"
+    },
+    "statusShown": {
+        "message": "Barre di scorrimento visibili"
     }
 }

@@ -17,21 +17,6 @@
     "settings": {
         "message": "Settings"
     },
-    "statsStatus": {
-        "message": "Status"
-    },
-    "statsCleaned": {
-        "message": "Cleaned"
-    },
-    "statusActive": {
-        "message": "Active"
-    },
-    "statusDisabled": {
-        "message": "Disabled"
-    },
-    "statusRestricted": {
-        "message": "Restricted"
-    },
     "themeTitle": {
         "message": "Theme"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Site rules"
     },
-    "statsRules": {
-        "message": "Site rules"
-    },
     "rulesDesc": {
         "message": "Hide or show scrollbars on specific sites. Other sites follow the default in \"General Settings\". The most specific rule wins."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "Default"
+    },
+    "allSitesLabel": {
+        "message": "All sites"
+    },
+    "statusHidden": {
+        "message": "Scrollbars hidden"
+    },
+    "statusShown": {
+        "message": "Scrollbars shown"
     }
 }

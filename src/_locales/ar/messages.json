@@ -17,21 +17,6 @@
     "settings": {
         "message": "الإعدادات"
     },
-    "statsStatus": {
-        "message": "الحالة"
-    },
-    "statsCleaned": {
-        "message": "تم تنظيفها"
-    },
-    "statusActive": {
-        "message": "مفعل"
-    },
-    "statusDisabled": {
-        "message": "معطل"
-    },
-    "statusRestricted": {
-        "message": "مقيد"
-    },
     "themeTitle": {
         "message": "السمة"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "قواعد المواقع"
     },
-    "statsRules": {
-        "message": "قواعد المواقع"
-    },
     "rulesDesc": {
         "message": "إخفاء أشرطة التمرير أو إظهارها في مواقع محددة. تتبع المواقع الأخرى الإعداد الافتراضي في «الإعدادات العامة». تُطبَّق القاعدة الأكثر تحديدًا."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "افتراضي"
+    },
+    "allSitesLabel": {
+        "message": "كل المواقع"
+    },
+    "statusHidden": {
+        "message": "أشرطة التمرير مخفية"
+    },
+    "statusShown": {
+        "message": "أشرطة التمرير ظاهرة"
     }
 }

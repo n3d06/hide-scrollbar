@@ -17,21 +17,6 @@
     "settings": {
         "message": "Mga Setting"
     },
-    "statsStatus": {
-        "message": "Katayuan"
-    },
-    "statsCleaned": {
-        "message": "Naitago"
-    },
-    "statusActive": {
-        "message": "Aktibo"
-    },
-    "statusDisabled": {
-        "message": "Naka-disable"
-    },
-    "statusRestricted": {
-        "message": "Pinaghihigpitan"
-    },
     "themeTitle": {
         "message": "Tema"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Mga panuntunan ng site"
     },
-    "statsRules": {
-        "message": "Mga panuntunan ng site"
-    },
     "rulesDesc": {
         "message": "Itago o ipakita ang mga scrollbar sa partikular na mga site. Sinusunod ng ibang site ang default sa \"Pangkalahatang Setting\". Ang pinakaispesipikong panuntunan ang masusunod."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "Default na setting"
+    },
+    "allSitesLabel": {
+        "message": "Lahat ng site"
+    },
+    "statusHidden": {
+        "message": "Nakatago ang mga scrollbar"
+    },
+    "statusShown": {
+        "message": "Nakikita ang mga scrollbar"
     }
 }

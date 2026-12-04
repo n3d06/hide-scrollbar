@@ -17,21 +17,6 @@
     "settings": {
         "message": "Cài đặt"
     },
-    "statsStatus": {
-        "message": "Trạng thái"
-    },
-    "statsCleaned": {
-        "message": "Đã ẩn"
-    },
-    "statusActive": {
-        "message": "Đang ẩn"
-    },
-    "statusDisabled": {
-        "message": "Đang tắt"
-    },
-    "statusRestricted": {
-        "message": "Giới hạn"
-    },
     "themeTitle": {
         "message": "Chủ đề giao diện"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Quy tắc trang web"
     },
-    "statsRules": {
-        "message": "Quy tắc trang"
-    },
     "rulesDesc": {
         "message": "Ẩn hoặc hiện thanh cuộn trên từng trang web. Các trang khác theo mặc định trong \"Cài đặt chung\". Quy tắc cụ thể nhất sẽ được áp dụng."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "Mặc định"
+    },
+    "allSitesLabel": {
+        "message": "Tất cả trang"
+    },
+    "statusHidden": {
+        "message": "Đang ẩn thanh cuộn"
+    },
+    "statusShown": {
+        "message": "Đang hiện thanh cuộn"
     }
 }

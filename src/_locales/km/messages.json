@@ -17,21 +17,6 @@
     "settings": {
         "message": "ការកំណត់"
     },
-    "statsStatus": {
-        "message": "ស្ថានភាព"
-    },
-    "statsCleaned": {
-        "message": "បានលាក់"
-    },
-    "statusActive": {
-        "message": "សកម្ម"
-    },
-    "statusDisabled": {
-        "message": "បានបិទ"
-    },
-    "statusRestricted": {
-        "message": "បានកម្រិត"
-    },
     "themeTitle": {
         "message": "ស្បែក"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "ច្បាប់គេហទំព័រ"
     },
-    "statsRules": {
-        "message": "ច្បាប់គេហទំព័រ"
-    },
     "rulesDesc": {
         "message": "លាក់ ឬបង្ហាញរបាររំកិលនៅលើគេហទំព័រជាក់លាក់។ គេហទំព័រផ្សេងទៀតធ្វើតាមលំនាំដើមក្នុង «ការកំណត់ទូទៅ»។ ច្បាប់ដែលជាក់លាក់បំផុតត្រូវបានអនុវត្ត។"
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "លំនាំដើម"
+    },
+    "allSitesLabel": {
+        "message": "គេហទំព័រទាំងអស់"
+    },
+    "statusHidden": {
+        "message": "របាររំកិលត្រូវបានលាក់"
+    },
+    "statusShown": {
+        "message": "របាររំកិលកំពុងបង្ហាញ"
     }
 }

@@ -17,21 +17,6 @@
     "settings": {
         "message": "Instellingen"
     },
-    "statsStatus": {
-        "message": "Status"
-    },
-    "statsCleaned": {
-        "message": "Verborgen"
-    },
-    "statusActive": {
-        "message": "Actief"
-    },
-    "statusDisabled": {
-        "message": "Uitgeschakeld"
-    },
-    "statusRestricted": {
-        "message": "Beperkt"
-    },
     "themeTitle": {
         "message": "Thema"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Siteregels"
     },
-    "statsRules": {
-        "message": "Siteregels"
-    },
     "rulesDesc": {
         "message": "Verberg of toon schuifbalken op specifieke sites. Andere sites volgen de standaard in ‘Algemene instellingen’. De meest specifieke regel geldt."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "Standaard"
+    },
+    "allSitesLabel": {
+        "message": "Alle sites"
+    },
+    "statusHidden": {
+        "message": "Schuifbalken verborgen"
+    },
+    "statusShown": {
+        "message": "Schuifbalken zichtbaar"
     }
 }

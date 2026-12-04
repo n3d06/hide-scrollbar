@@ -17,21 +17,6 @@
     "settings": {
         "message": "设置"
     },
-    "statsStatus": {
-        "message": "状态"
-    },
-    "statsCleaned": {
-        "message": "已清理"
-    },
-    "statusActive": {
-        "message": "已启用"
-    },
-    "statusDisabled": {
-        "message": "已禁用"
-    },
-    "statusRestricted": {
-        "message": "受限页面"
-    },
     "themeTitle": {
         "message": "界面主题"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "网站规则"
     },
-    "statsRules": {
-        "message": "网站规则"
-    },
     "rulesDesc": {
         "message": "在特定网站上隐藏或显示滚动条。其他网站遵循“常规设置”中的默认设置。以最具体的规则为准。"
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "默认"
+    },
+    "allSitesLabel": {
+        "message": "所有网站"
+    },
+    "statusHidden": {
+        "message": "滚动条已隐藏"
+    },
+    "statusShown": {
+        "message": "滚动条已显示"
     }
 }

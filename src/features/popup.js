@@ -1,6 +1,6 @@
 (() => {
   const { applyI18n, getMessage } = globalThis.ScrollHideI18n;
-  const { applyTheme, getHideCount, getSyncState, normalizeSyncState, setSyncValue } = globalThis.ScrollHideStorage;
+  const { applyTheme, getSyncState, normalizeSyncState, setSyncValue } = globalThis.ScrollHideStorage;
   const { describeUrl, matchingRule, ruleKey, setSiteRule } = globalThis.ScrollHideWhitelist;
 
   const { getElement: $ } = globalThis.ScrollHideDom;
@@ -9,11 +9,9 @@
     siteRule: $('siteRule', HTMLSelectElement),
     domain: $('domainDisplay'),
     status: $('statusValue'),
-    rules: $('rulesCount'),
-    cleaned: $('cleanedCount'),
+    statusText: $('statusText'),
     permissionNotice: $('permissionNotice'),
     grantPermission: $('grantPermissionBtn', HTMLButtonElement),
-    restrictedNotice: $('restrictedNotice'),
     ruleNotice: $('ruleNotice'),
     reloadTab: $('reloadTabBtn', HTMLButtonElement),
     openSettings: $('openSettingsBtn', HTMLButtonElement),
@@ -21,11 +19,11 @@
 
   const ALL_SITES = { origins: ['<all_urls>'] };
 
-  // Status dot class -> tooltip
+  // Status dot class -> what this site does now
   const STATUS_TEXT = {
-    restricted: getMessage('statusRestricted'),
-    active: getMessage('statusActive'),
-    disabled: getMessage('statusDisabled'),
+    restricted: getMessage('restrictedNotice'),
+    active: getMessage('statusHidden'),
+    disabled: getMessage('statusShown'),
   };
 
   /** @type {chrome.tabs.Tab | null} */
@@ -54,21 +52,15 @@
     if (page.restricted) status = 'restricted';
     else if (hiding && page.label) status = 'active';
     ui.status.className = `status-dot ${status}`;
-    ui.status.title = STATUS_TEXT[status];
+    ui.statusText.textContent = STATUS_TEXT[status];
+    ui.statusText.parentElement?.classList.toggle('restricted', page.restricted);
 
-    ui.rules.textContent = String(Object.keys(state.rules).length);
-
-    ui.restrictedNotice.classList.toggle('visible', page.restricted);
     // A broader rule (such as *.google.com) decides this site
     const inherited = rule && rule.key !== ownKey;
     ui.ruleNotice.textContent = inherited ? getMessage('ruleNotice', [rule.key]) : '';
     ui.ruleNotice.classList.toggle('visible', !!inherited);
 
     ui.reloadTab.disabled = page.restricted;
-  };
-
-  const renderHideCount = (count) => {
-    ui.cleaned.textContent = count.toLocaleString();
   };
 
   // Update the UI right away, then save; storage.onChanged re-renders with what was saved
@@ -123,9 +115,6 @@
   });
 
   chrome.storage.onChanged.addListener((changes, namespace) => {
-    if (namespace === 'local' && changes.hideCount) {
-      renderHideCount(changes.hideCount.newValue ?? 0);
-    }
     if (namespace === 'sync') {
       const raw = { ...state };
       for (const [key, { newValue }] of Object.entries(changes)) raw[key] = newValue;
@@ -139,17 +128,15 @@
 
   const init = async () => {
     applyI18n();
-    const [[activeTab], syncState, hideCount, hasAllSites] = await Promise.all([
+    const [[activeTab], syncState, hasAllSites] = await Promise.all([
       chrome.tabs.query({ active: true, currentWindow: true }),
       getSyncState(),
-      getHideCount(),
       chrome.permissions.contains(ALL_SITES).catch(() => true),
     ]);
     tab = activeTab ?? null;
     page = describeUrl(tab?.url ?? '');
     state = syncState;
     applyTheme(state.theme);
-    renderHideCount(hideCount);
     ui.permissionNotice.classList.toggle('visible', !hasAllSites);
     render();
   };

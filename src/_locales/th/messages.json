@@ -17,21 +17,6 @@
     "settings": {
         "message": "การตั้งค่า"
     },
-    "statsStatus": {
-        "message": "สถานะ"
-    },
-    "statsCleaned": {
-        "message": "ล้างแล้ว"
-    },
-    "statusActive": {
-        "message": "เปิดใช้งาน"
-    },
-    "statusDisabled": {
-        "message": "ปิดใช้งาน"
-    },
-    "statusRestricted": {
-        "message": "ถูกจำกัด"
-    },
     "themeTitle": {
         "message": "ธีม"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "กฎของเว็บไซต์"
     },
-    "statsRules": {
-        "message": "กฎของเว็บไซต์"
-    },
     "rulesDesc": {
         "message": "ซ่อนหรือแสดงแถบเลื่อนบนเว็บไซต์ที่ระบุ เว็บไซต์อื่นจะใช้ค่าเริ่มต้นใน \"การตั้งค่าทั่วไป\" กฎที่เจาะจงที่สุดจะถูกใช้"
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "ค่าเริ่มต้น"
+    },
+    "allSitesLabel": {
+        "message": "ทุกเว็บไซต์"
+    },
+    "statusHidden": {
+        "message": "ซ่อนแถบเลื่อนอยู่"
+    },
+    "statusShown": {
+        "message": "แสดงแถบเลื่อนอยู่"
     }
 }

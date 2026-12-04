@@ -17,21 +17,6 @@
     "settings": {
         "message": "Beállítások"
     },
-    "statsStatus": {
-        "message": "Státusz"
-    },
-    "statsCleaned": {
-        "message": "Elrejtve"
-    },
-    "statusActive": {
-        "message": "Aktív"
-    },
-    "statusDisabled": {
-        "message": "Kikapcsolva"
-    },
-    "statusRestricted": {
-        "message": "Korlátozott"
-    },
     "themeTitle": {
         "message": "Téma"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Webhelyszabályok"
     },
-    "statsRules": {
-        "message": "Webhelyszabályok"
-    },
     "rulesDesc": {
         "message": "Görgetősávok elrejtése vagy megjelenítése adott webhelyeken. A többi webhely a(z) „Általános beállítások” részben megadott alapértelmezést követi. A legpontosabb szabály érvényes."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "Alapértelmezett"
+    },
+    "allSitesLabel": {
+        "message": "Minden webhely"
+    },
+    "statusHidden": {
+        "message": "Görgetősávok elrejtve"
+    },
+    "statusShown": {
+        "message": "Görgetősávok láthatók"
     }
 }

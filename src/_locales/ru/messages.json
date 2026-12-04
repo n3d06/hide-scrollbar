@@ -17,21 +17,6 @@
     "settings": {
         "message": "Настройки"
     },
-    "statsStatus": {
-        "message": "Статус"
-    },
-    "statsCleaned": {
-        "message": "Скрыто"
-    },
-    "statusActive": {
-        "message": "Активен"
-    },
-    "statusDisabled": {
-        "message": "Отключен"
-    },
-    "statusRestricted": {
-        "message": "Ограничено"
-    },
     "themeTitle": {
         "message": "Тема оформления"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Правила для сайтов"
     },
-    "statsRules": {
-        "message": "Правила сайтов"
-    },
     "rulesDesc": {
         "message": "Скрывайте или показывайте полосы прокрутки на отдельных сайтах. Остальные сайты следуют значению по умолчанию в разделе «Основные настройки». Действует самое точное правило."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "По умолчанию"
+    },
+    "allSitesLabel": {
+        "message": "Все сайты"
+    },
+    "statusHidden": {
+        "message": "Полосы прокрутки скрыты"
+    },
+    "statusShown": {
+        "message": "Полосы прокрутки видны"
     }
 }

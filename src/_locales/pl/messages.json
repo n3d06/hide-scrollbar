@@ -17,21 +17,6 @@
     "settings": {
         "message": "Ustawienia"
     },
-    "statsStatus": {
-        "message": "Status"
-    },
-    "statsCleaned": {
-        "message": "Ukryte"
-    },
-    "statusActive": {
-        "message": "Aktywny"
-    },
-    "statusDisabled": {
-        "message": "Wyłączony"
-    },
-    "statusRestricted": {
-        "message": "Ograniczony"
-    },
     "themeTitle": {
         "message": "Motyw"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Reguły witryn"
     },
-    "statsRules": {
-        "message": "Reguły witryn"
-    },
     "rulesDesc": {
         "message": "Ukrywaj lub pokazuj paski przewijania na wybranych witrynach. Pozostałe witryny korzystają z ustawienia domyślnego w sekcji „Ustawienia ogólne”. Obowiązuje najbardziej szczegółowa reguła."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "Domyślnie"
+    },
+    "allSitesLabel": {
+        "message": "Wszystkie witryny"
+    },
+    "statusHidden": {
+        "message": "Paski przewijania ukryte"
+    },
+    "statusShown": {
+        "message": "Paski przewijania widoczne"
     }
 }

@@ -17,21 +17,6 @@
     "settings": {
         "message": "設定"
     },
-    "statsStatus": {
-        "message": "状態"
-    },
-    "statsCleaned": {
-        "message": "非表示数"
-    },
-    "statusActive": {
-        "message": "有効"
-    },
-    "statusDisabled": {
-        "message": "無効"
-    },
-    "statusRestricted": {
-        "message": "制限あり"
-    },
     "themeTitle": {
         "message": "テーマ"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "サイトルール"
     },
-    "statsRules": {
-        "message": "サイトルール"
-    },
     "rulesDesc": {
         "message": "特定のサイトでスクロールバーを非表示または表示にします。その他のサイトは「一般設定」の既定に従います。最も具体的なルールが優先されます。"
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "デフォルト"
+    },
+    "allSitesLabel": {
+        "message": "すべてのサイト"
+    },
+    "statusHidden": {
+        "message": "スクロールバー非表示"
+    },
+    "statusShown": {
+        "message": "スクロールバー表示中"
     }
 }

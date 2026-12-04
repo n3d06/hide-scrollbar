@@ -17,21 +17,6 @@
     "settings": {
         "message": "Pengaturan"
     },
-    "statsStatus": {
-        "message": "Status"
-    },
-    "statsCleaned": {
-        "message": "Dibersihkan"
-    },
-    "statusActive": {
-        "message": "Aktif"
-    },
-    "statusDisabled": {
-        "message": "Nonaktif"
-    },
-    "statusRestricted": {
-        "message": "Dibatasi"
-    },
     "themeTitle": {
         "message": "Tema"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Aturan situs"
     },
-    "statsRules": {
-        "message": "Aturan situs"
-    },
     "rulesDesc": {
         "message": "Sembunyikan atau tampilkan scrollbar di situs tertentu. Situs lain mengikuti bawaan di \"Pengaturan Umum\". Aturan yang paling spesifik yang berlaku."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "Bawaan"
+    },
+    "allSitesLabel": {
+        "message": "Semua situs"
+    },
+    "statusHidden": {
+        "message": "Bilah gulir disembunyikan"
+    },
+    "statusShown": {
+        "message": "Bilah gulir ditampilkan"
     }
 }

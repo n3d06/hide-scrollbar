@@ -17,21 +17,6 @@
     "settings": {
         "message": "Ρυθμίσεις"
     },
-    "statsStatus": {
-        "message": "Κατάσταση"
-    },
-    "statsCleaned": {
-        "message": "Κρυμμένα"
-    },
-    "statusActive": {
-        "message": "Ενεργό"
-    },
-    "statusDisabled": {
-        "message": "Απενεργοποιημένο"
-    },
-    "statusRestricted": {
-        "message": "Περιορισμένο"
-    },
     "themeTitle": {
         "message": "Θέμα"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Κανόνες ιστοτόπων"
     },
-    "statsRules": {
-        "message": "Κανόνες ιστοτόπων"
-    },
     "rulesDesc": {
         "message": "Απόκρυψη ή εμφάνιση γραμμών κύλισης σε συγκεκριμένους ιστοτόπους. Οι υπόλοιποι ιστότοποι ακολουθούν την προεπιλογή στην ενότητα «Γενικές ρυθμίσεις». Ισχύει ο πιο συγκεκριμένος κανόνας."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "Προεπιλογή"
+    },
+    "allSitesLabel": {
+        "message": "Όλοι οι ιστότοποι"
+    },
+    "statusHidden": {
+        "message": "Οι γραμμές κύλισης είναι κρυφές"
+    },
+    "statusShown": {
+        "message": "Οι γραμμές κύλισης εμφανίζονται"
     }
 }

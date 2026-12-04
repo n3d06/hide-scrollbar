@@ -17,21 +17,6 @@
     "settings": {
         "message": "Einstellungen"
     },
-    "statsStatus": {
-        "message": "Status"
-    },
-    "statsCleaned": {
-        "message": "Ausgeblendet"
-    },
-    "statusActive": {
-        "message": "Aktiv"
-    },
-    "statusDisabled": {
-        "message": "Deaktiviert"
-    },
-    "statusRestricted": {
-        "message": "Eingeschränkt"
-    },
     "themeTitle": {
         "message": "Design"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Website-Regeln"
     },
-    "statsRules": {
-        "message": "Website-Regeln"
-    },
     "rulesDesc": {
         "message": "Bildlaufleisten auf bestimmten Websites aus- oder einblenden. Andere Websites folgen der Standardeinstellung unter „Allgemeine Einstellungen“. Die spezifischste Regel gilt."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "Standard"
+    },
+    "allSitesLabel": {
+        "message": "Alle Websites"
+    },
+    "statusHidden": {
+        "message": "Bildlaufleisten ausgeblendet"
+    },
+    "statusShown": {
+        "message": "Bildlaufleisten sichtbar"
     }
 }

@@ -17,21 +17,6 @@
     "settings": {
         "message": "Nastavení"
     },
-    "statsStatus": {
-        "message": "Stav"
-    },
-    "statsCleaned": {
-        "message": "Skryto"
-    },
-    "statusActive": {
-        "message": "Aktivní"
-    },
-    "statusDisabled": {
-        "message": "Vypnuto"
-    },
-    "statusRestricted": {
-        "message": "Omezeno"
-    },
     "themeTitle": {
         "message": "Motiv"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Pravidla webů"
     },
-    "statsRules": {
-        "message": "Pravidla webů"
-    },
     "rulesDesc": {
         "message": "Skrýt nebo zobrazit posuvníky na konkrétních webech. Ostatní weby se řídí výchozím nastavením v části „Obecné nastavení“. Platí nejkonkrétnější pravidlo."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "Výchozí"
+    },
+    "allSitesLabel": {
+        "message": "Všechny weby"
+    },
+    "statusHidden": {
+        "message": "Posuvníky skryty"
+    },
+    "statusShown": {
+        "message": "Posuvníky zobrazeny"
     }
 }

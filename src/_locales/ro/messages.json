@@ -17,21 +17,6 @@
     "settings": {
         "message": "Setări"
     },
-    "statsStatus": {
-        "message": "Status"
-    },
-    "statsCleaned": {
-        "message": "Ascunse"
-    },
-    "statusActive": {
-        "message": "Activ"
-    },
-    "statusDisabled": {
-        "message": "Dezactivat"
-    },
-    "statusRestricted": {
-        "message": "Restricționat"
-    },
     "themeTitle": {
         "message": "Temă"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Reguli pentru site-uri"
     },
-    "statsRules": {
-        "message": "Reguli site-uri"
-    },
     "rulesDesc": {
         "message": "Ascunde sau afișează barele de derulare pe anumite site-uri. Celelalte site-uri urmează setarea implicită din „Setări generale”. Se aplică regula cea mai specifică."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "Implicit"
+    },
+    "allSitesLabel": {
+        "message": "Toate site-urile"
+    },
+    "statusHidden": {
+        "message": "Bare de derulare ascunse"
+    },
+    "statusShown": {
+        "message": "Bare de derulare afișate"
     }
 }

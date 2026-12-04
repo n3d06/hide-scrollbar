@@ -17,21 +17,6 @@
     "settings": {
         "message": "Paramètres"
     },
-    "statsStatus": {
-        "message": "Statut"
-    },
-    "statsCleaned": {
-        "message": "Masquées"
-    },
-    "statusActive": {
-        "message": "Actif"
-    },
-    "statusDisabled": {
-        "message": "Désactivé"
-    },
-    "statusRestricted": {
-        "message": "Restreint"
-    },
     "themeTitle": {
         "message": "Thème"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Règles par site"
     },
-    "statsRules": {
-        "message": "Règles par site"
-    },
     "rulesDesc": {
         "message": "Masquez ou affichez les barres de défilement sur des sites précis. Les autres sites suivent le réglage par défaut de « Paramètres généraux ». La règle la plus précise l’emporte."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "Par défaut"
+    },
+    "allSitesLabel": {
+        "message": "Tous les sites"
+    },
+    "statusHidden": {
+        "message": "Barres de défilement masquées"
+    },
+    "statusShown": {
+        "message": "Barres de défilement visibles"
     }
 }

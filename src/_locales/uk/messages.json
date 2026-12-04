@@ -17,21 +17,6 @@
     "settings": {
         "message": "Налаштування"
     },
-    "statsStatus": {
-        "message": "Статус"
-    },
-    "statsCleaned": {
-        "message": "Приховано"
-    },
-    "statusActive": {
-        "message": "Активний"
-    },
-    "statusDisabled": {
-        "message": "Вимкнено"
-    },
-    "statusRestricted": {
-        "message": "Обмежено"
-    },
     "themeTitle": {
         "message": "Тема"
     },
@@ -178,9 +163,6 @@
     "tabRules": {
         "message": "Правила для сайтів"
     },
-    "statsRules": {
-        "message": "Правила сайтів"
-    },
     "rulesDesc": {
         "message": "Приховуйте або показуйте смуги прокручування на окремих сайтах. Інші сайти дотримуються типового значення в розділі «Загальні налаштування». Діє найточніше правило."
     },
@@ -215,5 +197,14 @@
     },
     "ruleDefault": {
         "message": "За замовчуванням"
+    },
+    "allSitesLabel": {
+        "message": "Усі сайти"
+    },
+    "statusHidden": {
+        "message": "Смуги прокрутки приховано"
+    },
+    "statusShown": {
+        "message": "Смуги прокрутки видно"
     }
 }
