@@ -17,13 +17,40 @@ const ignore = () => {};
 /** @type {SyncState | null} */
 let cachedState = null;
 
-const getState = async () => (cachedState ??= await getSyncState());
+// Settles once onInstalled has moved old settings over, so no event reads them half-done
+// (the same idea as uBlock Origin's isFullyInitialized)
+/** @type {Promise<void>} */
+let migrated = Promise.resolve();
+
+const getState = async () => {
+  await migrated;
+  return (cachedState ??= await getSyncState());
+};
 
 // Run async jobs one after another (avoids register/unregister races on fast toggles)
 let queue = Promise.resolve();
 const enqueue = (job) => {
   queue = queue.then(job).catch((err) => console.error('[Background]', err));
   return queue;
+};
+
+/* ── Site access ──────────────────────────────────────────── */
+
+// Users can withhold site access (Firefox add-on settings, Chrome "on click" / "on specific
+// sites"). Nothing is hidden there, so the icon must not say it is.
+const ALL_SITES = { origins: ['<all_urls>'] };
+/** @type {Promise<boolean> | null} Reset whenever access changes */
+let allSitesAccess = null;
+
+/** @param {string} url */
+const hasAccess = async (url) => {
+  allSitesAccess ??= chrome.permissions.contains(ALL_SITES).catch(() => true);
+  if (await allSitesAccess) return true;
+  try {
+    return await chrome.permissions.contains({ origins: [`${new URL(url).origin}/*`] });
+  } catch (_) {
+    return false;
+  }
 };
 
 /* ── Toolbar icon ─────────────────────────────────────────── */
@@ -73,9 +100,10 @@ const setTabIcon = async (tabId, active, { force = false } = {}) => {
   }
 };
 
-const updateTabIcon = (tab, state, options) => {
+const updateTabIcon = async (tab, state, options) => {
   if (tab?.id === undefined || tab.id < 0) return;
-  setTabIcon(tab.id, shouldHideOn(tab.url, state), options);
+  const active = shouldHideOn(tab.url, state) && (await hasAccess(tab.url));
+  await setTabIcon(tab.id, active, options);
 };
 
 const updateAllIcons = async (state, tabs) => {
@@ -162,7 +190,8 @@ const incrementHideCount = () =>
 /* ── Events ───────────────────────────────────────────────── */
 
 chrome.runtime.onInstalled.addListener(async () => {
-  await migrateLegacySettings().catch((err) => console.error('[Background] Migration failed', err));
+  migrated = migrateLegacySettings().catch((err) => console.error('[Background] Migration failed', err));
+  await migrated;
   cachedState = null;
   applyState(await getState());
 });
@@ -173,9 +202,16 @@ chrome.runtime.onStartup.addListener(async () => {
   updateAllIcons(state, await chrome.tabs.query({})).catch(ignore);
 });
 
-// Firefox lets users revoke site access; re-apply once it is granted again
+// Site access granted again: re-apply to open tabs
 chrome.permissions?.onAdded?.addListener(async () => {
+  allSitesAccess = null;
   applyState(await getState());
+});
+
+// Site access withheld: those tabs no longer hide anything, so their icons go inactive
+chrome.permissions?.onRemoved?.addListener(() => {
+  allSitesAccess = null;
+  enqueue(async () => updateAllIcons(await getState(), await chrome.tabs.query({})));
 });
 
 chrome.tabs.onUpdated.addListener(async (_tabId, info, tab) => {

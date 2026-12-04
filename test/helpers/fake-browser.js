@@ -39,7 +39,8 @@ const createFakeChrome = ({ sync = {}, local = {}, tabs = [] } = {}) => {
         changes[key] = { oldValue: clone(data[key]), newValue: clone(value) };
         data[key] = clone(value);
       }
-      if (Object.keys(changes).length) await onChanged.fire(changes, name);
+      // Like the browser, set() does not wait for onChanged listeners
+      if (Object.keys(changes).length) onChanged.fire(changes, name);
     },
   });
 
@@ -60,7 +61,13 @@ const createFakeChrome = ({ sync = {}, local = {}, tabs = [] } = {}) => {
       onStartup: makeEvent(),
     },
     storage: { sync: makeArea('sync', sync), local: makeArea('local', local), onChanged },
-    permissions: { onAdded: makeEvent() },
+    // `access`: origin patterns the user allows ('<all_urls>' = every site)
+    access: new Set(['<all_urls>']),
+    permissions: {
+      onAdded: makeEvent(),
+      onRemoved: makeEvent(),
+      contains: async ({ origins }) => origins.every((o) => chrome.access.has('<all_urls>') || chrome.access.has(o)),
+    },
     commands: { onCommand: makeEvent() },
     action: {
       setIcon: async (details) => {

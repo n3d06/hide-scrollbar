@@ -254,6 +254,7 @@ describe('tab events', () => {
     reset(chrome);
     await chrome.tabs.onUpdated.fire(2, { status: 'loading' }, { id: 2, url: 'https://shop.com/next' });
     await chrome.tabs.onUpdated.fire(2, { status: 'loading' }, { id: 2, url: 'https://shop.com/next' });
+    await settle();
     assert.equal(tabIconCalls(chrome).length, 2);
   });
 
@@ -298,6 +299,36 @@ describe('browser restart and site access', () => {
     assert.deepEqual(chrome.registered.get(SCRIPT_ID).excludeMatches, ['*://a.com/*', '*://www.a.com/*']);
     assert.equal(chrome.calls.executeScript.length, 0, 'tabs restored at startup load the registered CSS');
     assert.ok(tabIconCalls(chrome).length > 0);
+  });
+
+  test('withholding site access turns the icons of those tabs inactive', async () => {
+    const chrome = await start();
+    reset(chrome);
+    chrome.access = new Set(['https://news.com/*']); // only news.com still allowed
+    await chrome.permissions.onRemoved.fire({ origins: ['<all_urls>'] });
+    await settle();
+    const icons = Object.fromEntries(tabIconCalls(chrome).map((c) => [c.tabId, isActiveIcon(c)]));
+    assert.deepEqual(icons, { 2: false, 4: false }); // lost access: now inactive; news.com unchanged
+    chrome.access = new Set(['<all_urls>']);
+    await chrome.permissions.onAdded.fire({ origins: ['<all_urls>'] });
+    await settle();
+    assert.equal(isActiveIcon(tabIconCalls(chrome).at(-1)), true);
+  });
+
+  test('events wait for old settings to be moved over', async () => {
+    const chrome = createFakeChrome({ sync: { whitelist: ['shop.com'] }, tabs: makeTabs() });
+    loadExtension(chrome, BACKGROUND);
+    const installed = chrome.runtime.onInstalled.fire({ reason: 'update' });
+    // A navigation while the migration is still running reads the migrated rules
+    await chrome.tabs.onUpdated.fire(2, { url: 'https://shop.com/' }, { id: 2, url: 'https://shop.com/' });
+    await installed;
+    await settle();
+    const shopIcons = tabIconCalls(chrome).filter((c) => c.tabId === 2);
+    assert.ok(shopIcons.length > 0);
+    assert.ok(
+      shopIcons.every((c) => !isActiveIcon(c)),
+      'shop.com has a "show" rule',
+    );
   });
 
   test('granting site access again re-applies to open tabs', async () => {
