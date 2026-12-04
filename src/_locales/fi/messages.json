@@ -15,7 +15,7 @@
         "message": "Lataa sivu uudelleen"
     },
     "settings": {
-        "message": "Asetukset"
+        "message": "Hallintapaneeli"
     },
     "themeTitle": {
         "message": "Teema"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Ilmoita"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide ei kerää, tallenna tai lähetä selaustietoja. Kaikki toimii 100-prosenttisesti paikallisesti."
-    },
     "generalSettingsGroup": {
         "message": "Yleiset asetukset"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "Koskee sivustoja, joilla ei ole omaa sääntöä."
-    },
-    "statsGroup": {
-        "message": "Tilastot"
-    },
-    "statsCleanedTitle": {
-        "message": "Siivotut vierityspalkit"
-    },
-    "statsCleanedDesc": {
-        "message": "Laajennuksen kaikissa istunnoissa poistamien vierityspalkkien kokonaismäärä."
-    },
-    "btnReset": {
-        "message": "Nollaa"
     },
     "backupGroup": {
         "message": "Varmuuskopiointi ja palautus"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "Löysitkö sivuston, jolla vierityspalkit näkyvät yhä, tai kohtasitko virheen? Lähetä ilmoitus, niin voimme lisätä tuen ja parantaa yhteensopivuutta!"
-    },
-    "btnReportGitHub": {
-        "message": "Ilmoita GitHubissa"
     },
     "btnCopySystemInfo": {
         "message": "Kopioi järjestelmätiedot"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "GitHub-repositorio"
     },
-    "resetCounterTitle": {
-        "message": "Nollaa laskuri napsauttamalla"
-    },
     "toggleScrollbarTitle": {
         "message": "Vaihda vierityspalkin piilotusta"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Vierityspalkit näkyvissä"
-    },
-    "toggleSidebar": {
-        "message": "Näytä/piilota sivupalkki"
     }
 }

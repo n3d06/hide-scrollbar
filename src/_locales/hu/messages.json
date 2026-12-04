@@ -15,7 +15,7 @@
         "message": "Oldal újratöltése"
     },
     "settings": {
-        "message": "Beállítások"
+        "message": "Irányítópult"
     },
     "themeTitle": {
         "message": "Téma"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Hibajelentés"
     },
-    "aboutPrivacyDesc": {
-        "message": "A ScrollHide nem gyűjt, nem tárol és nem továbbít böngészési adatokat. Minden 100%-ban helyben működik."
-    },
     "generalSettingsGroup": {
         "message": "Általános beállítások"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "Azokra a webhelyekre vonatkozik, amelyeknek nincs szabálya."
-    },
-    "statsGroup": {
-        "message": "Statisztika"
-    },
-    "statsCleanedTitle": {
-        "message": "Eltávolított görgetősávok"
-    },
-    "statsCleanedDesc": {
-        "message": "A bővítmény által az összes munkamenetben eltávolított görgetősávok teljes száma."
-    },
-    "btnReset": {
-        "message": "Visszaállítás"
     },
     "backupGroup": {
         "message": "Mentés és visszaállítás"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "Talált olyan webhelyet, ahol még látszanak a görgetősávok, vagy hibába ütközött? Küldjön jelentést, hogy támogatást adhassunk hozzá és javíthassuk a kompatibilitást!"
-    },
-    "btnReportGitHub": {
-        "message": "Jelentés a GitHubon"
     },
     "btnCopySystemInfo": {
         "message": "Rendszerinformációk másolása"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "GitHub-tároló"
     },
-    "resetCounterTitle": {
-        "message": "Kattintson a számláló nullázásához"
-    },
     "toggleScrollbarTitle": {
         "message": "Görgetősáv elrejtésének váltása"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Görgetősávok láthatók"
-    },
-    "toggleSidebar": {
-        "message": "Oldalsáv megjelenítése/elrejtése"
     }
 }

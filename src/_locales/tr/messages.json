@@ -15,7 +15,7 @@
         "message": "Sayfayı yenile"
     },
     "settings": {
-        "message": "Ayarlar"
+        "message": "Kontrol paneli"
     },
     "themeTitle": {
         "message": "Tema"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Bildir"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide hiçbir tarama verisini toplamaz, saklamaz veya iletmez. Her şey %100 yerel olarak çalışır."
-    },
     "generalSettingsGroup": {
         "message": "Genel ayarlar"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "Kuralı olmayan siteler için geçerlidir."
-    },
-    "statsGroup": {
-        "message": "İstatistikler"
-    },
-    "statsCleanedTitle": {
-        "message": "Temizlenen kaydırma çubukları"
-    },
-    "statsCleanedDesc": {
-        "message": "Uzantının tüm oturumlarda kaldırdığı toplam kaydırma çubuğu sayısı."
-    },
-    "btnReset": {
-        "message": "Sıfırla"
     },
     "backupGroup": {
         "message": "Yedekle ve geri yükle"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "Kaydırma çubuklarının hâlâ göründüğü bir site mi buldunuz ya da bir hatayla mı karşılaştınız? Destek ekleyip uyumluluğu iyileştirebilmemiz için bir bildirim gönderin!"
-    },
-    "btnReportGitHub": {
-        "message": "GitHub'da bildir"
     },
     "btnCopySystemInfo": {
         "message": "Sistem bilgilerini kopyala"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "GitHub deposu"
     },
-    "resetCounterTitle": {
-        "message": "Sayacı sıfırlamak için tıklayın"
-    },
     "toggleScrollbarTitle": {
         "message": "Kaydırma çubuğunu gizlemeyi aç/kapat"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Kaydırma çubukları görünür"
-    },
-    "toggleSidebar": {
-        "message": "Kenar çubuğunu göster/gizle"
     }
 }

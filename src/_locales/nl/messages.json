@@ -15,7 +15,7 @@
         "message": "Pagina vernieuwen"
     },
     "settings": {
-        "message": "Instellingen"
+        "message": "Dashboard"
     },
     "themeTitle": {
         "message": "Thema"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Melden"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide verzamelt, bewaart of verzendt geen browsegegevens. Alles werkt 100% lokaal."
-    },
     "generalSettingsGroup": {
         "message": "Algemene instellingen"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "Geldt voor sites zonder eigen regel."
-    },
-    "statsGroup": {
-        "message": "Statistieken"
-    },
-    "statsCleanedTitle": {
-        "message": "Opgeschoonde scrollbalken"
-    },
-    "statsCleanedDesc": {
-        "message": "Totaal aantal scrollbalken dat de extensie in alle sessies heeft verwijderd."
-    },
-    "btnReset": {
-        "message": "Resetten"
     },
     "backupGroup": {
         "message": "Back-up en herstel"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "Een website gevonden waar scrollbalken nog zichtbaar zijn, of een bug tegengekomen? Dien een melding in, zodat we ondersteuning kunnen toevoegen en de compatibiliteit verbeteren!"
-    },
-    "btnReportGitHub": {
-        "message": "Melden op GitHub"
     },
     "btnCopySystemInfo": {
         "message": "Systeeminfo kopiëren"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "GitHub-repository"
     },
-    "resetCounterTitle": {
-        "message": "Klik om de teller te resetten"
-    },
     "toggleScrollbarTitle": {
         "message": "Scrollbalk verbergen aan/uit"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Schuifbalken zichtbaar"
-    },
-    "toggleSidebar": {
-        "message": "Zijbalk tonen/verbergen"
     }
 }

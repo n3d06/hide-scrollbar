@@ -15,7 +15,7 @@
         "message": "إعادة تحميل الصفحة"
     },
     "settings": {
-        "message": "الإعدادات"
+        "message": "لوحة التحكم"
     },
     "themeTitle": {
         "message": "السمة"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "إبلاغ"
     },
-    "aboutPrivacyDesc": {
-        "message": "لا يقوم ScrollHide بجمع أي بيانات تصفح أو تخزينها أو نقلها. كل شيء يعمل محليًا بنسبة 100%."
-    },
     "generalSettingsGroup": {
         "message": "الإعدادات العامة"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "ينطبق على المواقع التي ليس لها قاعدة."
-    },
-    "statsGroup": {
-        "message": "الإحصائيات"
-    },
-    "statsCleanedTitle": {
-        "message": "أشرطة التمرير المنظفة"
-    },
-    "statsCleanedDesc": {
-        "message": "إجمالي أشرطة التمرير التي تمت إزالتها بواسطة الإضافة عبر جميع الجلسات."
-    },
-    "btnReset": {
-        "message": "إعادة ضبط"
     },
     "backupGroup": {
         "message": "النسخ الاحتياطي والاستعادة"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "هل عثرت على موقع ويب لا تزال أشرطة التمرير فيه مرئية أو واجهت خطأ؟ أرسل تقريرًا لمساعدتنا في تحسين التوافق!"
-    },
-    "btnReportGitHub": {
-        "message": "إبلاغ على GitHub"
     },
     "btnCopySystemInfo": {
         "message": "نسخ معلومات النظام"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "مستودع GitHub"
     },
-    "resetCounterTitle": {
-        "message": "انقر لإعادة ضبط العدّاد"
-    },
     "toggleScrollbarTitle": {
         "message": "تبديل إخفاء شريط التمرير"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "أشرطة التمرير ظاهرة"
-    },
-    "toggleSidebar": {
-        "message": "إظهار/إخفاء الشريط الجانبي"
     }
 }

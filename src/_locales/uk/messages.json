@@ -15,7 +15,7 @@
         "message": "Перезавантажити сторінку"
     },
     "settings": {
-        "message": "Налаштування"
+        "message": "Панель керування"
     },
     "themeTitle": {
         "message": "Тема"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Повідомити"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide не збирає, не зберігає та не передає жодних даних перегляду. Усе працює на 100% локально."
-    },
     "generalSettingsGroup": {
         "message": "Загальні налаштування"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "Діє для сайтів без власного правила."
-    },
-    "statsGroup": {
-        "message": "Статистика"
-    },
-    "statsCleanedTitle": {
-        "message": "Очищені смуги прокручування"
-    },
-    "statsCleanedDesc": {
-        "message": "Загальна кількість смуг прокручування, видалених розширенням за всі сеанси."
-    },
-    "btnReset": {
-        "message": "Скинути"
     },
     "backupGroup": {
         "message": "Резервне копіювання та відновлення"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "Знайшли сайт, де смуги прокручування досі видно, або натрапили на помилку? Надішліть звіт, щоб ми додали підтримку та покращили сумісність!"
-    },
-    "btnReportGitHub": {
-        "message": "Повідомити на GitHub"
     },
     "btnCopySystemInfo": {
         "message": "Копіювати відомості про систему"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "Репозиторій GitHub"
     },
-    "resetCounterTitle": {
-        "message": "Натисніть, щоб скинути лічильник"
-    },
     "toggleScrollbarTitle": {
         "message": "Перемкнути приховування смуги прокручування"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Смуги прокрутки видно"
-    },
-    "toggleSidebar": {
-        "message": "Показати/сховати бічну панель"
     }
 }

@@ -275,18 +275,6 @@ describe('tab events', () => {
     await settle();
     assert.equal(tabIconCalls(chrome).length, 1, 'tab id reused: icon set again');
   });
-
-  test('counts finished page loads where scrollbars are hidden', async () => {
-    const chrome = await start({ sync: { rules: { 'shop.com': 'show' } }, local: { hideCount: 3 } });
-    const complete = (url) => chrome.tabs.onUpdated.fire(1, { status: 'complete' }, { id: 1, url });
-    await complete('https://news.com/');
-    await complete('https://shop.com/'); // "show" rule
-    await complete('chrome://newtab/'); // restricted
-    await chrome.tabs.onUpdated.fire(1, { title: 'x' }, { id: 1, url: 'https://news.com/' }); // not a load
-    await complete('https://news.com/2');
-    await settle();
-    assert.equal(chrome.storage.local.data.hideCount, 5);
-  });
 });
 
 describe('browser restart and site access', () => {

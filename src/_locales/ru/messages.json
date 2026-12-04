@@ -15,7 +15,7 @@
         "message": "Перезагрузить страницу"
     },
     "settings": {
-        "message": "Настройки"
+        "message": "Панель управления"
     },
     "themeTitle": {
         "message": "Тема оформления"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Отчет об ошибке"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide не собирает, не сохраняет и не передает данные о просмотре. Всё работает на 100% локально."
-    },
     "generalSettingsGroup": {
         "message": "Основные настройки"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "Действует для сайтов без собственного правила."
-    },
-    "statsGroup": {
-        "message": "Статистика"
-    },
-    "statsCleanedTitle": {
-        "message": "Скрыто полос прокрутки"
-    },
-    "statsCleanedDesc": {
-        "message": "Всего полос прокрутки, скрытых расширением за все сессии."
-    },
-    "btnReset": {
-        "message": "Сбросить"
     },
     "backupGroup": {
         "message": "Резервное копирование и восстановление"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "Нашли сайт с видимыми полосами прокрутки или баг? Отправьте отчет для улучшения совместимости!"
-    },
-    "btnReportGitHub": {
-        "message": "Сообщить на GitHub"
     },
     "btnCopySystemInfo": {
         "message": "Копировать данные о системе"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "Репозиторий GitHub"
     },
-    "resetCounterTitle": {
-        "message": "Нажмите, чтобы сбросить счётчик"
-    },
     "toggleScrollbarTitle": {
         "message": "Переключить скрытие полосы прокрутки"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Полосы прокрутки видны"
-    },
-    "toggleSidebar": {
-        "message": "Показать/скрыть боковую панель"
     }
 }

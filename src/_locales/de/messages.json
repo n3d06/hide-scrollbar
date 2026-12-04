@@ -15,7 +15,7 @@
         "message": "Seite neu laden"
     },
     "settings": {
-        "message": "Einstellungen"
+        "message": "Dashboard"
     },
     "themeTitle": {
         "message": "Design"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Problem melden"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide sammelt, speichert oder überträgt keinerlei Browserdaten. Alles funktioniert zu 100 % lokal."
-    },
     "generalSettingsGroup": {
         "message": "Allgemeine Einstellungen"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "Gilt für Websites ohne eigene Regel."
-    },
-    "statsGroup": {
-        "message": "Statistiken"
-    },
-    "statsCleanedTitle": {
-        "message": "Ausgeblendete Scrollleisten"
-    },
-    "statsCleanedDesc": {
-        "message": "Gesamtzahl der durch die Erweiterung entfernten Scrollleisten."
-    },
-    "btnReset": {
-        "message": "Zurücksetzen"
     },
     "backupGroup": {
         "message": "Sicherung und Wiederherstellung"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "Haben Sie eine Website mit sichtbaren Scrollleisten oder einen Fehler gefunden? Senden Sie einen Bericht für bessere Kompatibilität!"
-    },
-    "btnReportGitHub": {
-        "message": "Auf GitHub melden"
     },
     "btnCopySystemInfo": {
         "message": "Systeminfo kopieren"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "GitHub-Repository"
     },
-    "resetCounterTitle": {
-        "message": "Klicken, um den Zähler zurückzusetzen"
-    },
     "toggleScrollbarTitle": {
         "message": "Ausblenden der Bildlaufleiste umschalten"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Bildlaufleisten sichtbar"
-    },
-    "toggleSidebar": {
-        "message": "Seitenleiste ein-/ausblenden"
     }
 }

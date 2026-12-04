@@ -15,7 +15,7 @@
         "message": "Reload page"
     },
     "settings": {
-        "message": "Settings"
+        "message": "Dashboard"
     },
     "themeTitle": {
         "message": "Theme"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Report"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide does not collect, store, or transmit any browsing data. Everything is 100% offline."
-    },
     "generalSettingsGroup": {
         "message": "General Settings"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "Applies to sites without a site rule."
-    },
-    "statsGroup": {
-        "message": "Statistics"
-    },
-    "statsCleanedTitle": {
-        "message": "Cleaned Scrollbars"
-    },
-    "statsCleanedDesc": {
-        "message": "Total scrollbars removed by extension across all sessions."
-    },
-    "btnReset": {
-        "message": "Reset"
     },
     "backupGroup": {
         "message": "Backup and Restore"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "Found a website where scrollbars are still visible, or encountered a bug? Submit a report so we can add support and improve compatibility!"
-    },
-    "btnReportGitHub": {
-        "message": "Report on GitHub"
     },
     "btnCopySystemInfo": {
         "message": "Copy System Info"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "GitHub Repository"
     },
-    "resetCounterTitle": {
-        "message": "Click to reset counter"
-    },
     "toggleScrollbarTitle": {
         "message": "Toggle hiding scrollbar"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Scrollbars shown"
-    },
-    "toggleSidebar": {
-        "message": "Toggle sidebar"
     }
 }

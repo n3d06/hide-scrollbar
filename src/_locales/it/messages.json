@@ -15,7 +15,7 @@
         "message": "Ricarica pagina"
     },
     "settings": {
-        "message": "Impostazioni"
+        "message": "Dashboard"
     },
     "themeTitle": {
         "message": "Tema"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Segnala"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide non raccoglie, memorizza o trasmette alcun dato di navigazione. Tutto funziona al 100% localmente."
-    },
     "generalSettingsGroup": {
         "message": "Impostazioni Generali"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "Vale per i siti senza una regola."
-    },
-    "statsGroup": {
-        "message": "Statistiche"
-    },
-    "statsCleanedTitle": {
-        "message": "Barre nascoste"
-    },
-    "statsCleanedDesc": {
-        "message": "Totale delle barre di scorrimento rimosse dall'estensione in tutte le sessioni."
-    },
-    "btnReset": {
-        "message": "Reimposta"
     },
     "backupGroup": {
         "message": "Backup e Ripristino"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "Hai trovato un sito con barre visibili o un bug? Invia una segnalazione per migliorare la compatibilità!"
-    },
-    "btnReportGitHub": {
-        "message": "Segnala su GitHub"
     },
     "btnCopySystemInfo": {
         "message": "Copia info di sistema"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "Repository GitHub"
     },
-    "resetCounterTitle": {
-        "message": "Fai clic per azzerare il contatore"
-    },
     "toggleScrollbarTitle": {
         "message": "Attiva/disattiva nascondi barra di scorrimento"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Barre di scorrimento visibili"
-    },
-    "toggleSidebar": {
-        "message": "Mostra/nascondi barra laterale"
     }
 }

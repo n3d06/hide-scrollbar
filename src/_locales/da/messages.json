@@ -15,7 +15,7 @@
         "message": "Genindlæs side"
     },
     "settings": {
-        "message": "Indstillinger"
+        "message": "Kontrolpanel"
     },
     "themeTitle": {
         "message": "Tema"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Rapportér"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide indsamler, gemmer eller overfører ikke browserdata. Alt fungerer 100 % lokalt."
-    },
     "generalSettingsGroup": {
         "message": "Generelle indstillinger"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "Gælder for websteder uden en regel."
-    },
-    "statsGroup": {
-        "message": "Statistik"
-    },
-    "statsCleanedTitle": {
-        "message": "Ryddede rullebjælker"
-    },
-    "statsCleanedDesc": {
-        "message": "Samlet antal rullebjælker fjernet af udvidelsen i alle sessioner."
-    },
-    "btnReset": {
-        "message": "Nulstil"
     },
     "backupGroup": {
         "message": "Sikkerhedskopiering og gendannelse"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "Har du fundet et websted, hvor rullebjælker stadig er synlige, eller en fejl? Send en rapport, så vi kan tilføje understøttelse og forbedre kompatibiliteten!"
-    },
-    "btnReportGitHub": {
-        "message": "Rapportér på GitHub"
     },
     "btnCopySystemInfo": {
         "message": "Kopiér systemoplysninger"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "GitHub-lager"
     },
-    "resetCounterTitle": {
-        "message": "Klik for at nulstille tælleren"
-    },
     "toggleScrollbarTitle": {
         "message": "Slå skjulning af rullebjælke til/fra"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Rullepaneler vist"
-    },
-    "toggleSidebar": {
-        "message": "Vis/skjul sidepanel"
     }
 }

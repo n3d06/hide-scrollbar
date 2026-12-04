@@ -15,7 +15,7 @@
         "message": "Reîncărcați pagina"
     },
     "settings": {
-        "message": "Setări"
+        "message": "Tablou de bord"
     },
     "themeTitle": {
         "message": "Temă"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Raportează"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide nu colectează, nu stochează și nu transmite date de navigare. Totul funcționează 100% local."
-    },
     "generalSettingsGroup": {
         "message": "Setări generale"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "Se aplică site-urilor fără regulă proprie."
-    },
-    "statsGroup": {
-        "message": "Statistici"
-    },
-    "statsCleanedTitle": {
-        "message": "Bare de derulare curățate"
-    },
-    "statsCleanedDesc": {
-        "message": "Numărul total de bare de derulare eliminate de extensie în toate sesiunile."
-    },
-    "btnReset": {
-        "message": "Resetează"
     },
     "backupGroup": {
         "message": "Copie de rezervă și restaurare"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "Ai găsit un site unde barele de derulare sunt încă vizibile sau ai întâmpinat o eroare? Trimite un raport ca să putem adăuga suport și să îmbunătățim compatibilitatea!"
-    },
-    "btnReportGitHub": {
-        "message": "Raportează pe GitHub"
     },
     "btnCopySystemInfo": {
         "message": "Copiază informațiile despre sistem"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "Depozit GitHub"
     },
-    "resetCounterTitle": {
-        "message": "Fă clic pentru a reseta contorul"
-    },
     "toggleScrollbarTitle": {
         "message": "Comută ascunderea barei de derulare"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Bare de derulare afișate"
-    },
-    "toggleSidebar": {
-        "message": "Afișează/ascunde bara laterală"
     }
 }

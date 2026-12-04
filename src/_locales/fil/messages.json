@@ -15,7 +15,7 @@
         "message": "I-reload ang pahina"
     },
     "settings": {
-        "message": "Mga Setting"
+        "message": "Dashboard"
     },
     "themeTitle": {
         "message": "Tema"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Mag-ulat"
     },
-    "aboutPrivacyDesc": {
-        "message": "Ang ScrollHide ay hindi nangongolekta, nag-iimbak, o nagpapadala ng data ng pag-browse. Lahat ay 100% lokal."
-    },
     "generalSettingsGroup": {
         "message": "Pangkalahatang Setting"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "Nalalapat sa mga site na walang panuntunan."
-    },
-    "statsGroup": {
-        "message": "Estadistika"
-    },
-    "statsCleanedTitle": {
-        "message": "Mga Nilinis na Scrollbar"
-    },
-    "statsCleanedDesc": {
-        "message": "Kabuuang bilang ng mga scrollbar na inalis ng extension sa lahat ng session."
-    },
-    "btnReset": {
-        "message": "I-reset"
     },
     "backupGroup": {
         "message": "Backup at Pag-restore"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "May nakita kang website na nakikita pa rin ang mga scrollbar, o nakaranas ng bug? Magsumite ng ulat para madagdagan namin ang suporta at mapabuti ang compatibility!"
-    },
-    "btnReportGitHub": {
-        "message": "Mag-ulat sa GitHub"
     },
     "btnCopySystemInfo": {
         "message": "Kopyahin ang Impormasyon ng System"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "Repositoryo ng GitHub"
     },
-    "resetCounterTitle": {
-        "message": "I-click para i-reset ang counter"
-    },
     "toggleScrollbarTitle": {
         "message": "I-toggle ang pagtatago ng scrollbar"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Nakikita ang mga scrollbar"
-    },
-    "toggleSidebar": {
-        "message": "Ipakita/itago ang sidebar"
     }
 }

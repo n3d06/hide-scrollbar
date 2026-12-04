@@ -15,7 +15,7 @@
         "message": "Επαναφόρτωση σελίδας"
     },
     "settings": {
-        "message": "Ρυθμίσεις"
+        "message": "Πίνακας ελέγχου"
     },
     "themeTitle": {
         "message": "Θέμα"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Αναφορά"
     },
-    "aboutPrivacyDesc": {
-        "message": "Το ScrollHide δεν συλλέγει, δεν αποθηκεύει και δεν μεταδίδει δεδομένα περιήγησης. Όλα λειτουργούν 100% τοπικά."
-    },
     "generalSettingsGroup": {
         "message": "Γενικές ρυθμίσεις"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "Ισχύει για ιστοτόπους χωρίς κανόνα."
-    },
-    "statsGroup": {
-        "message": "Στατιστικά"
-    },
-    "statsCleanedTitle": {
-        "message": "Καθαρισμένες γραμμές κύλισης"
-    },
-    "statsCleanedDesc": {
-        "message": "Συνολικός αριθμός γραμμών κύλισης που αφαιρέθηκαν από την επέκταση σε όλες τις συνεδρίες."
-    },
-    "btnReset": {
-        "message": "Επαναφορά"
     },
     "backupGroup": {
         "message": "Αντίγραφο ασφαλείας και επαναφορά"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "Βρήκατε ιστότοπο όπου οι γραμμές κύλισης εξακολουθούν να φαίνονται ή προέκυψε σφάλμα; Υποβάλετε αναφορά για να προσθέσουμε υποστήριξη και να βελτιώσουμε τη συμβατότητα!"
-    },
-    "btnReportGitHub": {
-        "message": "Αναφορά στο GitHub"
     },
     "btnCopySystemInfo": {
         "message": "Αντιγραφή πληροφοριών συστήματος"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "Αποθετήριο GitHub"
     },
-    "resetCounterTitle": {
-        "message": "Κάντε κλικ για μηδενισμό του μετρητή"
-    },
     "toggleScrollbarTitle": {
         "message": "Εναλλαγή απόκρυψης γραμμής κύλισης"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Οι γραμμές κύλισης εμφανίζονται"
-    },
-    "toggleSidebar": {
-        "message": "Εναλλαγή πλαϊνής στήλης"
     }
 }

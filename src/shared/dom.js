@@ -15,6 +15,14 @@
     return element;
   };
 
+  /**
+   * Shows the page that shared/boot.js keeps hidden, once it shows the saved state. Two
+   * frames later, so what was just set (a switch turned on) doesn't animate into place.
+   */
+  const revealPage = () => {
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
+  };
+
   // Global assignment for HTML script tags
-  globalThis.ScrollHideDom = { getElement };
+  globalThis.ScrollHideDom = { getElement, revealPage };
 })();

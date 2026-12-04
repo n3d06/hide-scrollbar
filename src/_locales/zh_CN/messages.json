@@ -15,7 +15,7 @@
         "message": "重新加载页面"
     },
     "settings": {
-        "message": "设置"
+        "message": "仪表板"
     },
     "themeTitle": {
         "message": "界面主题"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "反馈报告"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide 不会收集、存储或传输任何浏览数据。所有操作均为 100% 本地离线运行。"
-    },
     "generalSettingsGroup": {
         "message": "常规设置"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "适用于没有规则的网站。"
-    },
-    "statsGroup": {
-        "message": "统计数据"
-    },
-    "statsCleanedTitle": {
-        "message": "已清理滚动条"
-    },
-    "statsCleanedDesc": {
-        "message": "扩展在所有会话中清除的滚动条总数。"
-    },
-    "btnReset": {
-        "message": "重置"
     },
     "backupGroup": {
         "message": "备份与恢复"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "发现某个网站滚动条未被隐藏或遇到了 Bug？欢迎提交报告以便我们提供更好支持！"
-    },
-    "btnReportGitHub": {
-        "message": "在 GitHub 上反馈"
     },
     "btnCopySystemInfo": {
         "message": "复制系统信息"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "GitHub 仓库"
     },
-    "resetCounterTitle": {
-        "message": "点击重置计数"
-    },
     "toggleScrollbarTitle": {
         "message": "切换隐藏滚动条"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "滚动条已显示"
-    },
-    "toggleSidebar": {
-        "message": "显示/隐藏侧边栏"
     }
 }

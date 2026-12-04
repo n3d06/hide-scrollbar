@@ -6,6 +6,7 @@
     <title>Hide Scrollbar</title>
     <link rel="stylesheet" href="assets/styles/tokens.css" />
     <link rel="stylesheet" href="assets/styles/popup.css" />
+    <script src="shared/boot.js"></script>
   </head>
 
   <body>
@@ -17,7 +18,7 @@
     <section class="site">
       <div class="site-row">
         <label class="site-label" for="siteRule" data-i18n="siteRuleLabel">This site</label>
-        <select id="siteRule" class="rule-select">
+        <select id="siteRule" class="select-input select-sm rule-select">
           <option value="" data-i18n="ruleDefault">Default</option>
           <option value="hide" data-i18n="toggleHide">Hide</option>
           <option value="show" data-i18n="toggleShow">Show</option>
@@ -33,7 +34,7 @@
 
     <div id="permissionNotice" class="permission-notice">
       <span data-i18n="permissionNotice">Site access is off</span>
-      <button id="grantPermissionBtn" class="notice-btn" data-i18n="grantPermission">Allow</button>
+      <button id="grantPermissionBtn" class="btn btn-primary btn-xs" data-i18n="grantPermission">Allow</button>
     </div>
 
     <!-- All sites: the default for sites without a rule -->
@@ -83,8 +84,8 @@
       <button
         id="openSettingsBtn"
         class="tool-btn"
-        title="Settings"
-        aria-label="Settings"
+        title="Dashboard"
+        aria-label="Dashboard"
         data-i18n-aria-label="settings"
         data-i18n-title="settings"
       >

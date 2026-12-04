@@ -15,7 +15,7 @@
         "message": "पृष्ठ पुनः लोड करें"
     },
     "settings": {
-        "message": "सेटिंग्स"
+        "message": "डैशबोर्ड"
     },
     "themeTitle": {
         "message": "थीम"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "रिपोर्ट करें"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide कोई भी ब्राउज़िंग डेटा एकत्र, संग्रहीत या प्रसारित नहीं करता है। सब कुछ 100% ऑफ़लाइन काम करता है।"
-    },
     "generalSettingsGroup": {
         "message": "सामान्य सेटिंग्स"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "उन साइटों पर लागू होता है जिनका कोई नियम नहीं है।"
-    },
-    "statsGroup": {
-        "message": "आंकड़े"
-    },
-    "statsCleanedTitle": {
-        "message": "साफ किए गए स्क्रॉलबार"
-    },
-    "statsCleanedDesc": {
-        "message": "सभी सत्रों में एक्सटेंशन द्वारा हटाए गए कुल स्क्रॉलबार।"
-    },
-    "btnReset": {
-        "message": "रीसेट करें"
     },
     "backupGroup": {
         "message": "बैकअप और पुनर्स्थापना"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "क्या आपको कोई ऐसी वेबसाइट मिली जहाँ स्क्रॉलबार अभी भी दिखाई दे रहे हैं? अनुकूलता सुधारने के लिए रिपोर्ट सबमिट करें!"
-    },
-    "btnReportGitHub": {
-        "message": "GitHub पर रिपोर्ट करें"
     },
     "btnCopySystemInfo": {
         "message": "सिस्टम जानकारी कॉपी करें"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "GitHub रिपॉज़िटरी"
     },
-    "resetCounterTitle": {
-        "message": "काउंटर रीसेट करने के लिए क्लिक करें"
-    },
     "toggleScrollbarTitle": {
         "message": "स्क्रॉलबार छिपाना चालू/बंद करें"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "स्क्रॉलबार दिख रहे हैं"
-    },
-    "toggleSidebar": {
-        "message": "साइडबार दिखाएँ/छिपाएँ"
     }
 }

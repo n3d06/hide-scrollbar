@@ -15,7 +15,7 @@
         "message": "โหลดหน้านี้ใหม่"
     },
     "settings": {
-        "message": "การตั้งค่า"
+        "message": "แดชบอร์ด"
     },
     "themeTitle": {
         "message": "ธีม"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "รายงานปัญหา"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide ไม่มีการเก็บรวบรวม บันทึก หรือส่งต่อข้อมูลการท่องเว็บใดๆ ทุกอย่างทำงานแบบออฟไลน์ 100%"
-    },
     "generalSettingsGroup": {
         "message": "การตั้งค่าทั่วไป"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "ใช้กับเว็บไซต์ที่ไม่มีกฎ"
-    },
-    "statsGroup": {
-        "message": "สถิติ"
-    },
-    "statsCleanedTitle": {
-        "message": "แถบเลื่อนที่ซ่อนแล้ว"
-    },
-    "statsCleanedDesc": {
-        "message": "จำนวนแถบเลื่อนทั้งหมดที่ส่วนขยายนี้ลบออกในทุกเซสชัน"
-    },
-    "btnReset": {
-        "message": "รีเซ็ต"
     },
     "backupGroup": {
         "message": "การสำรองข้อมูลและการกู้คืน"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "พบเว็บไซต์ที่ยังแสดงแถบเลื่อนหรือพบบั๊ก? ส่งรายงานเพื่อให้เราปรับปรุงความเข้ากันได้!"
-    },
-    "btnReportGitHub": {
-        "message": "รายงานบน GitHub"
     },
     "btnCopySystemInfo": {
         "message": "คัดลอกข้อมูลระบบ"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "ที่เก็บ GitHub"
     },
-    "resetCounterTitle": {
-        "message": "คลิกเพื่อรีเซ็ตตัวนับ"
-    },
     "toggleScrollbarTitle": {
         "message": "สลับการซ่อนแถบเลื่อน"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "แสดงแถบเลื่อนอยู่"
-    },
-    "toggleSidebar": {
-        "message": "แสดง/ซ่อนแถบด้านข้าง"
     }
 }

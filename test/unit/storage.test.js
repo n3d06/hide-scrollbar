@@ -5,16 +5,8 @@ require('../../src/shared/constants.js');
 require('../../src/features/whitelist.js');
 require('../../src/shared/storage.js');
 
-const {
-  applyTheme,
-  getHideCount,
-  getSyncState,
-  migrateLegacySettings,
-  normalizeSyncState,
-  parseBackup,
-  setHideCount,
-  setSyncValue,
-} = globalThis.ScrollHideStorage;
+const { applyTheme, getSyncState, migrateLegacySettings, normalizeSyncState, parseBackup, setSyncValue } =
+  globalThis.ScrollHideStorage;
 const { DEFAULT_SYNC_STATE } = globalThis.ScrollHideConstants;
 
 // Minimal chrome.storage mock with the MV3 Promise API
@@ -164,21 +156,6 @@ describe('setSyncValue', () => {
 
   test('is a no-op outside an extension', async () => {
     await assert.doesNotReject(setSyncValue({ scrollbarHidden: false }));
-  });
-});
-
-describe('hide counter', () => {
-  test('reads and writes chrome.storage.local', async () => {
-    const { local } = mockChrome({ local: { hideCount: 5 } });
-    assert.equal(await getHideCount(), 5);
-    await setHideCount(6);
-    assert.equal(local.data.hideCount, 6);
-  });
-
-  test('0 when unset, corrupt or outside an extension', async () => {
-    assert.equal(await getHideCount(), 0);
-    mockChrome({ local: { hideCount: 'NaN' } });
-    assert.equal(await getHideCount(), 0);
   });
 });
 

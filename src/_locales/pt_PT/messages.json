@@ -15,7 +15,7 @@
         "message": "Recarregar página"
     },
     "settings": {
-        "message": "Definições"
+        "message": "Painel"
     },
     "themeTitle": {
         "message": "Tema"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Reportar"
     },
-    "aboutPrivacyDesc": {
-        "message": "O ScrollHide não recolhe, armazena ou transmite quaisquer dados de navegação. Tudo funciona 100% localmente."
-    },
     "generalSettingsGroup": {
         "message": "Definições gerais"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "Aplica-se a sites sem regra própria."
-    },
-    "statsGroup": {
-        "message": "Estatísticas"
-    },
-    "statsCleanedTitle": {
-        "message": "Barras de deslocação limpas"
-    },
-    "statsCleanedDesc": {
-        "message": "Total de barras de deslocação removidas pela extensão em todas as sessões."
-    },
-    "btnReset": {
-        "message": "Repor"
     },
     "backupGroup": {
         "message": "Cópia de segurança e restauro"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "Encontrou um site onde as barras de deslocação continuam visíveis ou deparou-se com um erro? Envie um relatório para podermos adicionar suporte e melhorar a compatibilidade!"
-    },
-    "btnReportGitHub": {
-        "message": "Reportar no GitHub"
     },
     "btnCopySystemInfo": {
         "message": "Copiar informações do sistema"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "Repositório do GitHub"
     },
-    "resetCounterTitle": {
-        "message": "Clique para repor o contador"
-    },
     "toggleScrollbarTitle": {
         "message": "Alternar ocultação da barra de deslocação"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Barras de deslocamento visíveis"
-    },
-    "toggleSidebar": {
-        "message": "Mostrar/ocultar barra lateral"
     }
 }

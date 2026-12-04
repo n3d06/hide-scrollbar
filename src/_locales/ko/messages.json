@@ -15,7 +15,7 @@
         "message": "페이지 새로고침"
     },
     "settings": {
-        "message": "설정"
+        "message": "대시보드"
     },
     "themeTitle": {
         "message": "테마"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "문제 보고"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide는 검색 데이터를 수집, 저장 또는 전송하지 않습니다. 모든 작업은 100% 로컬에서 오프라인으로 실행됩니다."
-    },
     "generalSettingsGroup": {
         "message": "일반 설정"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "규칙이 없는 사이트에 적용됩니다."
-    },
-    "statsGroup": {
-        "message": "통계"
-    },
-    "statsCleanedTitle": {
-        "message": "숨긴 스크롤바"
-    },
-    "statsCleanedDesc": {
-        "message": "모든 세션에서 확장 프로그램이 제거한 스크롤바의 총 개수입니다."
-    },
-    "btnReset": {
-        "message": "초기화"
     },
     "backupGroup": {
         "message": "백업 및 복원"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "스크롤바가 남아있는 웹사이트나 버그를 발견하셨나요? 호환성 개선을 위해 보고서를 보내주세요!"
-    },
-    "btnReportGitHub": {
-        "message": "GitHub에서 보고하기"
     },
     "btnCopySystemInfo": {
         "message": "시스템 정보 복사"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "GitHub 저장소"
     },
-    "resetCounterTitle": {
-        "message": "클릭하여 카운터 초기화"
-    },
     "toggleScrollbarTitle": {
         "message": "스크롤바 숨기기 전환"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "스크롤바 표시"
-    },
-    "toggleSidebar": {
-        "message": "사이드바 표시/숨기기"
     }
 }

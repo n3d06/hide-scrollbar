@@ -15,7 +15,7 @@
         "message": "ページを再読み込み"
     },
     "settings": {
-        "message": "設定"
+        "message": "ダッシュボード"
     },
     "themeTitle": {
         "message": "テーマ"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "問題の報告"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide は閲覧データを収集、保存、送信しません。すべてが100%オフラインでローカルに動作します。"
-    },
     "generalSettingsGroup": {
         "message": "一般設定"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "ルールのないサイトに適用されます。"
-    },
-    "statsGroup": {
-        "message": "統計情報"
-    },
-    "statsCleanedTitle": {
-        "message": "非表示にしたスクロールバー"
-    },
-    "statsCleanedDesc": {
-        "message": "すべてのセッションで拡張機能によって削除されたスクロールバーの総数。"
-    },
-    "btnReset": {
-        "message": "リセット"
     },
     "backupGroup": {
         "message": "バックアップと復元"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "スクロールバーが表示されたままのサイトやバグを発見しましたか？互換性向上のためレポートをお寄せください！"
-    },
-    "btnReportGitHub": {
-        "message": "GitHubで報告"
     },
     "btnCopySystemInfo": {
         "message": "システム情報をコピー"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "GitHub リポジトリ"
     },
-    "resetCounterTitle": {
-        "message": "クリックしてカウンターをリセット"
-    },
     "toggleScrollbarTitle": {
         "message": "スクロールバーの非表示を切り替え"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "スクロールバー表示中"
-    },
-    "toggleSidebar": {
-        "message": "サイドバーの表示切替"
     }
 }

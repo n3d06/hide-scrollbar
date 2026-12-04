@@ -15,7 +15,7 @@
         "message": "Znovu načíst stránku"
     },
     "settings": {
-        "message": "Nastavení"
+        "message": "Ovládací panel"
     },
     "themeTitle": {
         "message": "Motiv"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Nahlásit"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide neshromažďuje, neukládá ani nepřenáší žádná data o prohlížení. Vše funguje 100% lokálně."
-    },
     "generalSettingsGroup": {
         "message": "Obecné nastavení"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "Platí pro weby bez vlastního pravidla."
-    },
-    "statsGroup": {
-        "message": "Statistiky"
-    },
-    "statsCleanedTitle": {
-        "message": "Vyčištěné posuvníky"
-    },
-    "statsCleanedDesc": {
-        "message": "Celkový počet posuvníků odstraněných rozšířením ve všech relacích."
-    },
-    "btnReset": {
-        "message": "Resetovat"
     },
     "backupGroup": {
         "message": "Záloha a obnovení"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "Našli jste web, kde jsou posuvníky stále vidět, nebo jste narazili na chybu? Odešlete hlášení, abychom mohli přidat podporu a zlepšit kompatibilitu!"
-    },
-    "btnReportGitHub": {
-        "message": "Nahlásit na GitHubu"
     },
     "btnCopySystemInfo": {
         "message": "Kopírovat systémové informace"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "Repozitář GitHub"
     },
-    "resetCounterTitle": {
-        "message": "Kliknutím vynulujete počítadlo"
-    },
     "toggleScrollbarTitle": {
         "message": "Přepnout skrývání posuvníku"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Posuvníky zobrazeny"
-    },
-    "toggleSidebar": {
-        "message": "Přepnout postranní panel"
     }
 }

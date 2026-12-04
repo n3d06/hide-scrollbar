@@ -15,7 +15,7 @@
         "message": "Ladda om sidan"
     },
     "settings": {
-        "message": "Inställningar"
+        "message": "Instrumentpanel"
     },
     "themeTitle": {
         "message": "Tema"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Rapportera"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide samlar inte in, lagrar eller överför någon webbläsardata. Allt fungerar 100 % lokalt."
-    },
     "generalSettingsGroup": {
         "message": "Allmänna inställningar"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "Gäller webbplatser utan egen regel."
-    },
-    "statsGroup": {
-        "message": "Statistik"
-    },
-    "statsCleanedTitle": {
-        "message": "Rensade rullningslister"
-    },
-    "statsCleanedDesc": {
-        "message": "Totalt antal rullningslister som tillägget har tagit bort i alla sessioner."
-    },
-    "btnReset": {
-        "message": "Återställ"
     },
     "backupGroup": {
         "message": "Säkerhetskopiering och återställning"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "Hittade du en webbplats där rullningslister fortfarande syns, eller stötte du på ett fel? Skicka en rapport så att vi kan lägga till stöd och förbättra kompatibiliteten!"
-    },
-    "btnReportGitHub": {
-        "message": "Rapportera på GitHub"
     },
     "btnCopySystemInfo": {
         "message": "Kopiera systeminformation"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "GitHub-arkiv"
     },
-    "resetCounterTitle": {
-        "message": "Klicka för att nollställa räknaren"
-    },
     "toggleScrollbarTitle": {
         "message": "Slå på/av döljning av rullningslist"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Rullningslister visas"
-    },
-    "toggleSidebar": {
-        "message": "Visa/dölj sidofält"
     }
 }

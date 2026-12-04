@@ -4,8 +4,7 @@ if (typeof importScripts === 'function') {
   importScripts('/shared/constants.js', '/shared/storage.js', '/features/whitelist.js');
 }
 
-const { getHideCount, getSyncState, migrateLegacySettings, normalizeSyncState, setHideCount } =
-  globalThis.ScrollHideStorage;
+const { getSyncState, migrateLegacySettings, normalizeSyncState } = globalThis.ScrollHideStorage;
 const { applyInFrame, buildMatcher, isRestrictedUrl, rulesToScopes, shouldHideOn } = globalThis.ScrollHideWhitelist;
 const { CSS_FILE, CSS_MARKER, ICONS, OFF_ATTR, SCRIPT_ID, STYLE_ID } = globalThis.ScrollHideConstants;
 
@@ -180,13 +179,6 @@ const applyState = (state) =>
     await Promise.all([updateAllIcons(state, tabs), syncRegisteredCss(state).then(() => syncOpenTabs(state, tabs))]);
   });
 
-/* ── Statistics ───────────────────────────────────────────── */
-
-const incrementHideCount = () =>
-  enqueue(async () => {
-    await setHideCount((await getHideCount()) + 1);
-  });
-
 /* ── Events ───────────────────────────────────────────────── */
 
 chrome.runtime.onInstalled.addListener(async () => {
@@ -220,9 +212,6 @@ chrome.tabs.onUpdated.addListener(async (_tabId, info, tab) => {
   if (info.url || info.status === 'loading') {
     // Firefox resets a tab's icon when it navigates, so don't trust what was set before
     updateTabIcon(tab, state, { force: true });
-  }
-  if (info.status === 'complete' && shouldHideOn(tab.url, state)) {
-    incrementHideCount();
   }
 });
 

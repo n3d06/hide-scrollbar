@@ -15,7 +15,7 @@
         "message": "重新載入頁面"
     },
     "settings": {
-        "message": "設定"
+        "message": "儀表板"
     },
     "themeTitle": {
         "message": "介面佈景"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "回報問題"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide 不會收集、儲存或傳輸任何瀏覽資料。所有操作均為 100% 本地離線運行。"
-    },
     "generalSettingsGroup": {
         "message": "一般設定"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "適用於沒有規則的網站。"
-    },
-    "statsGroup": {
-        "message": "統計數據"
-    },
-    "statsCleanedTitle": {
-        "message": "已清理捲軸"
-    },
-    "statsCleanedDesc": {
-        "message": "擴充功能在所有工作階段中清除的捲軸總數。"
-    },
-    "btnReset": {
-        "message": "重設"
     },
     "backupGroup": {
         "message": "備份與還原"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "發現某個網站捲軸未被隱藏或遇到了 Bug？歡迎提交回報以便我們提供更好支援！"
-    },
-    "btnReportGitHub": {
-        "message": "在 GitHub 上回報"
     },
     "btnCopySystemInfo": {
         "message": "複製系統資訊"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "GitHub 儲存庫"
     },
-    "resetCounterTitle": {
-        "message": "點擊以重設計數"
-    },
     "toggleScrollbarTitle": {
         "message": "切換隱藏捲軸"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "捲軸已顯示"
-    },
-    "toggleSidebar": {
-        "message": "顯示/隱藏側邊欄"
     }
 }

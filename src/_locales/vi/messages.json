@@ -15,7 +15,7 @@
         "message": "Tải lại trang"
     },
     "settings": {
-        "message": "Cài đặt"
+        "message": "Bảng điều khiển"
     },
     "themeTitle": {
         "message": "Chủ đề giao diện"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Báo cáo"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide hoàn toàn không thu thập, lưu trữ hay gửi dữ liệu của bạn đi đâu. Hoạt động 100% offline."
-    },
     "generalSettingsGroup": {
         "message": "Cài đặt chung"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "Áp dụng cho các trang chưa có quy tắc riêng."
-    },
-    "statsGroup": {
-        "message": "Thống kê"
-    },
-    "statsCleanedTitle": {
-        "message": "Thanh cuộn đã ẩn"
-    },
-    "statsCleanedDesc": {
-        "message": "Tổng số thanh cuộn extension đã ẩn qua các phiên làm việc."
-    },
-    "btnReset": {
-        "message": "Đặt lại"
     },
     "backupGroup": {
         "message": "Sao lưu & Khôi phục"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "Tìm thấy trang web chưa ẩn thanh cuộn hoặc gặp lỗi? Hãy gửi báo cáo để chúng tôi hỗ trợ và hoàn thiện hơn!"
-    },
-    "btnReportGitHub": {
-        "message": "Báo cáo trên GitHub"
     },
     "btnCopySystemInfo": {
         "message": "Sao chép thông tin hệ thống"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "Kho GitHub"
     },
-    "resetCounterTitle": {
-        "message": "Nhấp để đặt lại bộ đếm"
-    },
     "toggleScrollbarTitle": {
         "message": "Bật/tắt ẩn thanh cuộn"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Đang hiện thanh cuộn"
-    },
-    "toggleSidebar": {
-        "message": "Ẩn/hiện thanh bên"
     }
 }

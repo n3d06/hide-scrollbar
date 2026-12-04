@@ -3,7 +3,7 @@
   const { applyTheme, getSyncState, normalizeSyncState, setSyncValue } = globalThis.ScrollHideStorage;
   const { describeUrl, matchingRule, ruleKey, setSiteRule } = globalThis.ScrollHideWhitelist;
 
-  const { getElement: $ } = globalThis.ScrollHideDom;
+  const { getElement: $, revealPage } = globalThis.ScrollHideDom;
   const ui = {
     toggle: $('toggleScroll', HTMLButtonElement),
     siteRule: $('siteRule', HTMLSelectElement),
@@ -141,5 +141,7 @@
     render();
   };
 
-  init().catch((err) => console.error('[Popup] Init failed', err));
+  init()
+    .catch((err) => console.error('[Popup] Init failed', err))
+    .finally(revealPage);
 })();

@@ -15,7 +15,7 @@
         "message": "Odśwież stronę"
     },
     "settings": {
-        "message": "Ustawienia"
+        "message": "Panel"
     },
     "themeTitle": {
         "message": "Motyw"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Zgłoś"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide nie zbiera, nie przechowuje ani nie przesyła żadnych danych przeglądania. Wszystko działa w 100% lokalnie."
-    },
     "generalSettingsGroup": {
         "message": "Ustawienia ogólne"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "Dotyczy witryn bez własnej reguły."
-    },
-    "statsGroup": {
-        "message": "Statystyki"
-    },
-    "statsCleanedTitle": {
-        "message": "Wyczyszczone paski przewijania"
-    },
-    "statsCleanedDesc": {
-        "message": "Łączna liczba pasków przewijania usuniętych przez rozszerzenie we wszystkich sesjach."
-    },
-    "btnReset": {
-        "message": "Resetuj"
     },
     "backupGroup": {
         "message": "Kopia zapasowa i przywracanie"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "Znalazłeś stronę, na której paski przewijania nadal są widoczne, lub napotkałeś błąd? Wyślij zgłoszenie, abyśmy mogli dodać obsługę i poprawić zgodność!"
-    },
-    "btnReportGitHub": {
-        "message": "Zgłoś na GitHubie"
     },
     "btnCopySystemInfo": {
         "message": "Kopiuj informacje o systemie"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "Repozytorium GitHub"
     },
-    "resetCounterTitle": {
-        "message": "Kliknij, aby zresetować licznik"
-    },
     "toggleScrollbarTitle": {
         "message": "Przełącz ukrywanie paska przewijania"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Paski przewijania widoczne"
-    },
-    "toggleSidebar": {
-        "message": "Pokaż/ukryj panel boczny"
     }
 }

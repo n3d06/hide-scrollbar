@@ -77,18 +77,6 @@
     if (hasStorage()) await chrome.storage.sync.set(value);
   };
 
-  /* ── "Cleaned" counter (local, not synced) ─────────────────── */
-
-  const getHideCount = async () => {
-    if (!hasStorage()) return 0;
-    const { hideCount } = await chrome.storage.local.get({ hideCount: 0 });
-    return typeof hideCount === 'number' && Number.isFinite(hideCount) ? hideCount : 0;
-  };
-
-  const setHideCount = async (hideCount) => {
-    if (hasStorage()) await chrome.storage.local.set({ hideCount });
-  };
-
   /**
    * @param {string} theme
    * @param {Pick<Element, 'setAttribute' | 'removeAttribute'>} [target]
@@ -100,16 +88,22 @@
     } else {
       target.removeAttribute('data-theme');
     }
+    // Remembered for shared/boot.js, which sets it before the next page paints
+    if (target === globalThis.document?.documentElement) {
+      try {
+        localStorage.setItem('scrollhide.theme', theme);
+      } catch {
+        // No storage: the next load starts from the system theme
+      }
+    }
   };
 
   const ScrollHideStorage = {
     applyTheme,
-    getHideCount,
     getSyncState,
     migrateLegacySettings,
     normalizeSyncState,
     parseBackup,
-    setHideCount,
     setSyncValue,
   };
 

@@ -1,11 +1,11 @@
-/* Options page — Claude-inspired: soft neutrals, blue accent, serif headings. */
+/* Options page layout. Shared controls (buttons, inputs, toggle) live in tokens.css. */
 
 /* ── Palette (overrides tokens.css for this page only) ── */
 :root {
   color-scheme: light;
   --bg: #f9f9f8;
-  --sidebar: #f3f3f1;
   --surface: #ffffff;
+  --input: #efefed;
   --hover: #eeeeec;
   --active: #e6e6e3;
   --text: #141413;
@@ -17,20 +17,23 @@
   --accent-hover: #2573c2;
   --accent-soft: #e3eefa;
   --accent-contrast: #ffffff;
+  --btn: #eeeeec;
+  --btn-hover: #e4e4e1;
+  --btn-text: #141413;
   --danger: #b3261e;
+  --danger-hover: #8f1e18;
   --danger-soft: #fbe9e7;
+  --danger-contrast: #ffffff;
   --toggle-off: #d4d4d0;
-  --radius: 6px; /* same as the popup */
-  --radius-lg: 6px;
-  --serif: ui-serif, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, Cambria, 'Times New Roman', serif;
+  --knob: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
     --bg: #252525;
-    --sidebar: #1e1e1e;
     --surface: #2f2f2f;
+    --input: #1e1e1e;
     --hover: #343434;
     --active: #3c3c3c;
     --text: #f9f9f8;
@@ -42,17 +45,23 @@
     --accent-hover: #3b8ae0;
     --accent-soft: #233547;
     --accent-contrast: #ffffff;
+    --btn: #3a3a3a;
+    --btn-hover: #444444;
+    --btn-text: #f9f9f8;
     --danger: #f28b82;
+    --danger-hover: #f6a39c;
     --danger-soft: #3b2826;
+    --danger-contrast: #1e1e1e;
     --toggle-off: #555555;
+    --knob: #ffffff;
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
   --bg: #252525;
-  --sidebar: #1e1e1e;
   --surface: #2f2f2f;
+  --input: #1e1e1e;
   --hover: #343434;
   --active: #3c3c3c;
   --text: #f9f9f8;
@@ -64,9 +73,15 @@
   --accent-hover: #3b8ae0;
   --accent-soft: #233547;
   --accent-contrast: #ffffff;
+  --btn: #3a3a3a;
+  --btn-hover: #444444;
+  --btn-text: #f9f9f8;
   --danger: #f28b82;
+  --danger-hover: #f6a39c;
   --danger-soft: #3b2826;
+  --danger-contrast: #1e1e1e;
   --toggle-off: #555555;
+  --knob: #ffffff;
 }
 
 html,
@@ -74,7 +89,7 @@ body {
   min-height: 100vh;
   font-size: 14px;
   line-height: 1.5;
-  /* clip, not hidden: hidden would make body a scroll box and break the sticky tab strip */
+  /* clip, not hidden: hidden would make body a scroll box and break the sticky header */
   overflow-x: clip;
 }
 
@@ -82,39 +97,26 @@ body {
   background: var(--bg);
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* ── Layout: header on top, then a split view (sidebar | divider | content) filling the window ── */
-.page {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-}
-
+/* ── Layout: a header that stays on top, then every section, full width ── */
 .page-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 10px 16px;
   border-bottom: 1px solid var(--border);
+  background: var(--bg);
 }
 
-/* .page-header: beats .btn-sm, which comes later */
-.page-header .sidebar-toggle {
-  width: 28px;
-  padding: 0;
-  color: var(--muted);
-}
-
-/* Logo · name / Settings · version, all on one line */
+/* Logo · name / Dashboard on the left; links and version on the right */
 .brand {
   display: flex;
   flex: 1;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   color: var(--muted);
   font-size: 13px;
 }
@@ -128,6 +130,7 @@ body {
 .brand-name {
   font-weight: 500;
   color: var(--text-soft);
+  white-space: nowrap;
 }
 
 .crumb-sep {
@@ -135,97 +138,29 @@ body {
   opacity: 0.6;
 }
 
-/* Pushed to the far end of the header */
-.version {
-  margin-inline-start: auto;
-  padding: 1px 7px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-variant-numeric: tabular-nums;
-}
-
 .page-title {
   font-size: 13px;
   font-weight: 600;
   color: var(--text);
+  white-space: nowrap;
 }
 
-.page-body {
+.header-links {
   display: flex;
-  flex: 1;
-  min-height: 0;
+  gap: 2px;
 }
 
-/* Each pane scrolls on its own */
-.sidebar,
+.version {
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
 .content {
-  overflow: auto;
-  scrollbar-width: none;
-}
-
-.sidebar::-webkit-scrollbar,
-.content::-webkit-scrollbar {
-  display: none;
-}
-
-/* ── Sidebar pane ── */
-.sidebar {
-  display: flex;
-  flex-direction: column;
-  flex: 0 0 var(--sidebar-w, 220px);
-  gap: 24px;
-  padding: 20px 12px;
-  background: var(--sidebar);
-}
-
-.page-body.collapsed .sidebar {
-  display: none;
-}
-
-/* ── Divider: a 1px line with a wider grab area ── */
-.splitter {
-  flex: 0 0 7px;
-  margin-inline: -3px;
-  z-index: 1;
-  background: linear-gradient(var(--border), var(--border)) center / 1px 100% no-repeat;
-  cursor: col-resize;
-  touch-action: none;
-}
-
-.splitter:hover,
-.splitter:focus-visible,
-.page-body.resizing .splitter {
-  outline: none;
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-size: 3px 100%;
-}
-
-.page-body.resizing {
-  cursor: col-resize;
-  user-select: none;
-}
-
-/* ── Content pane ── */
-.content {
-  flex: 1;
-  min-width: 0;
   padding: 28px 40px 48px;
-}
-
-/* Nav links jump to the sections; glide there unless the user prefers less motion */
-@media (prefers-reduced-motion: no-preference) {
-  html,
-  .content {
-    scroll-behavior: smooth;
-  }
-}
-
-/* All sections on one page: readable width, centered, the nav scrolls to them */
-.content > .panel {
-  max-width: 760px;
-  margin-inline: auto;
-  scroll-margin-top: 28px;
 }
 
 .content > .panel + .panel {
@@ -234,53 +169,48 @@ body {
   border-top: 1px solid var(--border);
 }
 
-.nav {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
+/* Wide windows: two columns, site rules on the right, the rest stacked on the left */
+@media (min-width: 900px) {
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      'general rules'
+      'backup rules'
+      'report rules';
+    align-items: start;
+    column-gap: 48px;
+    max-width: 1200px;
+    margin-inline: auto;
+  }
 
-.nav-item {
-  display: block;
-  width: 100%;
-  padding: 7px 12px;
-  border: 0;
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--text-soft);
-  font-size: 14px;
-  text-align: start;
-  text-decoration: none;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+  #general {
+    grid-area: general;
+  }
 
-.nav-item:hover {
-  background: var(--hover);
-  color: var(--text);
-}
+  #backup {
+    grid-area: backup;
+  }
 
-.nav-item[aria-current='location'] {
-  background: var(--active);
-  color: var(--text);
-  font-weight: 500;
-}
+  #report {
+    grid-area: report;
+  }
 
-.sidebar-links {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
+  .content > #rules {
+    grid-area: rules;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
 }
 
 .link-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px;
-  border-radius: var(--radius);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
   color: var(--muted);
   font-size: 13px;
   text-decoration: none;
@@ -301,14 +231,9 @@ body {
 
 .panel-title {
   margin-bottom: 6px;
-  font-family: var(--serif);
   font-size: 20px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.3;
-}
-
-.panel-title.spaced {
-  margin-top: 36px;
 }
 
 .panel-desc {
@@ -344,7 +269,7 @@ label.row {
 }
 
 .row-name {
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text);
 }
 
@@ -355,123 +280,12 @@ label.row {
   color: var(--muted);
 }
 
-/* ── Toggle switch ── */
-.toggle {
-  appearance: none;
-  position: relative;
-  flex-shrink: 0;
-  width: 36px;
-  height: 20px;
-  border-radius: 999px;
-  background: var(--toggle-off);
-  cursor: pointer;
-  transition: background-color 0.15s ease !important;
-}
-
-.toggle::after {
-  content: '';
-  position: absolute;
-  top: 2px;
-  inset-inline-start: 2px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #ffffff;
-  transition: transform 0.15s ease !important;
-}
-
-.toggle:checked {
-  background: var(--accent);
-}
-
-.toggle:checked::after {
-  transform: translateX(16px);
-}
-
-[dir='rtl'] .toggle:checked::after {
-  transform: translateX(-16px);
-}
-
-/* ── Select ── */
+/* ── Select (look in tokens.css) ── */
 .select-input {
-  flex-shrink: 0;
   min-width: 160px;
-  height: 34px;
-  padding: 0 10px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
-  font-size: 13.5px;
-  cursor: pointer;
 }
 
-.select-input:hover {
-  border-color: var(--muted);
-}
-
-/* ── Buttons ── */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  gap: 7px;
-  height: 34px;
-  padding: 0 14px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 13.5px;
-  font-weight: 500;
-  text-decoration: none;
-  white-space: nowrap;
-  user-select: none;
-  cursor: pointer;
-}
-
-.btn:hover:not(:disabled) {
-  background: var(--hover);
-}
-
-.btn-primary {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--accent-contrast);
-}
-
-.btn-primary:hover:not(:disabled) {
-  border-color: var(--accent-hover);
-  background: var(--accent-hover);
-}
-
-.btn-ghost {
-  border-color: transparent;
-  background: transparent;
-  color: var(--text-soft);
-}
-
-.btn-danger {
-  border-color: var(--border-strong);
-  color: var(--danger);
-}
-
-.btn-danger:hover:not(:disabled) {
-  border-color: var(--danger);
-  background: var(--danger-soft);
-}
-
-.btn-sm {
-  height: 28px;
-  padding: 0 10px;
-  font-size: 12.5px;
-}
-
-.btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
+/* ── Buttons (look in tokens.css) ── */
 .btn-group {
   display: flex;
   flex-wrap: wrap;
@@ -498,10 +312,6 @@ label.row {
   border-radius: var(--radius-lg);
   background: var(--surface);
   overflow: hidden;
-}
-
-.editor:focus-within {
-  border-color: var(--border-strong);
 }
 
 .editor-head {
@@ -539,20 +349,11 @@ label.row {
   border-bottom: 1px solid var(--border);
 }
 
-.text-input {
+.rule-form .text-input {
   flex: 1;
   min-width: 0;
-  height: 34px;
-  padding: 0 10px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
   font-family: var(--mono);
   font-size: 13px;
-}
-
-.text-input::placeholder {
-  color: var(--muted);
 }
 
 .rule-form .btn {
@@ -569,6 +370,11 @@ label.row {
 .rule-select {
   min-width: 96px;
   height: 30px;
+}
+
+/* In the add form it lines up with the domain input */
+.rule-form .rule-select {
+  height: 34px;
 }
 
 .rule-list {
@@ -613,113 +419,22 @@ label.row {
   display: none;
 }
 
-/* ── Statistics ── */
-.stat-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: 12px;
-  padding: 18px 20px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-}
-
-.stat-side {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.stat-count {
-  font-family: var(--serif);
-  font-size: 32px;
-  line-height: 1;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ── Report ── */
-.privacy-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-top: 24px;
-  padding: 14px 16px;
-  border-radius: var(--radius-lg);
-  background: var(--sidebar);
-  color: var(--text-soft);
-  font-size: 13px;
-}
-
-.privacy-note svg {
-  flex-shrink: 0;
-  margin-top: 1px;
-  color: var(--accent);
-}
-
-/* ── Narrow windows: sidebar becomes a tab strip ── */
+/* ── Narrow windows ── */
 @media (max-width: 720px) {
-  /* No split view: header, tab strip, content, and the page scrolls as a whole */
-  .page {
-    height: auto;
-  }
-
-  .sidebar-toggle,
-  .splitter {
-    display: none;
-  }
-
-  .page-body {
-    flex-direction: column;
-  }
-
-  /* The sidebar box steps aside so the tab strip can stick to the top of the page */
-  .sidebar,
-  .page-body.collapsed .sidebar {
-    display: contents;
-  }
-
   .content {
-    overflow: visible;
     padding: 24px 16px 40px;
   }
 
-  .content > .panel {
-    scroll-margin-top: 84px;
+  /* Icons only, so the header fits */
+  .header-links .link-btn {
+    padding: 6px;
   }
 
-  .nav {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    padding: 16px 16px 12px;
-    background: var(--bg);
-    flex-direction: row;
-    gap: 4px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .nav::-webkit-scrollbar {
+  .header-links .link-btn span {
     display: none;
   }
 
-  .nav-item {
-    width: auto;
-    flex-shrink: 0;
-  }
-
-  .sidebar-links {
-    flex-direction: row;
-    flex-wrap: wrap;
-    padding: 0 16px;
-    border-top: 0;
-  }
-
-  .row,
-  .stat-card {
+  .row {
     flex-wrap: wrap;
     gap: 12px;
   }

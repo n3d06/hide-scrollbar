@@ -66,12 +66,10 @@ interface ScrollHideWhitelistApi {
 
 interface ScrollHideStorageApi {
   applyTheme(theme: string, target?: Pick<Element, 'setAttribute' | 'removeAttribute'>): void;
-  getHideCount(): Promise<number>;
   getSyncState(): Promise<SyncState>;
   migrateLegacySettings(): Promise<void>;
   normalizeSyncState(raw: unknown): SyncState;
   parseBackup(data: unknown): Partial<SyncState> | null;
-  setHideCount(count: number): Promise<void>;
   setSyncValue(value: Partial<SyncState>): Promise<void>;
 }
 
@@ -82,6 +80,7 @@ interface ScrollHideI18nApi {
 
 interface ScrollHideDomApi {
   getElement<T extends Element = HTMLElement>(id: string, type?: new () => T): T;
+  revealPage(): void;
 }
 
 declare var ScrollHideConstants: ScrollHideConstantsApi;

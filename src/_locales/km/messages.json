@@ -15,7 +15,7 @@
         "message": "ផ្ទុកទំព័រឡើងវិញ"
     },
     "settings": {
-        "message": "ការកំណត់"
+        "message": "ផ្ទាំងគ្រប់គ្រង"
     },
     "themeTitle": {
         "message": "ស្បែក"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "រាយការណ៍"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide មិនប្រមូល ផ្ទុក ឬបញ្ជូនទិន្នន័យរុករកណាមួយឡើយ។ អ្វីៗទាំងអស់ដំណើរការក្នុងមូលដ្ឋាន 100%។"
-    },
     "generalSettingsGroup": {
         "message": "ការកំណត់ទូទៅ"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "អនុវត្តចំពោះគេហទំព័រដែលគ្មានច្បាប់។"
-    },
-    "statsGroup": {
-        "message": "ស្ថិតិ"
-    },
-    "statsCleanedTitle": {
-        "message": "របារអូសដែលបានសម្អាត"
-    },
-    "statsCleanedDesc": {
-        "message": "ចំនួនរបារអូសសរុបដែលផ្នែកបន្ថែមបានលុបក្នុងគ្រប់សម័យ។"
-    },
-    "btnReset": {
-        "message": "កំណត់ឡើងវិញ"
     },
     "backupGroup": {
         "message": "បម្រុងទុក និងស្ដារ"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "រកឃើញគេហទំព័រដែលនៅតែឃើញរបារអូស ឬជួបបញ្ហា? សូមដាក់ជូនរបាយការណ៍ដើម្បីឱ្យយើងបន្ថែមការគាំទ្រ និងកែលម្អភាពឆបគ្នា!"
-    },
-    "btnReportGitHub": {
-        "message": "រាយការណ៍នៅ GitHub"
     },
     "btnCopySystemInfo": {
         "message": "ចម្លងព័ត៌មានប្រព័ន្ធ"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "ឃ្លាំង GitHub"
     },
-    "resetCounterTitle": {
-        "message": "ចុចដើម្បីកំណត់ខ្ទង់រាប់ឡើងវិញ"
-    },
     "toggleScrollbarTitle": {
         "message": "បិទ/បើកការលាក់របារអូស"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "របាររំកិលកំពុងបង្ហាញ"
-    },
-    "toggleSidebar": {
-        "message": "បង្ហាញ/លាក់របារចំហៀង"
     }
 }

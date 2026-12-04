@@ -15,7 +15,7 @@
         "message": "Muat ulang halaman"
     },
     "settings": {
-        "message": "Pengaturan"
+        "message": "Dasbor"
     },
     "themeTitle": {
         "message": "Tema"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Laporan"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide tidak mengumpulkan, menyimpan, atau mengirimkan data penjelajahan. Semuanya berfungsi 100% lokal."
-    },
     "generalSettingsGroup": {
         "message": "Pengaturan Umum"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "Berlaku untuk situs tanpa aturan."
-    },
-    "statsGroup": {
-        "message": "Statistik"
-    },
-    "statsCleanedTitle": {
-        "message": "Bilah Gulir yang Dibersihkan"
-    },
-    "statsCleanedDesc": {
-        "message": "Total bilah gulir yang dihapus oleh ekstensi di semua sesi."
-    },
-    "btnReset": {
-        "message": "Atur Ulang"
     },
     "backupGroup": {
         "message": "Cadangan dan Pulihkan"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "Menemukan situs web yang bilah gulirnya masih terlihat atau mengalami bug? Kirimkan laporan untuk membantu kami meningkatkan kompatibilitas!"
-    },
-    "btnReportGitHub": {
-        "message": "Laporkan di GitHub"
     },
     "btnCopySystemInfo": {
         "message": "Salin Info Sistem"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "Repositori GitHub"
     },
-    "resetCounterTitle": {
-        "message": "Klik untuk mengatur ulang penghitung"
-    },
     "toggleScrollbarTitle": {
         "message": "Aktifkan/nonaktifkan penyembunyian scrollbar"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Bilah gulir ditampilkan"
-    },
-    "toggleSidebar": {
-        "message": "Tampilkan/sembunyikan bilah samping"
     }
 }

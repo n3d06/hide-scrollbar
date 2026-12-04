@@ -15,7 +15,7 @@
         "message": "Recharger la page"
     },
     "settings": {
-        "message": "Paramètres"
+        "message": "Tableau de bord"
     },
     "themeTitle": {
         "message": "Thème"
@@ -35,9 +35,6 @@
     "tabReport": {
         "message": "Signaler"
     },
-    "aboutPrivacyDesc": {
-        "message": "ScrollHide ne collecte, ne stocke ni ne transmet aucune donnée de navigation. Tout fonctionne à 100% hors ligne."
-    },
     "generalSettingsGroup": {
         "message": "Paramètres généraux"
     },
@@ -46,18 +43,6 @@
     },
     "enableHideScrollbarDesc": {
         "message": "S’applique aux sites sans règle."
-    },
-    "statsGroup": {
-        "message": "Statistiques"
-    },
-    "statsCleanedTitle": {
-        "message": "Barres masquées"
-    },
-    "statsCleanedDesc": {
-        "message": "Nombre total de barres de défilement masquées par l'extension sur l'ensemble des sessions."
-    },
-    "btnReset": {
-        "message": "Réinitialiser"
     },
     "backupGroup": {
         "message": "Sauvegarde et restauration"
@@ -82,9 +67,6 @@
     },
     "reportDesc": {
         "message": "Vous avez trouvé un site web où les barres sont visibles ou rencontré un bug ? Envoyez un rapport pour nous aider à améliorer la compatibilité !"
-    },
-    "btnReportGitHub": {
-        "message": "Signaler sur GitHub"
     },
     "btnCopySystemInfo": {
         "message": "Copier les infos système"
@@ -151,9 +133,6 @@
     "githubRepoTitle": {
         "message": "Dépôt GitHub"
     },
-    "resetCounterTitle": {
-        "message": "Cliquez pour réinitialiser le compteur"
-    },
     "toggleScrollbarTitle": {
         "message": "Activer/désactiver le masquage de la barre de défilement"
     },
@@ -206,8 +185,5 @@
     },
     "statusShown": {
         "message": "Barres de défilement visibles"
-    },
-    "toggleSidebar": {
-        "message": "Afficher/masquer la barre latérale"
     }
 }
