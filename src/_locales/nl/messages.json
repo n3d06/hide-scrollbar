@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "Schuifbalken zichtbaar"
+    },
+    "toggleSidebar": {
+        "message": "Zijbalk tonen/verbergen"
     }
 }

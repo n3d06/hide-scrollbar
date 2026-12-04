@@ -20,8 +20,8 @@
   --danger: #b3261e;
   --danger-soft: #fbe9e7;
   --toggle-off: #d4d4d0;
-  --radius: 8px;
-  --radius-lg: 12px;
+  --radius: 6px; /* same as the popup */
+  --radius-lg: 6px;
   --serif: ui-serif, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, Cambria, 'Times New Roman', serif;
 }
 
@@ -74,7 +74,8 @@ body {
   min-height: 100vh;
   font-size: 14px;
   line-height: 1.5;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden would make body a scroll box and break the sticky tab strip */
+  overflow-x: clip;
 }
 
 body {
@@ -86,20 +87,32 @@ body {
   outline-offset: 2px;
 }
 
-/* ── Layout ── */
+/* ── Layout: header on top, then a split view (sidebar | divider | content) filling the window ── */
 .page {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 32px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
 }
 
 .page-header {
-  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* .page-header: beats .btn-sm, which comes later */
+.page-header .sidebar-toggle {
+  width: 28px;
+  padding: 0;
+  color: var(--muted);
 }
 
 /* Logo · name / Settings · version, all on one line */
 .brand {
   display: flex;
+  flex: 1;
   align-items: center;
   gap: 8px;
   color: var(--muted);
@@ -122,7 +135,9 @@ body {
   opacity: 0.6;
 }
 
+/* Pushed to the far end of the header */
 .version {
+  margin-inline-start: auto;
   padding: 1px 7px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -137,19 +152,86 @@ body {
 }
 
 .page-body {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  align-items: start;
-  gap: 40px;
+  display: flex;
+  flex: 1;
+  min-height: 0;
 }
 
-/* ── Sidebar ── */
+/* Each pane scrolls on its own */
+.sidebar,
+.content {
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar,
+.content::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Sidebar pane ── */
 .sidebar {
-  position: sticky;
-  top: 24px;
   display: flex;
   flex-direction: column;
+  flex: 0 0 var(--sidebar-w, 220px);
   gap: 24px;
+  padding: 20px 12px;
+  background: var(--sidebar);
+}
+
+.page-body.collapsed .sidebar {
+  display: none;
+}
+
+/* ── Divider: a 1px line with a wider grab area ── */
+.splitter {
+  flex: 0 0 7px;
+  margin-inline: -3px;
+  z-index: 1;
+  background: linear-gradient(var(--border), var(--border)) center / 1px 100% no-repeat;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.splitter:hover,
+.splitter:focus-visible,
+.page-body.resizing .splitter {
+  outline: none;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 3px 100%;
+}
+
+.page-body.resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+/* ── Content pane ── */
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 40px 48px;
+}
+
+/* Nav links jump to the sections; glide there unless the user prefers less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html,
+  .content {
+    scroll-behavior: smooth;
+  }
+}
+
+/* All sections on one page: readable width, centered, the nav scrolls to them */
+.content > .panel {
+  max-width: 760px;
+  margin-inline: auto;
+  scroll-margin-top: 28px;
+}
+
+.content > .panel + .panel {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
 }
 
 .nav {
@@ -168,10 +250,10 @@ body {
   color: var(--text-soft);
   font-size: 14px;
   text-align: start;
+  text-decoration: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  cursor: pointer;
 }
 
 .nav-item:hover {
@@ -179,7 +261,7 @@ body {
   color: var(--text);
 }
 
-.nav-item[aria-current='page'] {
+.nav-item[aria-current='location'] {
   background: var(--active);
   color: var(--text);
   font-weight: 500;
@@ -210,10 +292,6 @@ body {
 }
 
 /* ── Panels ── */
-.panel[hidden] {
-  display: none;
-}
-
 .panel-head {
   display: flex;
   align-items: center;
@@ -417,7 +495,7 @@ label.row {
 
 .editor {
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   background: var(--surface);
   overflow: hidden;
 }
@@ -479,6 +557,13 @@ label.row {
 
 .rule-form .btn {
   height: 34px;
+}
+
+/* Round "+" add button */
+.rule-form .btn-add {
+  width: 34px;
+  padding: 0;
+  border-radius: 50%;
 }
 
 .rule-select {
@@ -576,25 +661,41 @@ label.row {
 
 /* ── Narrow windows: sidebar becomes a tab strip ── */
 @media (max-width: 720px) {
+  /* No split view: header, tab strip, content, and the page scrolls as a whole */
   .page {
-    padding: 24px 16px 40px;
+    height: auto;
   }
 
-  .page-header {
-    margin-bottom: 16px;
+  .sidebar-toggle,
+  .splitter {
+    display: none;
   }
 
   .page-body {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    flex-direction: column;
   }
 
-  .sidebar {
-    position: static;
-    gap: 12px;
+  /* The sidebar box steps aside so the tab strip can stick to the top of the page */
+  .sidebar,
+  .page-body.collapsed .sidebar {
+    display: contents;
+  }
+
+  .content {
+    overflow: visible;
+    padding: 24px 16px 40px;
+  }
+
+  .content > .panel {
+    scroll-margin-top: 84px;
   }
 
   .nav {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 16px 16px 12px;
+    background: var(--bg);
     flex-direction: row;
     gap: 4px;
     overflow-x: auto;
@@ -613,7 +714,7 @@ label.row {
   .sidebar-links {
     flex-direction: row;
     flex-wrap: wrap;
-    padding-top: 0;
+    padding: 0 16px;
     border-top: 0;
   }
 

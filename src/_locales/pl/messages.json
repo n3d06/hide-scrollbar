@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "Paski przewijania widoczne"
+    },
+    "toggleSidebar": {
+        "message": "Pokaż/ukryj panel boczny"
     }
 }

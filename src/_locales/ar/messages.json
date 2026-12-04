@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "أشرطة التمرير ظاهرة"
+    },
+    "toggleSidebar": {
+        "message": "إظهار/إخفاء الشريط الجانبي"
     }
 }

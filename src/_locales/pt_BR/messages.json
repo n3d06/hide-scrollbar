@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "Barras de rolagem visíveis"
+    },
+    "toggleSidebar": {
+        "message": "Mostrar/ocultar barra lateral"
     }
 }

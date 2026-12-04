@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "Nakikita ang mga scrollbar"
+    },
+    "toggleSidebar": {
+        "message": "Ipakita/itago ang sidebar"
     }
 }

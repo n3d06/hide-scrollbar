@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "Bare de derulare afișate"
+    },
+    "toggleSidebar": {
+        "message": "Afișează/ascunde bara laterală"
     }
 }

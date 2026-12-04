@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "Barres de défilement visibles"
+    },
+    "toggleSidebar": {
+        "message": "Afficher/masquer la barre latérale"
     }
 }

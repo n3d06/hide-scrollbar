@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "Rullepaneler vist"
+    },
+    "toggleSidebar": {
+        "message": "Vis/skjul sidepanel"
     }
 }

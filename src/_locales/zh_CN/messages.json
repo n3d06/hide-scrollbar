@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "滚动条已显示"
+    },
+    "toggleSidebar": {
+        "message": "显示/隐藏侧边栏"
     }
 }

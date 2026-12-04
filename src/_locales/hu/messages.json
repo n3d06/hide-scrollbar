@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "Görgetősávok láthatók"
+    },
+    "toggleSidebar": {
+        "message": "Oldalsáv megjelenítése/elrejtése"
     }
 }

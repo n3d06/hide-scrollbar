@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "Barras de deslocamento visíveis"
+    },
+    "toggleSidebar": {
+        "message": "Mostrar/ocultar barra lateral"
     }
 }

@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "スクロールバー表示中"
+    },
+    "toggleSidebar": {
+        "message": "サイドバーの表示切替"
     }
 }

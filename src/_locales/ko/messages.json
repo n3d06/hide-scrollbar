@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "스크롤바 표시"
+    },
+    "toggleSidebar": {
+        "message": "사이드바 표시/숨기기"
     }
 }

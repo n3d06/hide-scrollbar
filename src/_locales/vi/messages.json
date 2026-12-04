@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "Đang hiện thanh cuộn"
+    },
+    "toggleSidebar": {
+        "message": "Ẩn/hiện thanh bên"
     }
 }

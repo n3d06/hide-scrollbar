@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "स्क्रॉलबार दिख रहे हैं"
+    },
+    "toggleSidebar": {
+        "message": "साइडबार दिखाएँ/छिपाएँ"
     }
 }

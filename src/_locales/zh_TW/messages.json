@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "捲軸已顯示"
+    },
+    "toggleSidebar": {
+        "message": "顯示/隱藏側邊欄"
     }
 }

@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "របាររំកិលកំពុងបង្ហាញ"
+    },
+    "toggleSidebar": {
+        "message": "បង្ហាញ/លាក់របារចំហៀង"
     }
 }

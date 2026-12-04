@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "Scrollbars shown"
+    },
+    "toggleSidebar": {
+        "message": "Toggle sidebar"
     }
 }

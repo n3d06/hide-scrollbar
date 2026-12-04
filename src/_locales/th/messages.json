@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "แสดงแถบเลื่อนอยู่"
+    },
+    "toggleSidebar": {
+        "message": "แสดง/ซ่อนแถบด้านข้าง"
     }
 }

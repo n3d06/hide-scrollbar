@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "Kaydırma çubukları görünür"
+    },
+    "toggleSidebar": {
+        "message": "Kenar çubuğunu göster/gizle"
     }
 }

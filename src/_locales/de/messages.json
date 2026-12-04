@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "Bildlaufleisten sichtbar"
+    },
+    "toggleSidebar": {
+        "message": "Seitenleiste ein-/ausblenden"
     }
 }

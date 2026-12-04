@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "Vierityspalkit näkyvissä"
+    },
+    "toggleSidebar": {
+        "message": "Näytä/piilota sivupalkki"
     }
 }

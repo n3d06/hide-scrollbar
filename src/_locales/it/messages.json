@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "Barre di scorrimento visibili"
+    },
+    "toggleSidebar": {
+        "message": "Mostra/nascondi barra laterale"
     }
 }

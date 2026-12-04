@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "Rullningslister visas"
+    },
+    "toggleSidebar": {
+        "message": "Visa/dölj sidofält"
     }
 }

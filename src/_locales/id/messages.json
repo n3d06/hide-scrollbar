@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "Bilah gulir ditampilkan"
+    },
+    "toggleSidebar": {
+        "message": "Tampilkan/sembunyikan bilah samping"
     }
 }

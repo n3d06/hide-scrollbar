@@ -206,5 +206,8 @@
     },
     "statusShown": {
         "message": "Posuvníky zobrazeny"
+    },
+    "toggleSidebar": {
+        "message": "Přepnout postranní panel"
     }
 }
