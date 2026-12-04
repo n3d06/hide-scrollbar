@@ -70,8 +70,32 @@
   /** @type {SiteRules} */
   let rules = {};
 
-  const REMOVE_ICON =
-    '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+  // The "x" icon, built as DOM nodes (no innerHTML, which add-on reviews flag)
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  /** @param {string} tag  @param {Record<string, string>} attrs */
+  const svgElement = (tag, attrs) => {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    return node;
+  };
+  const removeIcon = () => {
+    const svg = svgElement('svg', {
+      width: '14',
+      height: '14',
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      stroke: 'currentColor',
+      'stroke-width': '2',
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+      'aria-hidden': 'true',
+    });
+    svg.append(
+      svgElement('line', { x1: '18', y1: '6', x2: '6', y2: '18' }),
+      svgElement('line', { x1: '6', y1: '6', x2: '18', y2: '18' }),
+    );
+    return svg;
+  };
 
   const renderRules = (next) => {
     rules = next;
@@ -99,7 +123,7 @@
         remove.dataset.remove = domain;
         remove.title = getMessage('btnRemoveRule');
         remove.setAttribute('aria-label', `${getMessage('btnRemoveRule')}: ${domain}`);
-        remove.innerHTML = REMOVE_ICON;
+        remove.append(removeIcon());
 
         row.append(name, select, remove);
         return row;
