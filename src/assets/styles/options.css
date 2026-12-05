@@ -1,88 +1,4 @@
-/* Options page layout. Shared controls (buttons, inputs, toggle) live in tokens.css. */
-
-/* ── Palette (overrides tokens.css for this page only) ── */
-:root {
-  color-scheme: light;
-  --bg: #f9f9f8;
-  --surface: #ffffff;
-  --input: #efefed;
-  --hover: #eeeeec;
-  --active: #e6e6e3;
-  --text: #141413;
-  --text-soft: #3c3c3a;
-  --muted: #71716d;
-  --border: #e6e6e3;
-  --border-strong: #d4d4d0;
-  --accent: #2c84db;
-  --accent-hover: #2573c2;
-  --accent-soft: #e3eefa;
-  --accent-contrast: #ffffff;
-  --btn: #eeeeec;
-  --btn-hover: #e4e4e1;
-  --btn-text: #141413;
-  --danger: #b3261e;
-  --danger-hover: #8f1e18;
-  --danger-soft: #fbe9e7;
-  --danger-contrast: #ffffff;
-  --toggle-off: #d4d4d0;
-  --knob: #ffffff;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --bg: #252525;
-    --surface: #2f2f2f;
-    --input: #1e1e1e;
-    --hover: #343434;
-    --active: #3c3c3c;
-    --text: #f9f9f8;
-    --text-soft: #e4e4e4;
-    --muted: #a3a3a3;
-    --border: #3a3a3a;
-    --border-strong: #4a4a4a;
-    --accent: #2c7cd3;
-    --accent-hover: #3b8ae0;
-    --accent-soft: #233547;
-    --accent-contrast: #ffffff;
-    --btn: #3a3a3a;
-    --btn-hover: #444444;
-    --btn-text: #f9f9f8;
-    --danger: #f28b82;
-    --danger-hover: #f6a39c;
-    --danger-soft: #3b2826;
-    --danger-contrast: #1e1e1e;
-    --toggle-off: #555555;
-    --knob: #ffffff;
-  }
-}
-
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --bg: #252525;
-  --surface: #2f2f2f;
-  --input: #1e1e1e;
-  --hover: #343434;
-  --active: #3c3c3c;
-  --text: #f9f9f8;
-  --text-soft: #e4e4e4;
-  --muted: #a3a3a3;
-  --border: #3a3a3a;
-  --border-strong: #4a4a4a;
-  --accent: #2c7cd3;
-  --accent-hover: #3b8ae0;
-  --accent-soft: #233547;
-  --accent-contrast: #ffffff;
-  --btn: #3a3a3a;
-  --btn-hover: #444444;
-  --btn-text: #f9f9f8;
-  --danger: #f28b82;
-  --danger-hover: #f6a39c;
-  --danger-soft: #3b2826;
-  --danger-contrast: #1e1e1e;
-  --toggle-off: #555555;
-  --knob: #ffffff;
-}
+/* Options page layout. Palette and shared controls (buttons, inputs, toggle) live in tokens.css. */
 
 html,
 body {
@@ -97,7 +13,7 @@ body {
   background: var(--bg);
 }
 
-/* ── Layout: a header that stays on top, then every section, full width ── */
+/* ── Layout: a grey header bar that stays on top, then the sections on the white canvas ── */
 .page-header {
   position: sticky;
   top: 0;
@@ -105,12 +21,13 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
+  height: 56px;
+  padding: 0 16px;
   border-bottom: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--subtle);
 }
 
-/* Logo · name / Dashboard on the left; links and version on the right */
+/* Logo / name / Dashboard on the left; links and version on the right */
 .brand {
   display: flex;
   flex: 1;
@@ -118,28 +35,27 @@ body {
   gap: 8px;
   min-width: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .logo {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 
 .brand-name {
-  font-weight: 500;
-  color: var(--text-soft);
+  font-weight: 400;
+  color: var(--text);
   white-space: nowrap;
 }
 
 .crumb-sep {
   color: var(--muted);
-  opacity: 0.6;
 }
 
 .page-title {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--text);
   white-space: nowrap;
@@ -147,32 +63,31 @@ body {
 
 .header-links {
   display: flex;
-  gap: 2px;
+  gap: 4px;
 }
 
+/* Primer Label: the version */
 .version {
-  padding: 1px 7px;
+  padding: 0 8px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
   font-variant-numeric: tabular-nums;
 }
 
 .content {
-  padding: 28px 40px 48px;
-}
-
-.content > .panel + .panel {
-  margin-top: 40px;
-  padding-top: 32px;
-  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  padding: 32px 40px 48px;
 }
 
 /* Wide windows: two columns, site rules on the right, the rest stacked on the left */
 @media (min-width: 900px) {
   .content {
-    display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto auto 1fr;
     grid-template-areas:
@@ -197,31 +112,45 @@ body {
     grid-area: report;
   }
 
-  .content > #rules {
+  #rules {
     grid-area: rules;
-    margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
   }
 }
 
+/* Primer invisible button */
 .link-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
-  color: var(--muted);
-  font-size: 13px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius);
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 500;
   text-decoration: none;
+}
+
+.link-btn svg {
+  color: var(--muted);
 }
 
 .link-btn:hover {
   background: var(--hover);
-  color: var(--text);
 }
 
-/* ── Panels ── */
+.link-btn:active {
+  background: var(--active);
+}
+
+/* ── Panels: a Primer Subhead (title over a rule), then the rows ── */
+.panel > .panel-title,
+.panel-head {
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
 .panel-head {
   display: flex;
   align-items: center;
@@ -230,21 +159,16 @@ body {
 }
 
 .panel-title {
-  margin-bottom: 6px;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.3;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.25;
 }
 
 .panel-desc {
   max-width: 62ch;
   margin-bottom: 16px;
   color: var(--muted);
-  font-size: 13.5px;
-}
-
-.rows {
-  margin-top: 8px;
+  font-size: 14px;
 }
 
 .row {
@@ -256,8 +180,13 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
+.row:first-child {
+  padding-top: 0;
+}
+
 .row:last-child {
   border-bottom: 0;
+  padding-bottom: 0;
 }
 
 label.row {
@@ -274,9 +203,9 @@ label.row {
 }
 
 .row-hint {
-  margin-top: 2px;
-  font-size: 13px;
-  line-height: 1.45;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.5;
   color: var(--muted);
 }
 
@@ -293,25 +222,28 @@ label.row {
 }
 
 /* ── Site rules ── */
+/* Primer Label, accent */
 .save-indicator {
   display: none;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 12.5px;
+  padding: 0 8px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  color: var(--accent-ink);
+  font-size: 12px;
   font-weight: 500;
+  line-height: 18px;
 }
 
 .save-indicator.visible {
   display: inline-block;
 }
 
+/* Primer Box: a bordered list with a grey header */
 .editor {
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   background: var(--surface);
-  overflow: hidden;
+  overflow: clip;
 }
 
 .editor-head {
@@ -319,33 +251,40 @@ label.row {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 6px 6px 14px;
+  padding: 8px 8px 8px 16px;
   border-bottom: 1px solid var(--border);
+  background: var(--subtle);
 }
 
+/* Primer Counter */
 .editor-count {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 2px 10px 2px 8px;
-  border-radius: 999px;
-  background: var(--hover);
-  color: var(--text-soft);
-  font-size: 12.5px;
-  font-weight: 600;
+  gap: 4px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--active);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
   font-variant-numeric: tabular-nums;
+}
+
+.editor-count svg {
+  color: var(--muted);
 }
 
 .editor-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px;
+  gap: 4px;
 }
 
 .rule-form {
   display: flex;
   gap: 8px;
-  padding: 12px 14px;
+  padding: 16px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -357,24 +296,23 @@ label.row {
 }
 
 .rule-form .btn {
-  height: 34px;
+  height: 32px;
 }
 
-/* Round "+" add button */
+/* Square "+" add button */
 .rule-form .btn-add {
-  width: 34px;
+  width: 32px;
   padding: 0;
-  border-radius: 50%;
 }
 
 .rule-select {
   min-width: 96px;
-  height: 30px;
+  height: 28px;
 }
 
 /* In the add form it lines up with the domain input */
 .rule-form .rule-select {
-  height: 34px;
+  height: 32px;
 }
 
 .rule-list {
@@ -385,12 +323,17 @@ label.row {
   overflow: auto;
 }
 
+/* Primer Box-row */
 .rule-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 8px 6px 14px;
+  padding: 8px 8px 8px 16px;
   border-bottom: 1px solid var(--border);
+}
+
+.rule-row:hover {
+  background: var(--subtle);
 }
 
 .rule-row:last-child {
@@ -409,9 +352,9 @@ label.row {
 
 .rules-empty {
   margin: 0;
-  padding: 24px 14px;
+  padding: 32px 16px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   text-align: center;
 }
 
@@ -422,12 +365,15 @@ label.row {
 /* ── Narrow windows ── */
 @media (max-width: 720px) {
   .content {
+    gap: 32px;
     padding: 24px 16px 40px;
   }
 
   /* Icons only, so the header fits */
   .header-links .link-btn {
-    padding: 6px;
+    width: 32px;
+    padding: 0;
+    justify-content: center;
   }
 
   .header-links .link-btn span {
