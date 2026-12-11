@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "Importálás"
+    },
+    "btnExport": {
+        "message": "Exportálás"
+    },
+    "tabReport": {
+        "message": "Hibajelentés"
+    },
     "siteRuleLabel": {
         "message": "Ez a webhely"
     },

@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "导入"
+    },
+    "btnExport": {
+        "message": "导出"
+    },
+    "tabReport": {
+        "message": "反馈报告"
+    },
     "siteRuleLabel": {
         "message": "此网站"
     },

@@ -11,6 +11,9 @@
     gutter: $('gutter'),
     text: $('rulesText', HTMLTextAreaElement),
     error: $('rulesError'),
+    importBtn: $('importBtn', HTMLButtonElement),
+    importFile: $('importFile', HTMLInputElement),
+    exportBtn: $('exportBtn', HTMLButtonElement),
   };
 
   let toastTimer;
@@ -107,6 +110,34 @@
   // Leaving with changes not applied asks first
   window.addEventListener('beforeunload', (e) => {
     if (ui.text.value !== savedText) e.preventDefault();
+  });
+
+  /* ── Import and export: the same text, as a .txt file ──────── */
+
+  // The file goes into the editor, checked like typed text; Apply saves it, Revert drops it
+  ui.importBtn.addEventListener('click', () => ui.importFile.click());
+
+  ui.importFile.addEventListener('change', async () => {
+    const [file] = ui.importFile.files ?? [];
+    ui.importFile.value = '';
+    if (!file) return;
+    try {
+      ui.text.value = (await file.text()).replace(/\r\n?/g, '\n').trimEnd();
+      refresh();
+      ui.text.focus();
+    } catch (err) {
+      console.error('[Settings] Failed to read file', err);
+      alert(String(err?.message ?? err));
+    }
+  });
+
+  ui.exportBtn.addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([`${savedText}\n`], { type: 'text/plain;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'hide-scrollbar-rules.txt';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 
   /* ── Changes from the popup, shortcut or another device ───── */

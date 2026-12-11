@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "Impor"
+    },
+    "btnExport": {
+        "message": "Ekspor"
+    },
+    "tabReport": {
+        "message": "Laporan"
+    },
     "siteRuleLabel": {
         "message": "Situs ini"
     },

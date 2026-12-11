@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "នាំចូល"
+    },
+    "btnExport": {
+        "message": "នាំចេញ"
+    },
+    "tabReport": {
+        "message": "រាយការណ៍"
+    },
     "siteRuleLabel": {
         "message": "គេហទំព័រនេះ"
     },

@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "استيراد"
+    },
+    "btnExport": {
+        "message": "تصدير"
+    },
+    "tabReport": {
+        "message": "إبلاغ"
+    },
     "siteRuleLabel": {
         "message": "هذا الموقع"
     },

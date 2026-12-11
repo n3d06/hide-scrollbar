@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "가져오기"
+    },
+    "btnExport": {
+        "message": "내보내기"
+    },
+    "tabReport": {
+        "message": "문제 보고"
+    },
     "siteRuleLabel": {
         "message": "이 사이트"
     },

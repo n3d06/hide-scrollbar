@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "匯入"
+    },
+    "btnExport": {
+        "message": "匯出"
+    },
+    "tabReport": {
+        "message": "回報問題"
+    },
     "siteRuleLabel": {
         "message": "此網站"
     },

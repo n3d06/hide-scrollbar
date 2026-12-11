@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "İçe aktar"
+    },
+    "btnExport": {
+        "message": "Dışa aktar"
+    },
+    "tabReport": {
+        "message": "Bildir"
+    },
     "siteRuleLabel": {
         "message": "Bu site"
     },

@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "Importér"
+    },
+    "btnExport": {
+        "message": "Eksportér"
+    },
+    "tabReport": {
+        "message": "Rapportér"
+    },
     "siteRuleLabel": {
         "message": "Dette websted"
     },

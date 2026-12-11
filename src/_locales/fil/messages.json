@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "Mag-import"
+    },
+    "btnExport": {
+        "message": "Mag-export"
+    },
+    "tabReport": {
+        "message": "Mag-ulat"
+    },
     "siteRuleLabel": {
         "message": "Site na ito"
     },

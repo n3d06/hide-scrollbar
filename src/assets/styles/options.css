@@ -194,6 +194,13 @@ body {
   background: color-mix(in srgb, var(--tonal), var(--on-tonal) 8%);
 }
 
+/* Revert and Apply: an icon each, the name shows on hover and is read out */
+.page .btn-icon {
+  justify-content: center;
+  width: 40px;
+  padding: 0;
+}
+
 /* Nothing to apply or revert yet: the buttons go flat and grey */
 .page .btn:disabled {
   background: var(--disabled-bg);
@@ -207,15 +214,48 @@ body {
   }
 }
 
-/* Phones: the two buttons get the full width under the title */
-@media (max-width: 520px) {
-  .head-actions {
-    flex-basis: 100%;
-  }
+/* ── Footer: Import, Export, Report, small and quiet ── */
 
-  .head-actions .btn {
-    flex: 1;
-    justify-content: center;
+.page-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.footer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.footer-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.footer-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+/* Phones: the buttons stay beside the title, a message takes the next line */
+@media (max-width: 520px) {
+  .save-indicator {
+    order: 1;
   }
 }
 

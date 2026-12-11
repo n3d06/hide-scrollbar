@@ -17,8 +17,57 @@
         <h1 class="panel-title" data-i18n="tabRules">Site rules</h1>
         <span id="saveIndicator" class="save-indicator" role="status"></span>
         <div class="head-actions">
-          <button id="revertBtn" type="button" class="btn btn-secondary" data-i18n="btnRevert" disabled>Revert</button>
-          <button id="applyBtn" type="button" class="btn btn-primary" data-i18n="btnApply" disabled>Apply</button>
+          <button
+            id="revertBtn"
+            type="button"
+            class="btn btn-secondary btn-icon"
+            title="Revert"
+            aria-label="Revert"
+            data-i18n-title="btnRevert"
+            data-i18n-aria-label="btnRevert"
+            disabled
+          >
+            <svg
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+          </button>
+          <button
+            id="applyBtn"
+            type="button"
+            class="btn btn-primary btn-icon"
+            title="Apply"
+            aria-label="Apply"
+            data-i18n-title="btnApply"
+            data-i18n-aria-label="btnApply"
+            disabled
+          >
+            <svg
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 6 9 17l-5-5"></path>
+            </svg>
+          </button>
         </div>
       </div>
 
@@ -44,6 +93,72 @@
         ></textarea>
       </div>
       <p id="rulesError" class="rules-error" role="alert" hidden></p>
+
+      <!-- Import loads a text file into the editor (Apply saves it), Export downloads the saved rules -->
+      <footer class="page-footer">
+        <button id="importBtn" type="button" class="footer-btn">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 3v12"></path>
+            <path d="m8 11 4 4 4-4"></path>
+            <path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"></path>
+          </svg>
+          <span data-i18n="btnImport">Import</span>
+        </button>
+        <button id="exportBtn" type="button" class="footer-btn">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 2v13"></path>
+            <path d="m16 6-4-4-4 4"></path>
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+          </svg>
+          <span data-i18n="btnExport">Export</span>
+        </button>
+        <a
+          class="footer-btn"
+          href="https://github.com/n3d06/hide-scrollbar/issues/new"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+            <line x1="4" y1="22" x2="4" y2="15"></line>
+          </svg>
+          <span data-i18n="tabReport">Report</span>
+        </a>
+        <input id="importFile" type="file" accept=".txt,text/plain" hidden />
+      </footer>
     </main>
 
     <script src="shared/i18n.js"></script>

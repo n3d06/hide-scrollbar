@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "Importera"
+    },
+    "btnExport": {
+        "message": "Exportera"
+    },
+    "tabReport": {
+        "message": "Rapportera"
+    },
     "siteRuleLabel": {
         "message": "Den här webbplatsen"
     },

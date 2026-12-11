@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "Импорт"
+    },
+    "btnExport": {
+        "message": "Экспорт"
+    },
+    "tabReport": {
+        "message": "Отчет об ошибке"
+    },
     "siteRuleLabel": {
         "message": "Этот сайт"
     },

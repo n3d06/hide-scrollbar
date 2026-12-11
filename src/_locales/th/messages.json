@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "นำเข้า"
+    },
+    "btnExport": {
+        "message": "ส่งออก"
+    },
+    "tabReport": {
+        "message": "รายงานปัญหา"
+    },
     "siteRuleLabel": {
         "message": "เว็บไซต์นี้"
     },

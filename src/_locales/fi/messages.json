@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "Tuo"
+    },
+    "btnExport": {
+        "message": "Vie"
+    },
+    "tabReport": {
+        "message": "Ilmoita"
+    },
     "siteRuleLabel": {
         "message": "Tämä sivusto"
     },

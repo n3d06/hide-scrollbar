@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "आयात करें"
+    },
+    "btnExport": {
+        "message": "निर्यात करें"
+    },
+    "tabReport": {
+        "message": "रिपोर्ट करें"
+    },
     "siteRuleLabel": {
         "message": "यह साइट"
     },

@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "Nhập"
+    },
+    "btnExport": {
+        "message": "Xuất"
+    },
+    "tabReport": {
+        "message": "Báo cáo"
+    },
     "siteRuleLabel": {
         "message": "Trang này"
     },

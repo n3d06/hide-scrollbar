@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "Importă"
+    },
+    "btnExport": {
+        "message": "Exportă"
+    },
+    "tabReport": {
+        "message": "Raportează"
+    },
     "siteRuleLabel": {
         "message": "Acest site"
     },

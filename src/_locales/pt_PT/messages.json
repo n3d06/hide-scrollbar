@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "Importar"
+    },
+    "btnExport": {
+        "message": "Exportar"
+    },
+    "tabReport": {
+        "message": "Reportar"
+    },
     "siteRuleLabel": {
         "message": "Este site"
     },

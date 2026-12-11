@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "インポート"
+    },
+    "btnExport": {
+        "message": "エクスポート"
+    },
+    "tabReport": {
+        "message": "問題の報告"
+    },
     "siteRuleLabel": {
         "message": "このサイト"
     },

@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "Importovat"
+    },
+    "btnExport": {
+        "message": "Exportovat"
+    },
+    "tabReport": {
+        "message": "Nahlásit"
+    },
     "siteRuleLabel": {
         "message": "Tento web"
     },

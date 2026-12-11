@@ -59,6 +59,15 @@
             }
         }
     },
+    "btnImport": {
+        "message": "Εισαγωγή"
+    },
+    "btnExport": {
+        "message": "Εξαγωγή"
+    },
+    "tabReport": {
+        "message": "Αναφορά"
+    },
     "siteRuleLabel": {
         "message": "Αυτός ο ιστότοπος"
     },
