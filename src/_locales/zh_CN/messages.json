@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "无效的页面"
     },
-    "reloadTab": {
-        "message": "重新加载页面"
-    },
-    "settings": {
-        "message": "仪表板"
-    },
-    "themeTitle": {
-        "message": "界面主题"
-    },
-    "themeDesc": {
-        "message": "选择外观主题：跟随系统、浅色或深色"
-    },
-    "themeSystem": {
-        "message": "跟随系统"
-    },
-    "themeLight": {
-        "message": "浅色"
-    },
-    "themeDark": {
-        "message": "深色"
-    },
-    "tabReport": {
-        "message": "反馈报告"
-    },
-    "generalSettingsGroup": {
-        "message": "常规设置"
-    },
-    "enableHideScrollbar": {
-        "message": "默认隐藏滚动条"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "适用于没有规则的网站。"
-    },
-    "backupGroup": {
-        "message": "备份与恢复"
-    },
-    "backupDesc": {
-        "message": "导出或导入 ScrollHide 配置和网站规则。"
-    },
-    "backupExport": {
-        "message": "备份到文件"
-    },
-    "backupImport": {
-        "message": "从文件恢复"
-    },
-    "backupReset": {
-        "message": "恢复默认设置"
-    },
-    "btnImportAppend": {
-        "message": "导入并追加"
-    },
-    "btnExport": {
-        "message": "导出列表"
-    },
-    "reportDesc": {
-        "message": "发现某个网站滚动条未被隐藏或遇到了 Bug？欢迎提交报告以便我们提供更好支持！"
-    },
-    "btnCopySystemInfo": {
-        "message": "复制系统信息"
-    },
-    "shortcutsGroup": {
-        "message": "键盘快捷键"
-    },
-    "shortcutsDesc": {
-        "message": "使用可配置的键盘快捷键，快速触发 ScrollHide 功能。"
-    },
-    "btnConfigureShortcuts": {
-        "message": "配置"
-    },
-    "buyMeACoffee": {
-        "message": "请我喝杯咖啡"
-    },
     "toggleHide": {
         "message": "隐藏"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "更改已保存"
     },
-    "msgInvalidConfig": {
-        "message": "配置文件无效。"
-    },
-    "msgSettingsRestored": {
-        "message": "设置已成功恢复！"
-    },
-    "msgBackupParseFailed": {
-        "message": "无法解析备份 JSON 文件。"
-    },
-    "msgConfirmReset": {
-        "message": "确定要将所有设置和网站规则重置为默认值吗？"
-    },
-    "msgNoValidDomains": {
-        "message": "文件中未找到有效的域名条目。"
-    },
-    "msgImportedDomains": {
-        "message": "已导入 $COUNT$ 个域名",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "已复制！"
-    },
-    "btnRateExtension": {
-        "message": "评价扩展"
-    },
-    "rateExtensionTitle": {
-        "message": "在商店中评价"
-    },
-    "githubRepoTitle": {
-        "message": "GitHub 仓库"
-    },
     "toggleScrollbarTitle": {
         "message": "切换隐藏滚动条"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "网站规则"
     },
-    "rulesDesc": {
-        "message": "在特定网站上隐藏或显示滚动条。其他网站遵循“常规设置”中的默认设置。以最具体的规则为准。"
+    "btnApply": {
+        "message": "应用"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com 或 *.example.com"
+    "btnRevert": {
+        "message": "还原"
     },
-    "btnAddRule": {
-        "message": "添加"
-    },
-    "btnRemoveRule": {
-        "message": "删除规则"
-    },
-    "rulesEmpty": {
-        "message": "还没有网站规则。"
-    },
-    "msgInvalidDomain": {
-        "message": "请输入有效的域名，例如 example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "文件无效。应为每行一条规则（example.com hide）、域名的 JSON 数组或设置备份。"
-    },
-    "ruleNotice": {
-        "message": "网站规则：$RULE$",
+    "msgRuleLineFormat": {
+        "message": "第 $LINE$ 行：请写成 example.com = 1 或 example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "第 $LINE$ 行：此网站已在列表中",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "此网站"
-    },
-    "ruleDefault": {
-        "message": "默认"
     },
     "allSitesLabel": {
         "message": "所有网站"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "滚动条已显示"
-    },
-    "powerHintHidden": {
-        "message": "点击以在此网站显示"
-    },
-    "powerHintShown": {
-        "message": "点击以在此网站隐藏"
     }
 }

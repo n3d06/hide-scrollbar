@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "無效的頁面"
     },
-    "reloadTab": {
-        "message": "重新載入頁面"
-    },
-    "settings": {
-        "message": "儀表板"
-    },
-    "themeTitle": {
-        "message": "介面佈景"
-    },
-    "themeDesc": {
-        "message": "選擇外觀佈景：跟隨系統、淺色或深色"
-    },
-    "themeSystem": {
-        "message": "跟隨系統"
-    },
-    "themeLight": {
-        "message": "淺色"
-    },
-    "themeDark": {
-        "message": "深色"
-    },
-    "tabReport": {
-        "message": "回報問題"
-    },
-    "generalSettingsGroup": {
-        "message": "一般設定"
-    },
-    "enableHideScrollbar": {
-        "message": "預設隱藏捲軸"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "適用於沒有規則的網站。"
-    },
-    "backupGroup": {
-        "message": "備份與還原"
-    },
-    "backupDesc": {
-        "message": "匯出或匯入 ScrollHide 設定和網站規則。"
-    },
-    "backupExport": {
-        "message": "備份至檔案"
-    },
-    "backupImport": {
-        "message": "從檔案還原"
-    },
-    "backupReset": {
-        "message": "重設為預設值"
-    },
-    "btnImportAppend": {
-        "message": "匯入並附加"
-    },
-    "btnExport": {
-        "message": "匯出清單"
-    },
-    "reportDesc": {
-        "message": "發現某個網站捲軸未被隱藏或遇到了 Bug？歡迎提交回報以便我們提供更好支援！"
-    },
-    "btnCopySystemInfo": {
-        "message": "複製系統資訊"
-    },
-    "shortcutsGroup": {
-        "message": "鍵盤快速鍵"
-    },
-    "shortcutsDesc": {
-        "message": "使用可設定的鍵盤快速鍵，快速觸發 ScrollHide 功能。"
-    },
-    "btnConfigureShortcuts": {
-        "message": "設定"
-    },
-    "buyMeACoffee": {
-        "message": "請我喝杯咖啡"
-    },
     "toggleHide": {
         "message": "隱藏"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "變更已儲存"
     },
-    "msgInvalidConfig": {
-        "message": "設定檔無效。"
-    },
-    "msgSettingsRestored": {
-        "message": "設定已成功還原！"
-    },
-    "msgBackupParseFailed": {
-        "message": "無法解析備份 JSON 檔案。"
-    },
-    "msgConfirmReset": {
-        "message": "確定要將所有設定和網站規則重設為預設值嗎？"
-    },
-    "msgNoValidDomains": {
-        "message": "檔案中找不到有效的網域項目。"
-    },
-    "msgImportedDomains": {
-        "message": "已匯入 $COUNT$ 個網域",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "已複製！"
-    },
-    "btnRateExtension": {
-        "message": "評價擴充功能"
-    },
-    "rateExtensionTitle": {
-        "message": "在商店中評價"
-    },
-    "githubRepoTitle": {
-        "message": "GitHub 儲存庫"
-    },
     "toggleScrollbarTitle": {
         "message": "切換隱藏捲軸"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "網站規則"
     },
-    "rulesDesc": {
-        "message": "在特定網站上隱藏或顯示捲軸。其他網站遵循「一般設定」中的預設值。以最具體的規則為準。"
+    "btnApply": {
+        "message": "套用"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com 或 *.example.com"
+    "btnRevert": {
+        "message": "還原"
     },
-    "btnAddRule": {
-        "message": "新增"
-    },
-    "btnRemoveRule": {
-        "message": "移除規則"
-    },
-    "rulesEmpty": {
-        "message": "尚無網站規則。"
-    },
-    "msgInvalidDomain": {
-        "message": "請輸入有效的網域，例如 example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "檔案無效。應為每行一條規則（example.com hide）、網域的 JSON 陣列或設定備份。"
-    },
-    "ruleNotice": {
-        "message": "網站規則：$RULE$",
+    "msgRuleLineFormat": {
+        "message": "第 $LINE$ 行：請寫成 example.com = 1 或 example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "第 $LINE$ 行：此網站已在清單中",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "此網站"
-    },
-    "ruleDefault": {
-        "message": "預設"
     },
     "allSitesLabel": {
         "message": "所有網站"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "捲軸已顯示"
-    },
-    "powerHintHidden": {
-        "message": "點擊以在此網站顯示"
-    },
-    "powerHintShown": {
-        "message": "點擊以在此網站隱藏"
     }
 }

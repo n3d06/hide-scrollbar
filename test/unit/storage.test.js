@@ -5,8 +5,7 @@ require('../../src/shared/constants.js');
 require('../../src/features/whitelist.js');
 require('../../src/shared/storage.js');
 
-const { applyTheme, getSyncState, migrateLegacySettings, normalizeSyncState, parseBackup, setSyncValue } =
-  globalThis.ScrollHideStorage;
+const { getSyncState, migrateLegacySettings, normalizeSyncState, setSyncValue } = globalThis.ScrollHideStorage;
 const { DEFAULT_SYNC_STATE } = globalThis.ScrollHideConstants;
 
 // Minimal chrome.storage mock with the MV3 Promise API
@@ -44,46 +43,14 @@ describe('normalizeSyncState', () => {
     assert.equal(normalizeSyncState({ scrollbarHidden: false }).scrollbarHidden, false);
   });
 
-  test('cleans rules and drops unknown themes', () => {
-    const state = normalizeSyncState({ rules: { 'A.com': 'hide', 'b.com': 'nope' }, theme: 'purple' });
-    assert.deepEqual(state.rules, { 'a.com': 'hide' });
-    assert.equal(state.theme, 'system');
+  test('cleans rules and drops unknown keys', () => {
+    const state = normalizeSyncState({ rules: { 'A.com': 'hide', 'b.com': 'nope' }, theme: 'dark' });
+    assert.deepEqual(state, { scrollbarHidden: true, rules: { 'a.com': 'hide' } });
   });
 
   test('keeps valid values', () => {
-    const raw = { scrollbarHidden: false, rules: { 'a.com': 'hide' }, theme: 'dark' };
+    const raw = { scrollbarHidden: false, rules: { 'a.com': 'hide' } };
     assert.deepEqual(normalizeSyncState(raw), raw);
-  });
-});
-
-describe('parseBackup', () => {
-  test('restores only valid keys', () => {
-    assert.deepEqual(
-      parseBackup({ scrollbarHidden: 'yes', rules: { 'B.com': 'hide', '# note': 'show' }, theme: 'dark', extra: 1 }),
-      { rules: { 'b.com': 'hide' }, theme: 'dark' },
-    );
-  });
-
-  test('a backup from before site rules: the whitelist becomes "show" rules', () => {
-    assert.deepEqual(parseBackup({ scrollbarHidden: true, whitelist: ['B.com', '# note', 'a.com'] }), {
-      scrollbarHidden: true,
-      rules: { 'a.com': 'show', 'b.com': 'show' },
-    });
-  });
-
-  test('a backup with listMode "include": "hide" rules, nothing hidden elsewhere', () => {
-    assert.deepEqual(parseBackup({ scrollbarHidden: true, whitelist: ['youtube.com'], listMode: 'include' }), {
-      scrollbarHidden: false,
-      rules: { 'youtube.com': 'hide' },
-    });
-  });
-
-  test('a partial backup leaves other settings out', () => {
-    assert.deepEqual(parseBackup({ scrollbarHidden: false }), { scrollbarHidden: false });
-  });
-
-  test('rejects anything that is not an object', () => {
-    for (const data of [null, 'x', 42, ['a.com']]) assert.equal(parseBackup(data), null);
   });
 });
 
@@ -156,38 +123,5 @@ describe('setSyncValue', () => {
 
   test('is a no-op outside an extension', async () => {
     await assert.doesNotReject(setSyncValue({ scrollbarHidden: false }));
-  });
-});
-
-describe('applyTheme', () => {
-  const fakeElement = () => {
-    const attrs = new Map();
-    return {
-      attrs,
-      setAttribute: (k, v) => attrs.set(k, v),
-      removeAttribute: (k) => attrs.delete(k),
-    };
-  };
-
-  test('sets data-theme for light and dark', () => {
-    const el = fakeElement();
-    applyTheme('dark', el);
-    assert.equal(el.attrs.get('data-theme'), 'dark');
-    applyTheme('light', el);
-    assert.equal(el.attrs.get('data-theme'), 'light');
-  });
-
-  test('removes data-theme for system or unknown values', () => {
-    const el = fakeElement();
-    applyTheme('dark', el);
-    applyTheme('system', el);
-    assert.equal(el.attrs.has('data-theme'), false);
-    applyTheme('dark', el);
-    applyTheme('purple', el);
-    assert.equal(el.attrs.has('data-theme'), false);
-  });
-
-  test('does nothing without a target (service worker)', () => {
-    assert.doesNotThrow(() => applyTheme('dark'));
   });
 });

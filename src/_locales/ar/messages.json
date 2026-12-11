@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "صفحة غير صالحة"
     },
-    "reloadTab": {
-        "message": "إعادة تحميل الصفحة"
-    },
-    "settings": {
-        "message": "لوحة التحكم"
-    },
-    "themeTitle": {
-        "message": "السمة"
-    },
-    "themeDesc": {
-        "message": "اختر سمة المظهر: الافتراضي للنظام، فاتح أو داكن"
-    },
-    "themeSystem": {
-        "message": "الافتراضي للنظام"
-    },
-    "themeLight": {
-        "message": "فاتح"
-    },
-    "themeDark": {
-        "message": "داكن"
-    },
-    "tabReport": {
-        "message": "إبلاغ"
-    },
-    "generalSettingsGroup": {
-        "message": "الإعدادات العامة"
-    },
-    "enableHideScrollbar": {
-        "message": "إخفاء أشرطة التمرير افتراضيًا"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "ينطبق على المواقع التي ليس لها قاعدة."
-    },
-    "backupGroup": {
-        "message": "النسخ الاحتياطي والاستعادة"
-    },
-    "backupDesc": {
-        "message": "تصدير أو استيراد إعدادات ScrollHide وقواعد المواقع."
-    },
-    "backupExport": {
-        "message": "نسخ احتياطي إلى ملف"
-    },
-    "backupImport": {
-        "message": "استعادة من ملف"
-    },
-    "backupReset": {
-        "message": "إعادة التعيين إلى الإعدادات الافتراضية"
-    },
-    "btnImportAppend": {
-        "message": "استيراد وإلحاق"
-    },
-    "btnExport": {
-        "message": "تصدير"
-    },
-    "reportDesc": {
-        "message": "هل عثرت على موقع ويب لا تزال أشرطة التمرير فيه مرئية أو واجهت خطأ؟ أرسل تقريرًا لمساعدتنا في تحسين التوافق!"
-    },
-    "btnCopySystemInfo": {
-        "message": "نسخ معلومات النظام"
-    },
-    "shortcutsGroup": {
-        "message": "اختصارات لوحة المفاتيح"
-    },
-    "shortcutsDesc": {
-        "message": "شغّل ميزات ScrollHide بسرعة باستخدام اختصارات لوحة مفاتيح قابلة للتخصيص."
-    },
-    "btnConfigureShortcuts": {
-        "message": "تكوين"
-    },
-    "buyMeACoffee": {
-        "message": "اشتر لي قهوة"
-    },
     "toggleHide": {
         "message": "إخفاء"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "تم حفظ التغييرات"
     },
-    "msgInvalidConfig": {
-        "message": "ملف الإعدادات غير صالح."
-    },
-    "msgSettingsRestored": {
-        "message": "تمت استعادة الإعدادات بنجاح!"
-    },
-    "msgBackupParseFailed": {
-        "message": "فشل تحليل ملف النسخة الاحتياطية JSON."
-    },
-    "msgConfirmReset": {
-        "message": "هل أنت متأكد من إعادة تعيين جميع الإعدادات وقواعد المواقع إلى الوضع الافتراضي؟"
-    },
-    "msgNoValidDomains": {
-        "message": "لم يتم العثور على أي نطاقات صالحة في الملف."
-    },
-    "msgImportedDomains": {
-        "message": "تم استيراد $COUNT$ نطاق",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "تم النسخ!"
-    },
-    "btnRateExtension": {
-        "message": "قيّم الإضافة"
-    },
-    "rateExtensionTitle": {
-        "message": "قيّمها في المتجر"
-    },
-    "githubRepoTitle": {
-        "message": "مستودع GitHub"
-    },
     "toggleScrollbarTitle": {
         "message": "تبديل إخفاء شريط التمرير"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "قواعد المواقع"
     },
-    "rulesDesc": {
-        "message": "إخفاء أشرطة التمرير أو إظهارها في مواقع محددة. تتبع المواقع الأخرى الإعداد الافتراضي في «الإعدادات العامة». تُطبَّق القاعدة الأكثر تحديدًا."
+    "btnApply": {
+        "message": "تطبيق"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com أو *.example.com"
+    "btnRevert": {
+        "message": "تراجع"
     },
-    "btnAddRule": {
-        "message": "إضافة"
-    },
-    "btnRemoveRule": {
-        "message": "إزالة القاعدة"
-    },
-    "rulesEmpty": {
-        "message": "لا توجد قواعد مواقع بعد."
-    },
-    "msgInvalidDomain": {
-        "message": "أدخل نطاقًا صالحًا، مثل example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "ملف غير صالح. المتوقع قاعدة واحدة في كل سطر (example.com hide)، أو مصفوفة JSON من النطاقات، أو نسخة احتياطية للإعدادات."
-    },
-    "ruleNotice": {
-        "message": "قاعدة الموقع: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "السطر $LINE$: اكتبه بالشكل example.com = 1 أو example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "السطر $LINE$: هذا الموقع مدرج بالفعل",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "هذا الموقع"
-    },
-    "ruleDefault": {
-        "message": "افتراضي"
     },
     "allSitesLabel": {
         "message": "كل المواقع"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "أشرطة التمرير ظاهرة"
-    },
-    "powerHintHidden": {
-        "message": "انقر لإظهارها هنا"
-    },
-    "powerHintShown": {
-        "message": "انقر لإخفائها هنا"
     }
 }

@@ -2,8 +2,6 @@
 // (classic scripts, no bundler). `globalThis.X = ...` in each module is
 // type-checked against these declarations, so they cannot drift apart.
 
-type Theme = 'system' | 'light' | 'dark';
-
 /** Domain ("example.com" or "*.example.com") -> whether scrollbars are hidden there */
 type SiteRules = Record<string, 'hide' | 'show'>;
 
@@ -14,13 +12,11 @@ interface SyncState {
   /** Default for sites without a rule */
   scrollbarHidden: boolean;
   rules: SiteRules;
-  theme: Theme;
 }
 
 type IconSet = Record<16 | 32 | 48 | 128, string>;
 
 interface ScrollHideConstantsApi {
-  BACKUP_FILENAME: string;
   CSS_FILE: string;
   CSS_MARKER: string;
   DEFAULT_SYNC_STATE: SyncState;
@@ -28,7 +24,6 @@ interface ScrollHideConstantsApi {
   RESTRICTED_PROTOCOLS: string[];
   RESTRICTED_HOSTS: string[];
   RESTRICTED_PATHS: string[];
-  THEMES: Theme[];
   OFF_ATTR: string;
   SCRIPT_ID: string;
   STYLE_ID: string;
@@ -54,22 +49,20 @@ interface ScrollHideWhitelistApi {
   isRestrictedUrl(url: string | undefined): boolean;
   matchingRule(hostnameOrUrl: string, rules: SiteRules): { key: string; hide: boolean } | null;
   normalizeRules(raw: unknown): SiteRules;
-  parseRulesFile(text: string): SiteRules | null;
+  parseRulesText(text: string): { rules: SiteRules; errors: { line: number; reason: 'format' | 'duplicate' }[] };
   resolveHide(hostnameOrUrl: string, rules: SiteRules, defaultHide: boolean): boolean;
   ruleKey(raw: unknown): string;
   rulesToScopes(rules: SiteRules, defaultHide: boolean): { matches: string[]; excludeMatches: string[] }[];
+  rulesToText(rules: SiteRules): string;
   sanitizeDomain(raw: unknown): string;
-  serializeRules(rules: SiteRules): string;
   setSiteRule(rules: SiteRules, host: string, value: 'hide' | 'show' | null): SiteRules;
   shouldHideOn(url: string | undefined, state: Pick<SyncState, 'scrollbarHidden' | 'rules'>): boolean;
 }
 
 interface ScrollHideStorageApi {
-  applyTheme(theme: string, target?: Pick<Element, 'setAttribute' | 'removeAttribute'>): void;
   getSyncState(): Promise<SyncState>;
   migrateLegacySettings(): Promise<void>;
   normalizeSyncState(raw: unknown): SyncState;
-  parseBackup(data: unknown): Partial<SyncState> | null;
   setSyncValue(value: Partial<SyncState>): Promise<void>;
 }
 

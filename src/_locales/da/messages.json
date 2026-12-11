@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Ugyldig side"
     },
-    "reloadTab": {
-        "message": "Genindlæs side"
-    },
-    "settings": {
-        "message": "Kontrolpanel"
-    },
-    "themeTitle": {
-        "message": "Tema"
-    },
-    "themeDesc": {
-        "message": "Vælg udseende: systemstandard, lys eller mørk"
-    },
-    "themeSystem": {
-        "message": "Systemstandard"
-    },
-    "themeLight": {
-        "message": "Lys"
-    },
-    "themeDark": {
-        "message": "Mørk"
-    },
-    "tabReport": {
-        "message": "Rapportér"
-    },
-    "generalSettingsGroup": {
-        "message": "Generelle indstillinger"
-    },
-    "enableHideScrollbar": {
-        "message": "Skjul rullebjælker som standard"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "Gælder for websteder uden en regel."
-    },
-    "backupGroup": {
-        "message": "Sikkerhedskopiering og gendannelse"
-    },
-    "backupDesc": {
-        "message": "Eksportér eller importér din ScrollHide-konfiguration og dine webstedsregler."
-    },
-    "backupExport": {
-        "message": "Sikkerhedskopiér til fil"
-    },
-    "backupImport": {
-        "message": "Gendan fra fil"
-    },
-    "backupReset": {
-        "message": "Nulstil til standard"
-    },
-    "btnImportAppend": {
-        "message": "Importér og tilføj"
-    },
-    "btnExport": {
-        "message": "Eksportér"
-    },
-    "reportDesc": {
-        "message": "Har du fundet et websted, hvor rullebjælker stadig er synlige, eller en fejl? Send en rapport, så vi kan tilføje understøttelse og forbedre kompatibiliteten!"
-    },
-    "btnCopySystemInfo": {
-        "message": "Kopiér systemoplysninger"
-    },
-    "shortcutsGroup": {
-        "message": "Tastaturgenveje"
-    },
-    "shortcutsDesc": {
-        "message": "Aktivér hurtigt ScrollHide-funktioner med konfigurerbare tastaturgenveje."
-    },
-    "btnConfigureShortcuts": {
-        "message": "Konfigurer"
-    },
-    "buyMeACoffee": {
-        "message": "Køb mig en kaffe"
-    },
     "toggleHide": {
         "message": "Skjul"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Ændringer gemt"
     },
-    "msgInvalidConfig": {
-        "message": "Ugyldig konfigurationsfil."
-    },
-    "msgSettingsRestored": {
-        "message": "Indstillingerne blev gendannet!"
-    },
-    "msgBackupParseFailed": {
-        "message": "Kunne ikke læse JSON-sikkerhedskopien."
-    },
-    "msgConfirmReset": {
-        "message": "Er du sikker på, at du vil nulstille alle indstillinger og webstedsregler til standard?"
-    },
-    "msgNoValidDomains": {
-        "message": "Ingen gyldige domæneposter fundet i filen."
-    },
-    "msgImportedDomains": {
-        "message": "$COUNT$ domæne(r) importeret",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Kopieret!"
-    },
-    "btnRateExtension": {
-        "message": "Bedøm udvidelsen"
-    },
-    "rateExtensionTitle": {
-        "message": "Bedøm i butikken"
-    },
-    "githubRepoTitle": {
-        "message": "GitHub-lager"
-    },
     "toggleScrollbarTitle": {
         "message": "Slå skjulning af rullebjælke til/fra"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Webstedsregler"
     },
-    "rulesDesc": {
-        "message": "Skjul eller vis rullebjælker på bestemte websteder. Andre websteder følger standarden under “Generelle indstillinger”. Den mest specifikke regel gælder."
+    "btnApply": {
+        "message": "Anvend"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com eller *.example.com"
+    "btnRevert": {
+        "message": "Fortryd"
     },
-    "btnAddRule": {
-        "message": "Tilføj"
-    },
-    "btnRemoveRule": {
-        "message": "Fjern regel"
-    },
-    "rulesEmpty": {
-        "message": "Ingen webstedsregler endnu."
-    },
-    "msgInvalidDomain": {
-        "message": "Indtast et gyldigt domæne, f.eks. example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "Ugyldig fil. Forventet én regel pr. linje (example.com hide), et JSON-array med domæner eller en sikkerhedskopi af indstillingerne."
-    },
-    "ruleNotice": {
-        "message": "Webstedsregel: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "Linje $LINE$: skriv det som example.com = 1 eller example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "Linje $LINE$: dette websted er allerede på listen",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "Dette websted"
-    },
-    "ruleDefault": {
-        "message": "Standard"
     },
     "allSitesLabel": {
         "message": "Alle websteder"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Rullepaneler vist"
-    },
-    "powerHintHidden": {
-        "message": "Klik for at vise dem her"
-    },
-    "powerHintShown": {
-        "message": "Klik for at skjule dem her"
     }
 }

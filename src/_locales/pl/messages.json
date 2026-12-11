@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Nieprawidłowa strona"
     },
-    "reloadTab": {
-        "message": "Odśwież stronę"
-    },
-    "settings": {
-        "message": "Panel"
-    },
-    "themeTitle": {
-        "message": "Motyw"
-    },
-    "themeDesc": {
-        "message": "Wybierz wygląd: domyślny systemowy, jasny lub ciemny"
-    },
-    "themeSystem": {
-        "message": "Domyślny systemowy"
-    },
-    "themeLight": {
-        "message": "Jasny"
-    },
-    "themeDark": {
-        "message": "Ciemny"
-    },
-    "tabReport": {
-        "message": "Zgłoś"
-    },
-    "generalSettingsGroup": {
-        "message": "Ustawienia ogólne"
-    },
-    "enableHideScrollbar": {
-        "message": "Domyślnie ukrywaj paski przewijania"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "Dotyczy witryn bez własnej reguły."
-    },
-    "backupGroup": {
-        "message": "Kopia zapasowa i przywracanie"
-    },
-    "backupDesc": {
-        "message": "Eksportuj lub importuj konfigurację ScrollHide i reguły witryn."
-    },
-    "backupExport": {
-        "message": "Utwórz kopię do pliku"
-    },
-    "backupImport": {
-        "message": "Przywróć z pliku"
-    },
-    "backupReset": {
-        "message": "Przywróć ustawienia domyślne"
-    },
-    "btnImportAppend": {
-        "message": "Importuj i dołącz"
-    },
-    "btnExport": {
-        "message": "Eksportuj"
-    },
-    "reportDesc": {
-        "message": "Znalazłeś stronę, na której paski przewijania nadal są widoczne, lub napotkałeś błąd? Wyślij zgłoszenie, abyśmy mogli dodać obsługę i poprawić zgodność!"
-    },
-    "btnCopySystemInfo": {
-        "message": "Kopiuj informacje o systemie"
-    },
-    "shortcutsGroup": {
-        "message": "Skróty klawiszowe"
-    },
-    "shortcutsDesc": {
-        "message": "Szybko uruchamiaj funkcje ScrollHide za pomocą konfigurowalnych skrótów klawiszowych."
-    },
-    "btnConfigureShortcuts": {
-        "message": "Konfiguruj"
-    },
-    "buyMeACoffee": {
-        "message": "Postaw mi kawę"
-    },
     "toggleHide": {
         "message": "Ukryj"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Zmiany zapisane"
     },
-    "msgInvalidConfig": {
-        "message": "Nieprawidłowy plik konfiguracji."
-    },
-    "msgSettingsRestored": {
-        "message": "Ustawienia zostały przywrócone!"
-    },
-    "msgBackupParseFailed": {
-        "message": "Nie udało się przetworzyć pliku JSON kopii zapasowej."
-    },
-    "msgConfirmReset": {
-        "message": "Czy na pewno chcesz przywrócić domyślne wszystkie ustawienia i reguły witryn?"
-    },
-    "msgNoValidDomains": {
-        "message": "W pliku nie znaleziono prawidłowych domen."
-    },
-    "msgImportedDomains": {
-        "message": "Zaimportowano domen: $COUNT$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Skopiowano!"
-    },
-    "btnRateExtension": {
-        "message": "Oceń rozszerzenie"
-    },
-    "rateExtensionTitle": {
-        "message": "Oceń w sklepie"
-    },
-    "githubRepoTitle": {
-        "message": "Repozytorium GitHub"
-    },
     "toggleScrollbarTitle": {
         "message": "Przełącz ukrywanie paska przewijania"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Reguły witryn"
     },
-    "rulesDesc": {
-        "message": "Ukrywaj lub pokazuj paski przewijania na wybranych witrynach. Pozostałe witryny korzystają z ustawienia domyślnego w sekcji „Ustawienia ogólne”. Obowiązuje najbardziej szczegółowa reguła."
+    "btnApply": {
+        "message": "Zastosuj"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com lub *.example.com"
+    "btnRevert": {
+        "message": "Przywróć"
     },
-    "btnAddRule": {
-        "message": "Dodaj"
-    },
-    "btnRemoveRule": {
-        "message": "Usuń regułę"
-    },
-    "rulesEmpty": {
-        "message": "Brak reguł witryn."
-    },
-    "msgInvalidDomain": {
-        "message": "Wpisz prawidłową domenę, np. example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "Nieprawidłowy plik. Oczekiwano jednej reguły w wierszu (example.com hide), tablicy JSON z domenami lub kopii zapasowej ustawień."
-    },
-    "ruleNotice": {
-        "message": "Reguła witryny: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "Wiersz $LINE$: wpisz jako example.com = 1 lub example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "Wiersz $LINE$: ta witryna jest już na liście",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "Ta witryna"
-    },
-    "ruleDefault": {
-        "message": "Domyślnie"
     },
     "allSitesLabel": {
         "message": "Wszystkie witryny"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Paski przewijania widoczne"
-    },
-    "powerHintHidden": {
-        "message": "Kliknij, aby je tu pokazać"
-    },
-    "powerHintShown": {
-        "message": "Kliknij, aby je tu ukryć"
     }
 }

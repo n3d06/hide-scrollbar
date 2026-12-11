@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Página inválida"
     },
-    "reloadTab": {
-        "message": "Recarregar página"
-    },
-    "settings": {
-        "message": "Painel"
-    },
-    "themeTitle": {
-        "message": "Tema"
-    },
-    "themeDesc": {
-        "message": "Escolha a aparência: predefinição do sistema, claro ou escuro"
-    },
-    "themeSystem": {
-        "message": "Predefinição do sistema"
-    },
-    "themeLight": {
-        "message": "Claro"
-    },
-    "themeDark": {
-        "message": "Escuro"
-    },
-    "tabReport": {
-        "message": "Reportar"
-    },
-    "generalSettingsGroup": {
-        "message": "Definições gerais"
-    },
-    "enableHideScrollbar": {
-        "message": "Ocultar barras de deslocamento por predefinição"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "Aplica-se a sites sem regra própria."
-    },
-    "backupGroup": {
-        "message": "Cópia de segurança e restauro"
-    },
-    "backupDesc": {
-        "message": "Exporte ou importe a sua configuração do ScrollHide e as regras de sites."
-    },
-    "backupExport": {
-        "message": "Copiar para ficheiro"
-    },
-    "backupImport": {
-        "message": "Restaurar a partir de ficheiro"
-    },
-    "backupReset": {
-        "message": "Repor predefinições"
-    },
-    "btnImportAppend": {
-        "message": "Importar e acrescentar"
-    },
-    "btnExport": {
-        "message": "Exportar"
-    },
-    "reportDesc": {
-        "message": "Encontrou um site onde as barras de deslocação continuam visíveis ou deparou-se com um erro? Envie um relatório para podermos adicionar suporte e melhorar a compatibilidade!"
-    },
-    "btnCopySystemInfo": {
-        "message": "Copiar informações do sistema"
-    },
-    "shortcutsGroup": {
-        "message": "Atalhos de teclado"
-    },
-    "shortcutsDesc": {
-        "message": "Aceda rapidamente às funcionalidades do ScrollHide com atalhos de teclado configuráveis."
-    },
-    "btnConfigureShortcuts": {
-        "message": "Configurar"
-    },
-    "buyMeACoffee": {
-        "message": "Pague um café"
-    },
     "toggleHide": {
         "message": "Ocultar"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Alterações guardadas"
     },
-    "msgInvalidConfig": {
-        "message": "Ficheiro de configuração inválido."
-    },
-    "msgSettingsRestored": {
-        "message": "Definições restauradas com sucesso!"
-    },
-    "msgBackupParseFailed": {
-        "message": "Falha ao analisar o ficheiro JSON da cópia de segurança."
-    },
-    "msgConfirmReset": {
-        "message": "Tem a certeza de que pretende repor todas as definições e regras de sites para a predefinição?"
-    },
-    "msgNoValidDomains": {
-        "message": "Não foram encontradas entradas de domínio válidas no ficheiro."
-    },
-    "msgImportedDomains": {
-        "message": "$COUNT$ domínio(s) importado(s)",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Copiado!"
-    },
-    "btnRateExtension": {
-        "message": "Avaliar extensão"
-    },
-    "rateExtensionTitle": {
-        "message": "Avaliar na loja"
-    },
-    "githubRepoTitle": {
-        "message": "Repositório do GitHub"
-    },
     "toggleScrollbarTitle": {
         "message": "Alternar ocultação da barra de deslocação"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Regras de sites"
     },
-    "rulesDesc": {
-        "message": "Oculte ou mostre as barras de deslocamento em sites específicos. Os restantes sites seguem a predefinição em \"Definições gerais\". Aplica-se a regra mais específica."
+    "btnApply": {
+        "message": "Aplicar"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com ou *.example.com"
+    "btnRevert": {
+        "message": "Reverter"
     },
-    "btnAddRule": {
-        "message": "Adicionar"
-    },
-    "btnRemoveRule": {
-        "message": "Remover regra"
-    },
-    "rulesEmpty": {
-        "message": "Ainda não existem regras de sites."
-    },
-    "msgInvalidDomain": {
-        "message": "Introduza um domínio válido, como example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "Ficheiro inválido. Esperado: uma regra por linha (example.com hide), uma matriz JSON de domínios ou uma cópia de segurança das definições."
-    },
-    "ruleNotice": {
-        "message": "Regra do site: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "Linha $LINE$: escreva como example.com = 1 ou example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "Linha $LINE$: este site já está na lista",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "Este site"
-    },
-    "ruleDefault": {
-        "message": "Predefinição"
     },
     "allSitesLabel": {
         "message": "Todos os sites"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Barras de deslocamento visíveis"
-    },
-    "powerHintHidden": {
-        "message": "Clique para as mostrar aqui"
-    },
-    "powerHintShown": {
-        "message": "Clique para as ocultar aqui"
     }
 }

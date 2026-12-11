@@ -291,43 +291,43 @@
     return { label, host: '', restricted };
   };
 
+  /* ── Rules as text: one rule per line, "example.com = 1" hides, "example.com = 0" shows ── */
+
+  /** @param {SiteRules} rules */
+  const rulesToText = (rules) =>
+    Object.entries(normalizeRules(rules))
+      .map(([domain, value]) => `${domain} = ${value === 'hide' ? 1 : 0}`)
+      .join('\n');
+
   /**
-   * Rules from an imported file:
-   * - text, one rule per line: "example.com hide" or "example.com show";
-   *   a bare domain is a "show" rule (whitelist files from older versions)
-   * - a JSON array of domains ("show" rules), or a settings backup with "rules" or "whitelist".
-   * Returns null for JSON that has none of these shapes.
-   * @returns {SiteRules | null}
+   * Reads the rules editor. Blank lines are skipped; a line that is not "domain = 0|1", names
+   * a domain the browser can't match, or repeats an earlier domain is reported by line number.
+   * @param {string} text
+   * @returns {{ rules: SiteRules, errors: { line: number, reason: 'format' | 'duplicate' }[] }}
    */
-  const parseRulesFile = (text) => {
-    const trimmed = String(text ?? '').trim();
-    /** @type {unknown[]} */
-    let lines = trimmed.split('\n');
-    if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
-      try {
-        const parsed = JSON.parse(trimmed);
-        if (parsed?.rules && typeof parsed.rules === 'object') return normalizeRules(parsed.rules);
-        if (Array.isArray(parsed)) lines = parsed;
-        else if (Array.isArray(parsed?.whitelist)) lines = parsed.whitelist;
-        else return null;
-      } catch (_) {
-        // Not JSON after all: treat as plain text
-      }
-    }
+  const parseRulesText = (text) => {
     /** @type {SiteRules} */
     const rules = {};
-    for (const line of lines) {
-      const [domain = '', value = 'show'] = String(line).trim().split(/\s+/);
-      rules[domain] = value.toLowerCase() === 'hide' ? 'hide' : 'show';
-    }
-    return normalizeRules(rules);
+    /** @type {{ line: number, reason: 'format' | 'duplicate' }[]} */
+    const errors = [];
+    String(text ?? '')
+      .split(/\r?\n/)
+      .forEach((raw, index) => {
+        const line = index + 1;
+        const trimmed = raw.trim();
+        if (!trimmed) return;
+        const match = /^(\S+)\s*=\s*([01])$/.exec(trimmed);
+        const key = match ? ruleKey(match[1]) : '';
+        if (!match || !domainToMatchPatterns(key).length) {
+          errors.push({ line, reason: 'format' });
+        } else if (key in rules) {
+          errors.push({ line, reason: 'duplicate' });
+        } else {
+          rules[key] = match[2] === '1' ? 'hide' : 'show';
+        }
+      });
+    return { rules: normalizeRules(rules), errors };
   };
-
-  /** Text form of the rules, one "domain hide|show" per line (what parseRulesFile reads). */
-  const serializeRules = (rules) =>
-    Object.entries(normalizeRules(rules))
-      .map(([domain, value]) => `${domain} ${value}`)
-      .join('\n');
 
   const ScrollHideWhitelist = {
     applyInFrame,
@@ -337,12 +337,12 @@
     isRestrictedUrl,
     matchingRule,
     normalizeRules,
-    parseRulesFile,
+    parseRulesText,
     resolveHide,
     ruleKey,
     rulesToScopes,
+    rulesToText,
     sanitizeDomain,
-    serializeRules,
     setSiteRule,
     shouldHideOn,
   };

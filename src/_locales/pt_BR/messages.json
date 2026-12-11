@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Página inválida"
     },
-    "reloadTab": {
-        "message": "Recarregar página"
-    },
-    "settings": {
-        "message": "Painel"
-    },
-    "themeTitle": {
-        "message": "Tema"
-    },
-    "themeDesc": {
-        "message": "Escolha o tema: Padrão do sistema, Claro ou Escuro"
-    },
-    "themeSystem": {
-        "message": "Padrão do sistema"
-    },
-    "themeLight": {
-        "message": "Claro"
-    },
-    "themeDark": {
-        "message": "Escuro"
-    },
-    "tabReport": {
-        "message": "Relatar"
-    },
-    "generalSettingsGroup": {
-        "message": "Configurações Gerais"
-    },
-    "enableHideScrollbar": {
-        "message": "Ocultar barras de rolagem por padrão"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "Vale para sites sem regra própria."
-    },
-    "backupGroup": {
-        "message": "Backup e Restauração"
-    },
-    "backupDesc": {
-        "message": "Exporte ou importe sua configuração do ScrollHide e as regras de sites."
-    },
-    "backupExport": {
-        "message": "Fazer backup em arquivo"
-    },
-    "backupImport": {
-        "message": "Restaurar de arquivo"
-    },
-    "backupReset": {
-        "message": "Restaurar padrões"
-    },
-    "btnImportAppend": {
-        "message": "Importar e anexar"
-    },
-    "btnExport": {
-        "message": "Exportar"
-    },
-    "reportDesc": {
-        "message": "Encontrou um site com barras visíveis ou um erro? Envie um relatório para melhorarmos a compatibilidade!"
-    },
-    "btnCopySystemInfo": {
-        "message": "Copiar dados do sistema"
-    },
-    "shortcutsGroup": {
-        "message": "Atalhos de teclado"
-    },
-    "shortcutsDesc": {
-        "message": "Acione rapidamente os recursos do ScrollHide com atalhos de teclado configuráveis."
-    },
-    "btnConfigureShortcuts": {
-        "message": "Configurar"
-    },
-    "buyMeACoffee": {
-        "message": "Pague um café"
-    },
     "toggleHide": {
         "message": "Ocultar"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Alterações salvas"
     },
-    "msgInvalidConfig": {
-        "message": "Arquivo de configuração inválido."
-    },
-    "msgSettingsRestored": {
-        "message": "Configurações restauradas com sucesso!"
-    },
-    "msgBackupParseFailed": {
-        "message": "Falha ao analisar o arquivo JSON de backup."
-    },
-    "msgConfirmReset": {
-        "message": "Tem certeza de que deseja redefinir todas as configurações e regras de sites para o padrão?"
-    },
-    "msgNoValidDomains": {
-        "message": "Nenhuma entrada de domínio válida encontrada no arquivo."
-    },
-    "msgImportedDomains": {
-        "message": "$COUNT$ domínio(s) importado(s)",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Copiado!"
-    },
-    "btnRateExtension": {
-        "message": "Avaliar extensão"
-    },
-    "rateExtensionTitle": {
-        "message": "Avaliar na loja"
-    },
-    "githubRepoTitle": {
-        "message": "Repositório do GitHub"
-    },
     "toggleScrollbarTitle": {
         "message": "Alternar ocultação da barra de rolagem"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Regras de sites"
     },
-    "rulesDesc": {
-        "message": "Oculte ou mostre as barras de rolagem em sites específicos. Os demais sites seguem o padrão em \"Configurações Gerais\". Vale a regra mais específica."
+    "btnApply": {
+        "message": "Aplicar"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com ou *.example.com"
+    "btnRevert": {
+        "message": "Reverter"
     },
-    "btnAddRule": {
-        "message": "Adicionar"
-    },
-    "btnRemoveRule": {
-        "message": "Remover regra"
-    },
-    "rulesEmpty": {
-        "message": "Nenhuma regra de site ainda."
-    },
-    "msgInvalidDomain": {
-        "message": "Digite um domínio válido, como example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "Arquivo inválido. Esperado: uma regra por linha (example.com hide), um array JSON de domínios ou um backup das configurações."
-    },
-    "ruleNotice": {
-        "message": "Regra do site: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "Linha $LINE$: escreva como example.com = 1 ou example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "Linha $LINE$: este site já está na lista",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "Este site"
-    },
-    "ruleDefault": {
-        "message": "Padrão"
     },
     "allSitesLabel": {
         "message": "Todos os sites"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Barras de rolagem visíveis"
-    },
-    "powerHintHidden": {
-        "message": "Clique para mostrá-las aqui"
-    },
-    "powerHintShown": {
-        "message": "Clique para ocultá-las aqui"
     }
 }

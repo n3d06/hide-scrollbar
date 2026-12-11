@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Érvénytelen oldal"
     },
-    "reloadTab": {
-        "message": "Oldal újratöltése"
-    },
-    "settings": {
-        "message": "Irányítópult"
-    },
-    "themeTitle": {
-        "message": "Téma"
-    },
-    "themeDesc": {
-        "message": "Válassza ki a megjelenést: rendszer alapértelmezett, világos vagy sötét"
-    },
-    "themeSystem": {
-        "message": "Rendszer alapértelmezett"
-    },
-    "themeLight": {
-        "message": "Világos"
-    },
-    "themeDark": {
-        "message": "Sötét"
-    },
-    "tabReport": {
-        "message": "Hibajelentés"
-    },
-    "generalSettingsGroup": {
-        "message": "Általános beállítások"
-    },
-    "enableHideScrollbar": {
-        "message": "Görgetősávok elrejtése alapértelmezésként"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "Azokra a webhelyekre vonatkozik, amelyeknek nincs szabálya."
-    },
-    "backupGroup": {
-        "message": "Mentés és visszaállítás"
-    },
-    "backupDesc": {
-        "message": "Exportálja vagy importálja a ScrollHide beállításait és webhelyszabályait."
-    },
-    "backupExport": {
-        "message": "Mentés fájlba"
-    },
-    "backupImport": {
-        "message": "Visszaállítás fájlból"
-    },
-    "backupReset": {
-        "message": "Alapértelmezések visszaállítása"
-    },
-    "btnImportAppend": {
-        "message": "Importálás és hozzáfűzés"
-    },
-    "btnExport": {
-        "message": "Exportálás"
-    },
-    "reportDesc": {
-        "message": "Talált olyan webhelyet, ahol még látszanak a görgetősávok, vagy hibába ütközött? Küldjön jelentést, hogy támogatást adhassunk hozzá és javíthassuk a kompatibilitást!"
-    },
-    "btnCopySystemInfo": {
-        "message": "Rendszerinformációk másolása"
-    },
-    "shortcutsGroup": {
-        "message": "Billentyűparancsok"
-    },
-    "shortcutsDesc": {
-        "message": "Gyorsan indítsa el a ScrollHide funkcióit testreszabható billentyűparancsokkal."
-    },
-    "btnConfigureShortcuts": {
-        "message": "Konfigurálás"
-    },
-    "buyMeACoffee": {
-        "message": "Vegyél nekem egy kávét"
-    },
     "toggleHide": {
         "message": "Elrejt"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Módosítások mentve"
     },
-    "msgInvalidConfig": {
-        "message": "Érvénytelen konfigurációs fájl."
-    },
-    "msgSettingsRestored": {
-        "message": "A beállítások sikeresen visszaállítva!"
-    },
-    "msgBackupParseFailed": {
-        "message": "A JSON biztonsági mentés fájl feldolgozása sikertelen."
-    },
-    "msgConfirmReset": {
-        "message": "Biztosan visszaállítja az összes beállítást és webhelyszabályt az alapértelmezettre?"
-    },
-    "msgNoValidDomains": {
-        "message": "A fájlban nem található érvényes domainbejegyzés."
-    },
-    "msgImportedDomains": {
-        "message": "$COUNT$ domain importálva",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Másolva!"
-    },
-    "btnRateExtension": {
-        "message": "Bővítmény értékelése"
-    },
-    "rateExtensionTitle": {
-        "message": "Értékelés az áruházban"
-    },
-    "githubRepoTitle": {
-        "message": "GitHub-tároló"
-    },
     "toggleScrollbarTitle": {
         "message": "Görgetősáv elrejtésének váltása"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Webhelyszabályok"
     },
-    "rulesDesc": {
-        "message": "Görgetősávok elrejtése vagy megjelenítése adott webhelyeken. A többi webhely a(z) „Általános beállítások” részben megadott alapértelmezést követi. A legpontosabb szabály érvényes."
+    "btnApply": {
+        "message": "Alkalmaz"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com vagy *.example.com"
+    "btnRevert": {
+        "message": "Visszaállítás"
     },
-    "btnAddRule": {
-        "message": "Hozzáadás"
-    },
-    "btnRemoveRule": {
-        "message": "Szabály törlése"
-    },
-    "rulesEmpty": {
-        "message": "Még nincsenek webhelyszabályok."
-    },
-    "msgInvalidDomain": {
-        "message": "Adjon meg érvényes domaint, pl. example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "Érvénytelen fájl. Soronként egy szabály (example.com hide), domainek JSON-tömbje vagy beállítás-biztonsági mentés szükséges."
-    },
-    "ruleNotice": {
-        "message": "Webhelyszabály: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "$LINE$. sor: így írja: example.com = 1 vagy example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "$LINE$. sor: ez a webhely már szerepel a listában",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "Ez a webhely"
-    },
-    "ruleDefault": {
-        "message": "Alapértelmezett"
     },
     "allSitesLabel": {
         "message": "Minden webhely"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Görgetősávok láthatók"
-    },
-    "powerHintHidden": {
-        "message": "Kattints a megjelenítéshez itt"
-    },
-    "powerHintShown": {
-        "message": "Kattints az elrejtéshez itt"
     }
 }

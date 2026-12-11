@@ -3,415 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hide Scrollbar - Dashboard</title>
-    <meta name="description" content="Hide Scrollbar settings: the default, site rules, backup and report." />
+    <title>Hide Scrollbar - Site rules</title>
+    <meta name="description" content="Hide Scrollbar site rules: where scrollbars are hidden or shown." />
     <link rel="stylesheet" href="assets/styles/tokens.css" />
     <link rel="stylesheet" href="assets/styles/options.css" />
     <script src="shared/boot.js"></script>
   </head>
 
   <body>
-    <div class="page">
-      <!-- Header -->
-      <header class="page-header">
-        <div class="brand">
-          <img src="assets/icons/icon48.png" alt="Hide Scrollbar" class="logo" />
-          <span class="brand-name" data-i18n="extName">Hide Scrollbar</span>
-          <span class="crumb-sep" aria-hidden="true">/</span>
-          <h1 class="page-title" data-i18n="settings">Dashboard</h1>
+    <!-- Site rules as text, one site per line: "example.com = 1" hides its scrollbars, "= 0" shows them -->
+    <main id="rules" class="page">
+      <div class="panel-head">
+        <h1 class="panel-title" data-i18n="tabRules">Site rules</h1>
+        <span id="saveIndicator" class="save-indicator" role="status"></span>
+        <div class="head-actions">
+          <button id="revertBtn" type="button" class="btn btn-secondary" data-i18n="btnRevert" disabled>Revert</button>
+          <button id="applyBtn" type="button" class="btn btn-primary" data-i18n="btnApply" disabled>Apply</button>
         </div>
-        <nav class="header-links">
-          <a
-            href="https://buymeacoffee.com/n3d06"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="link-btn"
-            title="Buy me a coffee"
-            data-i18n-title="buyMeACoffee"
-          >
-            <svg
-              aria-hidden="true"
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
-              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
-              <line x1="6" y1="2" x2="6" y2="4" />
-              <line x1="10" y1="2" x2="10" y2="4" />
-              <line x1="14" y1="2" x2="14" y2="4" />
-            </svg>
-            <span data-i18n="buyMeACoffee">Buy me a coffee</span>
-          </a>
-          <a
-            href="https://github.com/n3d06/hide-scrollbar"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="link-btn"
-            title="GitHub Repository"
-            data-i18n-title="githubRepoTitle"
-          >
-            <svg
-              aria-hidden="true"
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
-              ></path>
-            </svg>
-            <span>GitHub</span>
-          </a>
-        </nav>
-        <span class="version" id="extVersion">v2.2</span>
-      </header>
+      </div>
 
-      <main class="content">
-        <!-- General -->
-        <section id="general" class="panel">
-          <h2 class="panel-title" data-i18n="generalSettingsGroup">General Settings</h2>
+      <p class="legend">
+        <span><code>1</code> = <span data-i18n="toggleHide">Hide</span></span>
+        <span><code>0</code> = <span data-i18n="toggleShow">Show</span></span>
+      </p>
 
-          <div class="rows">
-            <label class="row" for="settingHideScrollbar">
-              <div class="row-text">
-                <div class="row-name" data-i18n="enableHideScrollbar">Hide scrollbars by default</div>
-                <div class="row-hint" data-i18n="enableHideScrollbarDesc">Applies to sites without a site rule.</div>
-              </div>
-              <input type="checkbox" id="settingHideScrollbar" class="toggle" role="switch" />
-            </label>
-
-            <div class="row">
-              <div class="row-text">
-                <div class="row-name" data-i18n="themeTitle">Theme</div>
-                <div class="row-hint" data-i18n="themeDesc">
-                  Choose appearance theme: System default, Light, or Dark.
-                </div>
-              </div>
-              <select id="settingTheme" class="select-input">
-                <option value="system" data-i18n="themeSystem">System default</option>
-                <option value="light" data-i18n="themeLight">Light</option>
-                <option value="dark" data-i18n="themeDark">Dark</option>
-              </select>
-            </div>
-
-            <div class="row">
-              <div class="row-text">
-                <div class="row-name" data-i18n="shortcutsGroup">Keyboard Shortcuts</div>
-                <div class="row-hint" data-i18n="shortcutsDesc">
-                  Quickly trigger ScrollHide features using configurable keyboard shortcuts.
-                </div>
-              </div>
-              <button id="btnConfigureShortcuts" class="btn btn-secondary">
-                <svg
-                  aria-hidden="true"
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
-                  <line x1="6" y1="8" x2="6" y2="8"></line>
-                  <line x1="10" y1="8" x2="10" y2="8"></line>
-                  <line x1="14" y1="8" x2="14" y2="8"></line>
-                  <line x1="18" y1="8" x2="18" y2="8"></line>
-                  <line x1="6" y1="12" x2="6" y2="12"></line>
-                  <line x1="10" y1="12" x2="10" y2="12"></line>
-                  <line x1="14" y1="12" x2="14" y2="12"></line>
-                  <line x1="18" y1="12" x2="18" y2="12"></line>
-                  <line x1="7" y1="16" x2="17" y2="16"></line>
-                </svg>
-                <span data-i18n="btnConfigureShortcuts">Configure</span>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- Site rules -->
-        <section id="rules" class="panel">
-          <div class="panel-head">
-            <h2 class="panel-title" data-i18n="tabRules">Site rules</h2>
-            <span id="saveIndicator" class="save-indicator" role="status"></span>
-          </div>
-          <p class="panel-desc" data-i18n="rulesDesc">
-            Hide or show scrollbars on specific sites. Other sites follow the default in General Settings. The most
-            specific rule wins.
-          </p>
-
-          <div class="editor">
-            <div class="editor-head">
-              <span class="editor-count">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="2" y1="12" x2="22" y2="12"></line>
-                  <path
-                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
-                  ></path>
-                </svg>
-                <span id="rulesCount">0</span>
-              </span>
-              <div class="editor-actions">
-                <button id="btnImportRules" class="btn btn-ghost btn-sm">
-                  <svg
-                    aria-hidden="true"
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                    <polyline points="7 10 12 15 17 10"></polyline>
-                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                  </svg>
-                  <span data-i18n="btnImportAppend">Import and append</span>
-                </button>
-                <input type="file" id="rulesFileInput" accept=".txt,.json" hidden />
-                <button id="btnExportRules" class="btn btn-ghost btn-sm">
-                  <svg
-                    aria-hidden="true"
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                    <polyline points="17 8 12 3 7 8"></polyline>
-                    <line x1="12" y1="3" x2="12" y2="15"></line>
-                  </svg>
-                  <span data-i18n="btnExport">Export</span>
-                </button>
-              </div>
-            </div>
-
-            <form id="ruleForm" class="rule-form">
-              <input
-                id="ruleDomain"
-                class="text-input"
-                type="text"
-                spellcheck="false"
-                autocomplete="off"
-                autocapitalize="off"
-                aria-label="Domain"
-                data-i18n="ruleDomainPlaceholder"
-                data-i18n-aria-label="ruleDomainPlaceholder"
-                placeholder="example.com or *.example.com"
-              />
-              <select id="ruleValue" class="select-input rule-select" aria-label="Hide or show">
-                <option value="hide" data-i18n="toggleHide">Hide</option>
-                <option value="show" data-i18n="toggleShow">Show</option>
-              </select>
-              <button
-                type="submit"
-                class="btn btn-primary btn-sm btn-add"
-                title="Add"
-                aria-label="Add"
-                data-i18n-title="btnAddRule"
-                data-i18n-aria-label="btnAddRule"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  aria-hidden="true"
-                >
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                </svg>
-              </button>
-            </form>
-
-            <ul id="ruleList" class="rule-list"></ul>
-            <p id="rulesEmpty" class="rules-empty" data-i18n="rulesEmpty">No site rules yet.</p>
-          </div>
-        </section>
-
-        <!-- Backup -->
-        <section id="backup" class="panel panel-ink">
-          <h2 class="panel-title" data-i18n="backupGroup">Backup and Restore</h2>
-          <p class="panel-desc" data-i18n="backupDesc">
-            Export or import your ScrollHide configuration and site rules.
-          </p>
-          <div class="btn-group">
-            <button id="btnExportSettings" class="btn btn-secondary">
-              <svg
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="17 8 12 3 7 8"></polyline>
-                <line x1="12" y1="3" x2="12" y2="15"></line>
-              </svg>
-              <span data-i18n="backupExport">Backup to file</span>
-            </button>
-            <button id="btnImportSettings" class="btn btn-secondary">
-              <svg
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span data-i18n="backupImport">Restore from file</span>
-            </button>
-            <input type="file" id="settingsFileInput" accept=".json" hidden />
-            <button id="btnResetDefaults" class="btn btn-danger">
-              <svg
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <polyline points="1 4 1 10 7 10"></polyline>
-                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
-              </svg>
-              <span data-i18n="backupReset">Reset to defaults</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- Report -->
-        <section id="report" class="panel panel-ink">
-          <h2 class="panel-title" data-i18n="tabReport">Report</h2>
-          <p class="panel-desc" data-i18n="reportDesc">
-            Found a website where scrollbars are still visible, or encountered a bug? Submit a report so we can add
-            support and improve compatibility!
-          </p>
-          <div class="btn-group">
-            <a
-              href="https://github.com/n3d06/hide-scrollbar/issues/new"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary"
-            >
-              <svg
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
-                <line x1="4" y1="22" x2="4" y2="15"></line>
-              </svg>
-              <span data-i18n="tabReport">Report</span>
-            </a>
-            <button id="btnCopyReportInfo" class="btn btn-secondary">
-              <svg
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span id="copyReportInfoText" data-i18n="btnCopySystemInfo">Copy System Info</span>
-            </button>
-            <button
-              id="btnRateExtension"
-              class="btn btn-secondary"
-              title="Rate on Web Store"
-              data-i18n-title="rateExtensionTitle"
-            >
-              <svg
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <polygon
-                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                ></polygon>
-              </svg>
-              <span data-i18n="btnRateExtension">Rate extension</span>
-            </button>
-          </div>
-        </section>
-      </main>
-    </div>
+      <!-- Code reads left to right, line numbers on the left, whatever the page language -->
+      <div class="code-editor" dir="ltr">
+        <div id="gutter" class="gutter" aria-hidden="true"></div>
+        <textarea
+          id="rulesText"
+          class="code"
+          wrap="off"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          placeholder="youtube.com = 1&#10;github.com = 0"
+          aria-label="Site rules"
+          data-i18n-aria-label="tabRules"
+          aria-describedby="rulesError"
+        ></textarea>
+      </div>
+      <p id="rulesError" class="rules-error" role="alert" hidden></p>
+    </main>
 
     <script src="shared/i18n.js"></script>
     <script src="shared/dom.js"></script>

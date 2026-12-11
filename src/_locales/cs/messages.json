@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Neplatná stránka"
     },
-    "reloadTab": {
-        "message": "Znovu načíst stránku"
-    },
-    "settings": {
-        "message": "Ovládací panel"
-    },
-    "themeTitle": {
-        "message": "Motiv"
-    },
-    "themeDesc": {
-        "message": "Vyberte vzhled: výchozí systémový, světlý nebo tmavý"
-    },
-    "themeSystem": {
-        "message": "Výchozí systémový"
-    },
-    "themeLight": {
-        "message": "Světlý"
-    },
-    "themeDark": {
-        "message": "Tmavý"
-    },
-    "tabReport": {
-        "message": "Nahlásit"
-    },
-    "generalSettingsGroup": {
-        "message": "Obecné nastavení"
-    },
-    "enableHideScrollbar": {
-        "message": "Ve výchozím stavu skrývat posuvníky"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "Platí pro weby bez vlastního pravidla."
-    },
-    "backupGroup": {
-        "message": "Záloha a obnovení"
-    },
-    "backupDesc": {
-        "message": "Exportujte nebo importujte konfiguraci ScrollHide a pravidla webů."
-    },
-    "backupExport": {
-        "message": "Zálohovat do souboru"
-    },
-    "backupImport": {
-        "message": "Obnovit ze souboru"
-    },
-    "backupReset": {
-        "message": "Obnovit výchozí nastavení"
-    },
-    "btnImportAppend": {
-        "message": "Importovat a připojit"
-    },
-    "btnExport": {
-        "message": "Exportovat"
-    },
-    "reportDesc": {
-        "message": "Našli jste web, kde jsou posuvníky stále vidět, nebo jste narazili na chybu? Odešlete hlášení, abychom mohli přidat podporu a zlepšit kompatibilitu!"
-    },
-    "btnCopySystemInfo": {
-        "message": "Kopírovat systémové informace"
-    },
-    "shortcutsGroup": {
-        "message": "Klávesové zkratky"
-    },
-    "shortcutsDesc": {
-        "message": "Rychle spouštějte funkce ScrollHide pomocí konfigurovatelných klávesových zkratek."
-    },
-    "btnConfigureShortcuts": {
-        "message": "Konfigurovat"
-    },
-    "buyMeACoffee": {
-        "message": "Koupit kávu"
-    },
     "toggleHide": {
         "message": "Skrýt"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Změny uloženy"
     },
-    "msgInvalidConfig": {
-        "message": "Neplatný konfigurační soubor."
-    },
-    "msgSettingsRestored": {
-        "message": "Nastavení bylo úspěšně obnoveno!"
-    },
-    "msgBackupParseFailed": {
-        "message": "Nepodařilo se zpracovat záložní soubor JSON."
-    },
-    "msgConfirmReset": {
-        "message": "Opravdu chcete obnovit všechna nastavení a pravidla webů na výchozí hodnoty?"
-    },
-    "msgNoValidDomains": {
-        "message": "V souboru nebyly nalezeny žádné platné domény."
-    },
-    "msgImportedDomains": {
-        "message": "Importováno domén: $COUNT$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Zkopírováno!"
-    },
-    "btnRateExtension": {
-        "message": "Ohodnotit rozšíření"
-    },
-    "rateExtensionTitle": {
-        "message": "Ohodnotit v obchodě"
-    },
-    "githubRepoTitle": {
-        "message": "Repozitář GitHub"
-    },
     "toggleScrollbarTitle": {
         "message": "Přepnout skrývání posuvníku"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Pravidla webů"
     },
-    "rulesDesc": {
-        "message": "Skrýt nebo zobrazit posuvníky na konkrétních webech. Ostatní weby se řídí výchozím nastavením v části „Obecné nastavení“. Platí nejkonkrétnější pravidlo."
+    "btnApply": {
+        "message": "Použít"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com nebo *.example.com"
+    "btnRevert": {
+        "message": "Vrátit"
     },
-    "btnAddRule": {
-        "message": "Přidat"
-    },
-    "btnRemoveRule": {
-        "message": "Odebrat pravidlo"
-    },
-    "rulesEmpty": {
-        "message": "Zatím žádná pravidla webů."
-    },
-    "msgInvalidDomain": {
-        "message": "Zadejte platnou doménu, např. example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "Neplatný soubor. Očekává se jedno pravidlo na řádek (example.com hide), pole domén ve formátu JSON nebo záloha nastavení."
-    },
-    "ruleNotice": {
-        "message": "Pravidlo webu: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "Řádek $LINE$: zapište jako example.com = 1 nebo example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "Řádek $LINE$: tento web už je v seznamu",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "Tento web"
-    },
-    "ruleDefault": {
-        "message": "Výchozí"
     },
     "allSitesLabel": {
         "message": "Všechny weby"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Posuvníky zobrazeny"
-    },
-    "powerHintHidden": {
-        "message": "Kliknutím je zde zobrazíte"
-    },
-    "powerHintShown": {
-        "message": "Kliknutím je zde skryjete"
     }
 }

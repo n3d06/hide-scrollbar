@@ -1,16 +1,11 @@
 (() => {
-  /** @type {Theme[]} */
-  const THEMES = ['system', 'light', 'dark'];
-
   /** @type {SyncState} */
   const DEFAULT_SYNC_STATE = {
     scrollbarHidden: true, // default for sites without a rule
     rules: {},
-    theme: 'system',
   };
 
   const ScrollHideConstants = {
-    BACKUP_FILENAME: 'scrollhide-backup.json',
     CSS_FILE: 'assets/styles/hide-scrollbar.css',
     // Custom property set by CSS_FILE; present in a frame once the stylesheet is applied
     CSS_MARKER: '--scrollhide-css',
@@ -64,7 +59,6 @@
     ],
     // host + path prefix, for stores that live under a shared domain
     RESTRICTED_PATHS: ['chrome.google.com/webstore', 'microsoftedge.microsoft.com/addons'],
-    THEMES,
     OFF_ATTR: 'data-scrollhide-off',
     SCRIPT_ID: 'scrollhide-css',
     STYLE_ID: 'hide-scrollbar-style', // legacy <style> id (before 2.2), removed on update

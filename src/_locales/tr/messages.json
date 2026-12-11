@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Geçersiz sayfa"
     },
-    "reloadTab": {
-        "message": "Sayfayı yenile"
-    },
-    "settings": {
-        "message": "Kontrol paneli"
-    },
-    "themeTitle": {
-        "message": "Tema"
-    },
-    "themeDesc": {
-        "message": "Görünümü seçin: sistem varsayılanı, açık veya koyu"
-    },
-    "themeSystem": {
-        "message": "Sistem varsayılanı"
-    },
-    "themeLight": {
-        "message": "Açık"
-    },
-    "themeDark": {
-        "message": "Koyu"
-    },
-    "tabReport": {
-        "message": "Bildir"
-    },
-    "generalSettingsGroup": {
-        "message": "Genel ayarlar"
-    },
-    "enableHideScrollbar": {
-        "message": "Kaydırma çubuklarını varsayılan olarak gizle"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "Kuralı olmayan siteler için geçerlidir."
-    },
-    "backupGroup": {
-        "message": "Yedekle ve geri yükle"
-    },
-    "backupDesc": {
-        "message": "ScrollHide yapılandırmanızı ve site kurallarınızı dışa veya içe aktarın."
-    },
-    "backupExport": {
-        "message": "Dosyaya yedekle"
-    },
-    "backupImport": {
-        "message": "Dosyadan geri yükle"
-    },
-    "backupReset": {
-        "message": "Varsayılanlara sıfırla"
-    },
-    "btnImportAppend": {
-        "message": "İçe aktar ve ekle"
-    },
-    "btnExport": {
-        "message": "Dışa aktar"
-    },
-    "reportDesc": {
-        "message": "Kaydırma çubuklarının hâlâ göründüğü bir site mi buldunuz ya da bir hatayla mı karşılaştınız? Destek ekleyip uyumluluğu iyileştirebilmemiz için bir bildirim gönderin!"
-    },
-    "btnCopySystemInfo": {
-        "message": "Sistem bilgilerini kopyala"
-    },
-    "shortcutsGroup": {
-        "message": "Klavye kısayolları"
-    },
-    "shortcutsDesc": {
-        "message": "Yapılandırılabilir klavye kısayollarıyla ScrollHide özelliklerini hızla başlatın."
-    },
-    "btnConfigureShortcuts": {
-        "message": "Yapılandır"
-    },
-    "buyMeACoffee": {
-        "message": "Bir kahve ısmarla"
-    },
     "toggleHide": {
         "message": "Gizle"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Değişiklikler kaydedildi"
     },
-    "msgInvalidConfig": {
-        "message": "Geçersiz yapılandırma dosyası."
-    },
-    "msgSettingsRestored": {
-        "message": "Ayarlar başarıyla geri yüklendi!"
-    },
-    "msgBackupParseFailed": {
-        "message": "Yedek JSON dosyası ayrıştırılamadı."
-    },
-    "msgConfirmReset": {
-        "message": "Tüm ayarları ve site kurallarını varsayılana sıfırlamak istediğinizden emin misiniz?"
-    },
-    "msgNoValidDomains": {
-        "message": "Dosyada geçerli alan adı girdisi bulunamadı."
-    },
-    "msgImportedDomains": {
-        "message": "$COUNT$ alan adı içe aktarıldı",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Kopyalandı!"
-    },
-    "btnRateExtension": {
-        "message": "Uzantıyı değerlendir"
-    },
-    "rateExtensionTitle": {
-        "message": "Mağazada değerlendir"
-    },
-    "githubRepoTitle": {
-        "message": "GitHub deposu"
-    },
     "toggleScrollbarTitle": {
         "message": "Kaydırma çubuğunu gizlemeyi aç/kapat"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Site kuralları"
     },
-    "rulesDesc": {
-        "message": "Belirli sitelerde kaydırma çubuklarını gizleyin veya gösterin. Diğer siteler \"Genel ayarlar\" bölümündeki varsayılanı izler. En belirgin kural geçerlidir."
+    "btnApply": {
+        "message": "Uygula"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com veya *.example.com"
+    "btnRevert": {
+        "message": "Geri al"
     },
-    "btnAddRule": {
-        "message": "Ekle"
-    },
-    "btnRemoveRule": {
-        "message": "Kuralı kaldır"
-    },
-    "rulesEmpty": {
-        "message": "Henüz site kuralı yok."
-    },
-    "msgInvalidDomain": {
-        "message": "Geçerli bir alan adı girin, ör. example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "Geçersiz dosya. Satır başına bir kural (example.com hide), alan adlarından oluşan bir JSON dizisi veya ayar yedeği bekleniyordu."
-    },
-    "ruleNotice": {
-        "message": "Site kuralı: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "Satır $LINE$: example.com = 1 veya example.com = 0 biçiminde yazın",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "Satır $LINE$: bu site zaten listede",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "Bu site"
-    },
-    "ruleDefault": {
-        "message": "Varsayılan"
     },
     "allSitesLabel": {
         "message": "Tüm siteler"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Kaydırma çubukları görünür"
-    },
-    "powerHintHidden": {
-        "message": "Burada göstermek için tıklayın"
-    },
-    "powerHintShown": {
-        "message": "Burada gizlemek için tıklayın"
     }
 }

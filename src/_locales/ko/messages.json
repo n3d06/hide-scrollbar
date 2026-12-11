@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "유효하지 않은 페이지"
     },
-    "reloadTab": {
-        "message": "페이지 새로고침"
-    },
-    "settings": {
-        "message": "대시보드"
-    },
-    "themeTitle": {
-        "message": "테마"
-    },
-    "themeDesc": {
-        "message": "외관 테마 선택: 시스템 기본값, 라이트 모드 또는 다크 모드"
-    },
-    "themeSystem": {
-        "message": "시스템 기본값"
-    },
-    "themeLight": {
-        "message": "라이트 모드"
-    },
-    "themeDark": {
-        "message": "다크 모드"
-    },
-    "tabReport": {
-        "message": "문제 보고"
-    },
-    "generalSettingsGroup": {
-        "message": "일반 설정"
-    },
-    "enableHideScrollbar": {
-        "message": "기본적으로 스크롤바 숨기기"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "규칙이 없는 사이트에 적용됩니다."
-    },
-    "backupGroup": {
-        "message": "백업 및 복원"
-    },
-    "backupDesc": {
-        "message": "ScrollHide 설정과 사이트 규칙을 내보내거나 가져옵니다."
-    },
-    "backupExport": {
-        "message": "파일로 백업"
-    },
-    "backupImport": {
-        "message": "파일에서 복원"
-    },
-    "backupReset": {
-        "message": "기본값으로 초기화"
-    },
-    "btnImportAppend": {
-        "message": "가져와서 추가"
-    },
-    "btnExport": {
-        "message": "내보내기"
-    },
-    "reportDesc": {
-        "message": "스크롤바가 남아있는 웹사이트나 버그를 발견하셨나요? 호환성 개선을 위해 보고서를 보내주세요!"
-    },
-    "btnCopySystemInfo": {
-        "message": "시스템 정보 복사"
-    },
-    "shortcutsGroup": {
-        "message": "키보드 단축키"
-    },
-    "shortcutsDesc": {
-        "message": "설정 가능한 키보드 단축키로 ScrollHide 기능을 빠르게 실행하세요."
-    },
-    "btnConfigureShortcuts": {
-        "message": "설정"
-    },
-    "buyMeACoffee": {
-        "message": "커피 한 잔 사주기"
-    },
     "toggleHide": {
         "message": "숨기기"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "변경 사항이 저장되었습니다"
     },
-    "msgInvalidConfig": {
-        "message": "잘못된 설정 파일입니다."
-    },
-    "msgSettingsRestored": {
-        "message": "설정을 복원했습니다!"
-    },
-    "msgBackupParseFailed": {
-        "message": "백업 JSON 파일을 분석하지 못했습니다."
-    },
-    "msgConfirmReset": {
-        "message": "모든 설정과 사이트 규칙을 기본값으로 재설정하시겠습니까?"
-    },
-    "msgNoValidDomains": {
-        "message": "파일에서 유효한 도메인 항목을 찾지 못했습니다."
-    },
-    "msgImportedDomains": {
-        "message": "도메인 $COUNT$개를 가져왔습니다",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "복사됨!"
-    },
-    "btnRateExtension": {
-        "message": "확장 프로그램 평가"
-    },
-    "rateExtensionTitle": {
-        "message": "스토어에서 평가"
-    },
-    "githubRepoTitle": {
-        "message": "GitHub 저장소"
-    },
     "toggleScrollbarTitle": {
         "message": "스크롤바 숨기기 전환"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "사이트 규칙"
     },
-    "rulesDesc": {
-        "message": "특정 사이트에서 스크롤바를 숨기거나 표시합니다. 다른 사이트는 '일반 설정'의 기본값을 따릅니다. 가장 구체적인 규칙이 적용됩니다."
+    "btnApply": {
+        "message": "적용"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com 또는 *.example.com"
+    "btnRevert": {
+        "message": "되돌리기"
     },
-    "btnAddRule": {
-        "message": "추가"
-    },
-    "btnRemoveRule": {
-        "message": "규칙 삭제"
-    },
-    "rulesEmpty": {
-        "message": "아직 사이트 규칙이 없습니다."
-    },
-    "msgInvalidDomain": {
-        "message": "올바른 도메인을 입력하세요(예: example.com)"
-    },
-    "msgInvalidRulesFile": {
-        "message": "잘못된 파일입니다. 한 줄에 규칙 하나(example.com hide), 도메인 JSON 배열 또는 설정 백업이 필요합니다."
-    },
-    "ruleNotice": {
-        "message": "사이트 규칙: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "$LINE$번째 줄: example.com = 1 또는 example.com = 0 형식으로 쓰세요",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "$LINE$번째 줄: 이미 목록에 있는 사이트입니다",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "이 사이트"
-    },
-    "ruleDefault": {
-        "message": "기본값"
     },
     "allSitesLabel": {
         "message": "모든 사이트"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "스크롤바 표시"
-    },
-    "powerHintHidden": {
-        "message": "클릭하면 이 사이트에서 표시"
-    },
-    "powerHintShown": {
-        "message": "클릭하면 이 사이트에서 숨김"
     }
 }

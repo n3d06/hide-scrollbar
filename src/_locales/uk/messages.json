@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Недійсна сторінка"
     },
-    "reloadTab": {
-        "message": "Перезавантажити сторінку"
-    },
-    "settings": {
-        "message": "Панель керування"
-    },
-    "themeTitle": {
-        "message": "Тема"
-    },
-    "themeDesc": {
-        "message": "Виберіть вигляд: системний за замовчуванням, світлий або темний"
-    },
-    "themeSystem": {
-        "message": "Системний за замовчуванням"
-    },
-    "themeLight": {
-        "message": "Світла"
-    },
-    "themeDark": {
-        "message": "Темна"
-    },
-    "tabReport": {
-        "message": "Повідомити"
-    },
-    "generalSettingsGroup": {
-        "message": "Загальні налаштування"
-    },
-    "enableHideScrollbar": {
-        "message": "Приховувати смуги прокручування за замовчуванням"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "Діє для сайтів без власного правила."
-    },
-    "backupGroup": {
-        "message": "Резервне копіювання та відновлення"
-    },
-    "backupDesc": {
-        "message": "Експорт або імпорт конфігурації ScrollHide і правил для сайтів."
-    },
-    "backupExport": {
-        "message": "Зберегти в файл"
-    },
-    "backupImport": {
-        "message": "Відновити з файлу"
-    },
-    "backupReset": {
-        "message": "Скинути до стандартних"
-    },
-    "btnImportAppend": {
-        "message": "Імпортувати та додати"
-    },
-    "btnExport": {
-        "message": "Експортувати"
-    },
-    "reportDesc": {
-        "message": "Знайшли сайт, де смуги прокручування досі видно, або натрапили на помилку? Надішліть звіт, щоб ми додали підтримку та покращили сумісність!"
-    },
-    "btnCopySystemInfo": {
-        "message": "Копіювати відомості про систему"
-    },
-    "shortcutsGroup": {
-        "message": "Клавіатурні скорочення"
-    },
-    "shortcutsDesc": {
-        "message": "Швидко запускайте функції ScrollHide за допомогою настроюваних клавіатурних скорочень."
-    },
-    "btnConfigureShortcuts": {
-        "message": "Налаштувати"
-    },
-    "buyMeACoffee": {
-        "message": "Пригостити кавою"
-    },
     "toggleHide": {
         "message": "Сховати"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Зміни збережено"
     },
-    "msgInvalidConfig": {
-        "message": "Недійсний файл конфігурації."
-    },
-    "msgSettingsRestored": {
-        "message": "Налаштування успішно відновлено!"
-    },
-    "msgBackupParseFailed": {
-        "message": "Не вдалося обробити JSON-файл резервної копії."
-    },
-    "msgConfirmReset": {
-        "message": "Ви впевнені, що хочете скинути всі налаштування й правила для сайтів?"
-    },
-    "msgNoValidDomains": {
-        "message": "У файлі не знайдено дійсних доменів."
-    },
-    "msgImportedDomains": {
-        "message": "Імпортовано доменів: $COUNT$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Скопійовано!"
-    },
-    "btnRateExtension": {
-        "message": "Оцінити розширення"
-    },
-    "rateExtensionTitle": {
-        "message": "Оцінити в магазині"
-    },
-    "githubRepoTitle": {
-        "message": "Репозиторій GitHub"
-    },
     "toggleScrollbarTitle": {
         "message": "Перемкнути приховування смуги прокручування"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Правила для сайтів"
     },
-    "rulesDesc": {
-        "message": "Приховуйте або показуйте смуги прокручування на окремих сайтах. Інші сайти дотримуються типового значення в розділі «Загальні налаштування». Діє найточніше правило."
+    "btnApply": {
+        "message": "Застосувати"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com або *.example.com"
+    "btnRevert": {
+        "message": "Скасувати"
     },
-    "btnAddRule": {
-        "message": "Додати"
-    },
-    "btnRemoveRule": {
-        "message": "Видалити правило"
-    },
-    "rulesEmpty": {
-        "message": "Правил для сайтів ще немає."
-    },
-    "msgInvalidDomain": {
-        "message": "Введіть коректний домен, наприклад example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "Неправильний файл. Очікується одне правило на рядок (example.com hide), JSON-масив доменів або резервна копія налаштувань."
-    },
-    "ruleNotice": {
-        "message": "Правило сайту: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "Рядок $LINE$: пишіть як example.com = 1 або example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "Рядок $LINE$: цей сайт уже є в списку",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "Цей сайт"
-    },
-    "ruleDefault": {
-        "message": "За замовчуванням"
     },
     "allSitesLabel": {
         "message": "Усі сайти"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Смуги прокрутки видно"
-    },
-    "powerHintHidden": {
-        "message": "Натисніть, щоб показати їх тут"
-    },
-    "powerHintShown": {
-        "message": "Натисніть, щоб приховати їх тут"
     }
 }

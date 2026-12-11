@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Page non valide"
     },
-    "reloadTab": {
-        "message": "Recharger la page"
-    },
-    "settings": {
-        "message": "Tableau de bord"
-    },
-    "themeTitle": {
-        "message": "Thème"
-    },
-    "themeDesc": {
-        "message": "Choisissez le thème : Par défaut du système, Clair ou Sombre"
-    },
-    "themeSystem": {
-        "message": "Par défaut du système"
-    },
-    "themeLight": {
-        "message": "Clair"
-    },
-    "themeDark": {
-        "message": "Sombre"
-    },
-    "tabReport": {
-        "message": "Signaler"
-    },
-    "generalSettingsGroup": {
-        "message": "Paramètres généraux"
-    },
-    "enableHideScrollbar": {
-        "message": "Masquer les barres de défilement par défaut"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "S’applique aux sites sans règle."
-    },
-    "backupGroup": {
-        "message": "Sauvegarde et restauration"
-    },
-    "backupDesc": {
-        "message": "Exportez ou importez votre configuration ScrollHide et vos règles par site."
-    },
-    "backupExport": {
-        "message": "Sauvegarder dans un fichier"
-    },
-    "backupImport": {
-        "message": "Restaurar à partir d'un fichier"
-    },
-    "backupReset": {
-        "message": "Rétablir les paramètres par défaut"
-    },
-    "btnImportAppend": {
-        "message": "Importer et ajouter"
-    },
-    "btnExport": {
-        "message": "Exporter"
-    },
-    "reportDesc": {
-        "message": "Vous avez trouvé un site web où les barres sont visibles ou rencontré un bug ? Envoyez un rapport pour nous aider à améliorer la compatibilité !"
-    },
-    "btnCopySystemInfo": {
-        "message": "Copier les infos système"
-    },
-    "shortcutsGroup": {
-        "message": "Raccourcis clavier"
-    },
-    "shortcutsDesc": {
-        "message": "Lancez rapidement les fonctions de ScrollHide grâce à des raccourcis clavier configurables."
-    },
-    "btnConfigureShortcuts": {
-        "message": "Configurer"
-    },
-    "buyMeACoffee": {
-        "message": "M'offrir un café"
-    },
     "toggleHide": {
         "message": "Masquer"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Modifications enregistrées"
     },
-    "msgInvalidConfig": {
-        "message": "Fichier de configuration non valide."
-    },
-    "msgSettingsRestored": {
-        "message": "Paramètres restaurés avec succès !"
-    },
-    "msgBackupParseFailed": {
-        "message": "Impossible d'analyser le fichier JSON de sauvegarde."
-    },
-    "msgConfirmReset": {
-        "message": "Voulez-vous vraiment réinitialiser tous les paramètres et règles par site ?"
-    },
-    "msgNoValidDomains": {
-        "message": "Aucune entrée de domaine valide trouvée dans le fichier."
-    },
-    "msgImportedDomains": {
-        "message": "$COUNT$ domaine(s) importé(s)",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Copié !"
-    },
-    "btnRateExtension": {
-        "message": "Noter l'extension"
-    },
-    "rateExtensionTitle": {
-        "message": "Noter dans la boutique"
-    },
-    "githubRepoTitle": {
-        "message": "Dépôt GitHub"
-    },
     "toggleScrollbarTitle": {
         "message": "Activer/désactiver le masquage de la barre de défilement"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Règles par site"
     },
-    "rulesDesc": {
-        "message": "Masquez ou affichez les barres de défilement sur des sites précis. Les autres sites suivent le réglage par défaut de « Paramètres généraux ». La règle la plus précise l’emporte."
+    "btnApply": {
+        "message": "Appliquer"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com ou *.example.com"
+    "btnRevert": {
+        "message": "Annuler"
     },
-    "btnAddRule": {
-        "message": "Ajouter"
-    },
-    "btnRemoveRule": {
-        "message": "Supprimer la règle"
-    },
-    "rulesEmpty": {
-        "message": "Aucune règle pour le moment."
-    },
-    "msgInvalidDomain": {
-        "message": "Saisissez un domaine valide, par exemple example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "Fichier non valide. Attendu : une règle par ligne (example.com hide), un tableau JSON de domaines ou une sauvegarde des paramètres."
-    },
-    "ruleNotice": {
-        "message": "Règle du site : $RULE$",
+    "msgRuleLineFormat": {
+        "message": "Ligne $LINE$ : écrivez example.com = 1 ou example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "Ligne $LINE$ : ce site est déjà dans la liste",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "Ce site"
-    },
-    "ruleDefault": {
-        "message": "Par défaut"
     },
     "allSitesLabel": {
         "message": "Tous les sites"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Barres de défilement visibles"
-    },
-    "powerHintHidden": {
-        "message": "Cliquez pour les afficher ici"
-    },
-    "powerHintShown": {
-        "message": "Cliquez pour les masquer ici"
     }
 }

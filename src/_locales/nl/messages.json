@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Ongeldige pagina"
     },
-    "reloadTab": {
-        "message": "Pagina vernieuwen"
-    },
-    "settings": {
-        "message": "Dashboard"
-    },
-    "themeTitle": {
-        "message": "Thema"
-    },
-    "themeDesc": {
-        "message": "Kies het uiterlijk: systeemstandaard, licht of donker"
-    },
-    "themeSystem": {
-        "message": "Systeemstandaard"
-    },
-    "themeLight": {
-        "message": "Licht"
-    },
-    "themeDark": {
-        "message": "Donker"
-    },
-    "tabReport": {
-        "message": "Melden"
-    },
-    "generalSettingsGroup": {
-        "message": "Algemene instellingen"
-    },
-    "enableHideScrollbar": {
-        "message": "Schuifbalken standaard verbergen"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "Geldt voor sites zonder eigen regel."
-    },
-    "backupGroup": {
-        "message": "Back-up en herstel"
-    },
-    "backupDesc": {
-        "message": "Exporteer of importeer je ScrollHide-configuratie en siteregels."
-    },
-    "backupExport": {
-        "message": "Back-up naar bestand"
-    },
-    "backupImport": {
-        "message": "Herstellen vanuit bestand"
-    },
-    "backupReset": {
-        "message": "Standaardinstellingen herstellen"
-    },
-    "btnImportAppend": {
-        "message": "Importeren en toevoegen"
-    },
-    "btnExport": {
-        "message": "Exporteren"
-    },
-    "reportDesc": {
-        "message": "Een website gevonden waar scrollbalken nog zichtbaar zijn, of een bug tegengekomen? Dien een melding in, zodat we ondersteuning kunnen toevoegen en de compatibiliteit verbeteren!"
-    },
-    "btnCopySystemInfo": {
-        "message": "Systeeminfo kopiëren"
-    },
-    "shortcutsGroup": {
-        "message": "Sneltoetsen"
-    },
-    "shortcutsDesc": {
-        "message": "Activeer ScrollHide-functies snel met configureerbare sneltoetsen."
-    },
-    "btnConfigureShortcuts": {
-        "message": "Configureren"
-    },
-    "buyMeACoffee": {
-        "message": "Koop een koffie voor mij"
-    },
     "toggleHide": {
         "message": "Verbergen"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Wijzigingen opgeslagen"
     },
-    "msgInvalidConfig": {
-        "message": "Ongeldig configuratiebestand."
-    },
-    "msgSettingsRestored": {
-        "message": "Instellingen succesvol hersteld!"
-    },
-    "msgBackupParseFailed": {
-        "message": "Kan het JSON-back-upbestand niet verwerken."
-    },
-    "msgConfirmReset": {
-        "message": "Weet je zeker dat je alle instellingen en siteregels wilt terugzetten naar de standaard?"
-    },
-    "msgNoValidDomains": {
-        "message": "Geen geldige domeinen gevonden in het bestand."
-    },
-    "msgImportedDomains": {
-        "message": "$COUNT$ domein(en) geïmporteerd",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Gekopieerd!"
-    },
-    "btnRateExtension": {
-        "message": "Extensie beoordelen"
-    },
-    "rateExtensionTitle": {
-        "message": "Beoordelen in de store"
-    },
-    "githubRepoTitle": {
-        "message": "GitHub-repository"
-    },
     "toggleScrollbarTitle": {
         "message": "Scrollbalk verbergen aan/uit"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Siteregels"
     },
-    "rulesDesc": {
-        "message": "Verberg of toon schuifbalken op specifieke sites. Andere sites volgen de standaard in ‘Algemene instellingen’. De meest specifieke regel geldt."
+    "btnApply": {
+        "message": "Toepassen"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com of *.example.com"
+    "btnRevert": {
+        "message": "Terugzetten"
     },
-    "btnAddRule": {
-        "message": "Toevoegen"
-    },
-    "btnRemoveRule": {
-        "message": "Regel verwijderen"
-    },
-    "rulesEmpty": {
-        "message": "Nog geen siteregels."
-    },
-    "msgInvalidDomain": {
-        "message": "Voer een geldig domein in, bijvoorbeeld example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "Ongeldig bestand. Verwacht: één regel per lijn (example.com hide), een JSON-array met domeinen of een back-up van de instellingen."
-    },
-    "ruleNotice": {
-        "message": "Siteregel: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "Regel $LINE$: schrijf het als example.com = 1 of example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "Regel $LINE$: deze site staat al in de lijst",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "Deze site"
-    },
-    "ruleDefault": {
-        "message": "Standaard"
     },
     "allSitesLabel": {
         "message": "Alle sites"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Schuifbalken zichtbaar"
-    },
-    "powerHintHidden": {
-        "message": "Klik om ze hier te tonen"
-    },
-    "powerHintShown": {
-        "message": "Klik om ze hier te verbergen"
     }
 }

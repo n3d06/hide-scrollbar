@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "ទំព័រមិនត្រឹមត្រូវ"
     },
-    "reloadTab": {
-        "message": "ផ្ទុកទំព័រឡើងវិញ"
-    },
-    "settings": {
-        "message": "ផ្ទាំងគ្រប់គ្រង"
-    },
-    "themeTitle": {
-        "message": "ស្បែក"
-    },
-    "themeDesc": {
-        "message": "ជ្រើសរើសរូបរាង៖ លំនាំដើមប្រព័ន្ធ ភ្លឺ ឬងងឹត"
-    },
-    "themeSystem": {
-        "message": "លំនាំដើមប្រព័ន្ធ"
-    },
-    "themeLight": {
-        "message": "ភ្លឺ"
-    },
-    "themeDark": {
-        "message": "ងងឹត"
-    },
-    "tabReport": {
-        "message": "រាយការណ៍"
-    },
-    "generalSettingsGroup": {
-        "message": "ការកំណត់ទូទៅ"
-    },
-    "enableHideScrollbar": {
-        "message": "លាក់របាររំកិលតាមលំនាំដើម"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "អនុវត្តចំពោះគេហទំព័រដែលគ្មានច្បាប់។"
-    },
-    "backupGroup": {
-        "message": "បម្រុងទុក និងស្ដារ"
-    },
-    "backupDesc": {
-        "message": "នាំចេញ ឬនាំចូលការកំណត់ ScrollHide និងច្បាប់គេហទំព័ររបស់អ្នក។"
-    },
-    "backupExport": {
-        "message": "បម្រុងទុកទៅឯកសារ"
-    },
-    "backupImport": {
-        "message": "ស្ដារពីឯកសារ"
-    },
-    "backupReset": {
-        "message": "កំណត់ឡើងវិញទៅលំនាំដើម"
-    },
-    "btnImportAppend": {
-        "message": "នាំចូល និងបន្ថែម"
-    },
-    "btnExport": {
-        "message": "នាំចេញ"
-    },
-    "reportDesc": {
-        "message": "រកឃើញគេហទំព័រដែលនៅតែឃើញរបារអូស ឬជួបបញ្ហា? សូមដាក់ជូនរបាយការណ៍ដើម្បីឱ្យយើងបន្ថែមការគាំទ្រ និងកែលម្អភាពឆបគ្នា!"
-    },
-    "btnCopySystemInfo": {
-        "message": "ចម្លងព័ត៌មានប្រព័ន្ធ"
-    },
-    "shortcutsGroup": {
-        "message": "ផ្លូវកាត់ក្ដារចុច"
-    },
-    "shortcutsDesc": {
-        "message": "ប្រើមុខងារ ScrollHide យ៉ាងរហ័សដោយប្រើផ្លូវកាត់ក្ដារចុចដែលអាចកំណត់បាន។"
-    },
-    "btnConfigureShortcuts": {
-        "message": "កំណត់រចនាសម្ព័ន្ធ"
-    },
-    "buyMeACoffee": {
-        "message": "ទិញកាហ្វេឱ្យខ្ញុំ"
-    },
     "toggleHide": {
         "message": "លាក់"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "បានរក្សាទុកការផ្លាស់ប្ដូរ"
     },
-    "msgInvalidConfig": {
-        "message": "ឯកសារកំណត់រចនាសម្ព័ន្ធមិនត្រឹមត្រូវ។"
-    },
-    "msgSettingsRestored": {
-        "message": "បានស្ដារការកំណត់ដោយជោគជ័យ!"
-    },
-    "msgBackupParseFailed": {
-        "message": "មិនអាចវិភាគឯកសារ JSON បម្រុងទុកបានទេ។"
-    },
-    "msgConfirmReset": {
-        "message": "តើអ្នកប្រាកដថាចង់កំណត់ការកំណត់ និងច្បាប់គេហទំព័រទាំងអស់ឡើងវិញទៅលំនាំដើមទេ?"
-    },
-    "msgNoValidDomains": {
-        "message": "រកមិនឃើញធាតុដែនត្រឹមត្រូវក្នុងឯកសារទេ។"
-    },
-    "msgImportedDomains": {
-        "message": "បាននាំចូលដែនចំនួន $COUNT$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "បានចម្លង!"
-    },
-    "btnRateExtension": {
-        "message": "វាយតម្លៃផ្នែកបន្ថែម"
-    },
-    "rateExtensionTitle": {
-        "message": "វាយតម្លៃនៅហាង"
-    },
-    "githubRepoTitle": {
-        "message": "ឃ្លាំង GitHub"
-    },
     "toggleScrollbarTitle": {
         "message": "បិទ/បើកការលាក់របារអូស"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "ច្បាប់គេហទំព័រ"
     },
-    "rulesDesc": {
-        "message": "លាក់ ឬបង្ហាញរបាររំកិលនៅលើគេហទំព័រជាក់លាក់។ គេហទំព័រផ្សេងទៀតធ្វើតាមលំនាំដើមក្នុង «ការកំណត់ទូទៅ»។ ច្បាប់ដែលជាក់លាក់បំផុតត្រូវបានអនុវត្ត។"
+    "btnApply": {
+        "message": "អនុវត្ត"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com ឬ *.example.com"
+    "btnRevert": {
+        "message": "ត្រឡប់វិញ"
     },
-    "btnAddRule": {
-        "message": "បន្ថែម"
-    },
-    "btnRemoveRule": {
-        "message": "លុបច្បាប់"
-    },
-    "rulesEmpty": {
-        "message": "មិនទាន់មានច្បាប់គេហទំព័រនៅឡើយទេ។"
-    },
-    "msgInvalidDomain": {
-        "message": "សូមបញ្ចូលដែនដែលត្រឹមត្រូវ ដូចជា example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "ឯកសារមិនត្រឹមត្រូវ។ ត្រូវការច្បាប់មួយក្នុងមួយបន្ទាត់ (example.com hide) អារេ JSON នៃដែន ឬឯកសារបម្រុងទុកការកំណត់។"
-    },
-    "ruleNotice": {
-        "message": "ច្បាប់គេហទំព័រ៖ $RULE$",
+    "msgRuleLineFormat": {
+        "message": "បន្ទាត់ $LINE$៖ សរសេរជា example.com = 1 ឬ example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "បន្ទាត់ $LINE$៖ គេហទំព័រនេះមានក្នុងបញ្ជីរួចហើយ",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "គេហទំព័រនេះ"
-    },
-    "ruleDefault": {
-        "message": "លំនាំដើម"
     },
     "allSitesLabel": {
         "message": "គេហទំព័រទាំងអស់"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "របាររំកិលកំពុងបង្ហាញ"
-    },
-    "powerHintHidden": {
-        "message": "ចុចដើម្បីបង្ហាញនៅទីនេះ"
-    },
-    "powerHintShown": {
-        "message": "ចុចដើម្បីលាក់នៅទីនេះ"
     }
 }

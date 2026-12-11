@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Invalid page"
     },
-    "reloadTab": {
-        "message": "Reload page"
-    },
-    "settings": {
-        "message": "Dashboard"
-    },
-    "themeTitle": {
-        "message": "Theme"
-    },
-    "themeDesc": {
-        "message": "Choose appearance theme: System default, Light, or Dark"
-    },
-    "themeSystem": {
-        "message": "System default"
-    },
-    "themeLight": {
-        "message": "Light"
-    },
-    "themeDark": {
-        "message": "Dark"
-    },
-    "tabReport": {
-        "message": "Report"
-    },
-    "generalSettingsGroup": {
-        "message": "General Settings"
-    },
-    "enableHideScrollbar": {
-        "message": "Hide scrollbars by default"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "Applies to sites without a site rule."
-    },
-    "backupGroup": {
-        "message": "Backup and Restore"
-    },
-    "backupDesc": {
-        "message": "Export or import your ScrollHide configuration and site rules."
-    },
-    "backupExport": {
-        "message": "Backup to file"
-    },
-    "backupImport": {
-        "message": "Restore from file"
-    },
-    "backupReset": {
-        "message": "Reset to defaults"
-    },
-    "btnImportAppend": {
-        "message": "Import and append"
-    },
-    "btnExport": {
-        "message": "Export"
-    },
-    "reportDesc": {
-        "message": "Found a website where scrollbars are still visible, or encountered a bug? Submit a report so we can add support and improve compatibility!"
-    },
-    "btnCopySystemInfo": {
-        "message": "Copy System Info"
-    },
-    "shortcutsGroup": {
-        "message": "Keyboard Shortcuts"
-    },
-    "shortcutsDesc": {
-        "message": "Quickly trigger ScrollHide features using configurable keyboard shortcuts."
-    },
-    "btnConfigureShortcuts": {
-        "message": "Configure"
-    },
-    "buyMeACoffee": {
-        "message": "Buy Me a Coffee"
-    },
     "toggleHide": {
         "message": "Hide"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Changes saved"
     },
-    "msgInvalidConfig": {
-        "message": "Invalid configuration file."
-    },
-    "msgSettingsRestored": {
-        "message": "Settings restored successfully!"
-    },
-    "msgBackupParseFailed": {
-        "message": "Failed to parse backup JSON file."
-    },
-    "msgConfirmReset": {
-        "message": "Are you sure you want to reset all settings and site rules to default?"
-    },
-    "msgNoValidDomains": {
-        "message": "No valid domain entries found in the file."
-    },
-    "msgImportedDomains": {
-        "message": "Imported $COUNT$ domain(s)",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Copied!"
-    },
-    "btnRateExtension": {
-        "message": "Rate extension"
-    },
-    "rateExtensionTitle": {
-        "message": "Rate on Web Store"
-    },
-    "githubRepoTitle": {
-        "message": "GitHub Repository"
-    },
     "toggleScrollbarTitle": {
         "message": "Toggle hiding scrollbar"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Site rules"
     },
-    "rulesDesc": {
-        "message": "Hide or show scrollbars on specific sites. Other sites follow the default in \"General Settings\". The most specific rule wins."
+    "btnApply": {
+        "message": "Apply"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com or *.example.com"
+    "btnRevert": {
+        "message": "Revert"
     },
-    "btnAddRule": {
-        "message": "Add"
-    },
-    "btnRemoveRule": {
-        "message": "Remove rule"
-    },
-    "rulesEmpty": {
-        "message": "No site rules yet."
-    },
-    "msgInvalidDomain": {
-        "message": "Enter a valid domain, such as example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "Invalid file. Expected one rule per line (example.com hide), a JSON array of domains, or a settings backup."
-    },
-    "ruleNotice": {
-        "message": "Site rule: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "Line $LINE$: write it as example.com = 1 or example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "Line $LINE$: this site is already listed",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "This site"
-    },
-    "ruleDefault": {
-        "message": "Default"
     },
     "allSitesLabel": {
         "message": "All sites"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Scrollbars shown"
-    },
-    "powerHintHidden": {
-        "message": "Click to show them here"
-    },
-    "powerHintShown": {
-        "message": "Click to hide them here"
     }
 }

@@ -1,414 +1,227 @@
+/* Site rules page: the rules as text in a small code editor (line numbers, bad lines
+   marked), after Material 3 Expressive: one centered column, large corners, tonal colour,
+   buttons that change shape when pressed. */
+
 html,
 body {
   min-height: 100vh;
   font-size: 13px;
-  line-height: 1.55;
-  /* clip, not hidden: keeps the sticky header working */
+  line-height: 1.5;
   overflow-x: clip;
 }
 
-.page-header {
-  position: sticky;
-  top: 0;
-  z-index: 2;
+body {
+  background: var(--canvas);
+}
+
+/* Springy, slightly overshooting motion for shapes; plain easing for color */
+.page {
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --tile-radius: 12px;
+  /* The page is as tall as the window and the editor takes what is left: it scrolls, not the page */
   display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 56px;
-  padding: 0 24px;
-  border-bottom: var(--bar) solid var(--ink);
-  background: var(--plate);
-  color: var(--on-plate);
-}
-
-.brand {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-.logo {
-  display: block;
-  width: 24px;
-  height: 24px;
-}
-
-.brand-name {
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-}
-
-.crumb-sep {
-  color: var(--on-plate-muted);
-}
-
-.page-title {
-  color: var(--on-plate-muted);
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.header-links {
-  display: flex;
-  gap: 4px;
-}
-
-.link-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 12px;
-  color: var(--on-plate);
-  font-size: 13px;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.link-btn:hover {
-  background: var(--plate-hover);
-}
-
-.link-btn:active {
-  background: var(--plate-rule);
-}
-
-.version {
-  padding: 0 8px;
-  border: var(--bar) solid var(--on-plate);
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 24px;
-}
-
-.content {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-  max-width: 1200px;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 688px;
   margin-inline: auto;
-  padding: 40px 24px 56px;
-}
-
-@media (min-width: 900px) {
-  .content {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-areas:
-      'general rules'
-      'backup report';
-    align-items: start;
-    padding-inline: 40px;
-  }
-
-  #general {
-    grid-area: general;
-  }
-
-  #rules {
-    grid-area: rules;
-  }
-
-  #backup {
-    grid-area: backup;
-  }
-
-  #report {
-    grid-area: report;
-  }
-
-  .panel-ink {
-    align-self: stretch;
-  }
-}
-
-.panel {
-  padding: 24px;
-  border: var(--bar) solid var(--ink);
-  background: var(--surface);
-}
-
-.panel-ink {
-  background: var(--plate);
-  color: var(--on-plate);
+  padding: 40px 24px;
 }
 
 .panel-head {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
-}
-
-.panel-title {
-  margin-bottom: 8px;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  overflow-wrap: break-word;
-  min-width: 0;
-}
-
-.panel-head .panel-title {
-  margin-bottom: 0;
-}
-
-.panel-desc {
-  max-width: 60ch;
-  margin-bottom: 20px;
-  color: var(--muted);
-}
-
-.panel-ink .panel-desc {
-  color: var(--on-plate-muted);
-}
-
-.row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.row:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-label.row {
-  cursor: pointer;
-}
-
-.row-text {
-  min-width: 0;
-}
-
-.row-name {
-  font-weight: 800;
-}
-
-.row-hint {
-  margin-top: 2px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.select-input {
-  min-width: 160px;
-}
-
-.btn-group {
-  display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 8px 12px;
+  min-height: 36px;
+  margin-bottom: 12px;
+  padding-inline: 8px;
 }
 
-.panel-ink .btn {
-  border-color: var(--on-plate);
-  color: var(--on-plate);
-}
-
-.panel-ink .btn:hover:not(:disabled) {
-  background: var(--plate-hover);
-}
-
-.panel-ink .btn-primary {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--accent-contrast);
-}
-
-.panel-ink .btn-primary:hover:not(:disabled) {
-  border-color: var(--accent-hover);
-  background: var(--accent-hover);
+/* The title keeps its width: a long message moves to the next line instead of squeezing it */
+.panel-title {
+  flex: 1 0 auto;
+  max-width: 100%;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  overflow-wrap: break-word;
 }
 
 .save-indicator {
   display: none;
-  padding: 0 8px;
-  background: var(--amber);
-  color: var(--on-amber);
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--on-accent-soft);
   font-size: 12px;
-  font-weight: 800;
-  line-height: 24px;
+  font-weight: 600;
+  line-height: 28px;
+  max-width: 100%;
 }
 
 .save-indicator.visible {
   display: inline-block;
 }
 
-.editor {
-  margin: 0 -24px -24px;
-  border-top: var(--bar) solid var(--ink);
-}
-
-.editor-head {
+.head-actions {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: 8px;
-  padding: 8px 8px 8px 24px;
-  background: var(--plate);
-  color: var(--on-plate);
 }
 
-.editor-count {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--on-plate-muted);
-}
-
-#rulesCount {
-  color: var(--amber);
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-
-.editor-actions {
+/* "1 = Hide   0 = Show" */
+.legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-}
-
-.editor-head .btn {
-  color: var(--on-plate);
-}
-
-.editor-head .btn:hover:not(:disabled) {
-  background: var(--plate-hover);
-}
-
-.rule-form {
-  display: flex;
-  gap: 8px;
-  padding: 16px 24px;
-  border-bottom: var(--bar) solid var(--ink);
-  background: var(--subtle);
-}
-
-.rule-form .text-input {
-  flex: 1;
-  min-width: 0;
-}
-
-.rule-form .btn-add {
-  width: 40px;
-  height: 40px;
-  padding: 0;
-}
-
-.rule-select {
-  min-width: 96px;
-  height: 32px;
-}
-
-.rule-form .rule-select {
-  height: 40px;
-}
-
-.rule-list {
-  max-height: 360px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  overflow: auto;
-}
-
-.rule-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 8px 8px 24px;
-  border-bottom: 1px solid var(--rule);
-}
-
-.rule-row:hover {
-  background: var(--accent-soft);
-}
-
-.rule-row:last-child {
-  border-bottom: 0;
-}
-
-.rule-domain {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  font-weight: 500;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.rules-empty {
-  margin: 0;
-  padding: 40px 24px;
+  gap: 4px 16px;
+  margin: 0 0 12px;
+  padding-inline: 8px;
   color: var(--muted);
-  text-align: center;
 }
 
-.rules-empty[hidden] {
+.legend code,
+.code-editor {
+  font-family: var(--mono);
+}
+
+.legend code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--subtle);
+  color: var(--text);
+}
+
+/* ── The editor: line numbers beside a text box that scrolls; the numbers follow its scroll ── */
+
+.code-editor {
+  --line: 22px;
+  --pad: 16px;
+  display: flex;
+  flex: 1;
+  min-height: 200px;
+  overflow: hidden;
+  border-radius: var(--tile-radius);
+  background: var(--surface);
+  font-size: 13px;
+  line-height: var(--line);
+}
+
+.code-editor:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* As wide as the largest line number: one more digit, one more character of width */
+.gutter {
+  flex-shrink: 0;
+  min-width: calc(2ch + 24px);
+  overflow: hidden;
+  /* --scrollbar: room for the text box's horizontal scrollbar, so the last numbers line up */
+  padding: var(--pad) 10px calc(var(--pad) + var(--scrollbar, 0px)) 14px;
+  border-inline-end: 1px solid var(--rule);
+  background: var(--subtle);
+  color: var(--muted);
+  text-align: end;
+  user-select: none;
+}
+
+.gutter .bad {
+  color: var(--error);
+  font-weight: 700;
+}
+
+.code {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: var(--pad) 20px;
+  overflow: auto;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  line-height: inherit;
+  white-space: pre;
+  resize: none;
+  tab-size: 4;
+  scrollbar-color: color-mix(in srgb, var(--muted), transparent 50%) transparent;
+  scrollbar-width: thin;
+}
+
+.code::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.rules-error {
+  margin: 10px 0 0;
+  padding-inline: 8px;
+  color: var(--error);
+  font-weight: 500;
+}
+
+.rules-error[hidden] {
   display: none;
 }
 
+.page .btn {
+  gap: 6px;
+  height: 40px;
+  padding: 0 20px;
+  border: 0;
+  font-weight: 600;
+  transition:
+    border-radius 0.3s var(--spring),
+    background-color 0.15s;
+}
+
+.page .btn:active:not(:disabled) {
+  border-radius: 12px;
+}
+
+.page .btn-primary:active:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.page .btn-secondary {
+  background: var(--tonal);
+  color: var(--on-tonal);
+}
+
+.page .btn-secondary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--tonal), var(--on-tonal) 8%);
+}
+
+/* Nothing to apply or revert yet: the buttons go flat and grey */
+.page .btn:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-ink);
+  cursor: default;
+}
+
 @media (max-width: 720px) {
-  .content {
-    gap: 16px;
-    padding: 24px 16px 40px;
+  .page {
+    padding: 24px 12px;
+  }
+}
+
+/* Phones: the two buttons get the full width under the title */
+@media (max-width: 520px) {
+  .head-actions {
+    flex-basis: 100%;
   }
 
-  .page-header {
-    padding: 0 16px;
-  }
-
-  .panel {
-    padding: 20px 16px;
-  }
-
-  .editor {
-    margin: 0 -16px -20px;
-  }
-
-  .editor-head,
-  .rule-row {
-    padding-inline-start: 16px;
-  }
-
-  .rule-form {
-    padding-inline: 16px;
-  }
-
-  .header-links .link-btn {
-    width: 36px;
-    padding: 0;
+  .head-actions .btn {
+    flex: 1;
     justify-content: center;
   }
+}
 
-  .header-links .link-btn span {
-    display: none;
-  }
-
-  .row {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  label.row {
-    flex-wrap: nowrap;
-  }
-
-  .rule-list {
-    max-height: 280px;
+@media (prefers-reduced-motion: reduce) {
+  .page .btn {
+    transition: none;
   }
 }
 

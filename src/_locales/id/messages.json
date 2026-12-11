@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Halaman tidak valid"
     },
-    "reloadTab": {
-        "message": "Muat ulang halaman"
-    },
-    "settings": {
-        "message": "Dasbor"
-    },
-    "themeTitle": {
-        "message": "Tema"
-    },
-    "themeDesc": {
-        "message": "Pilih tema tampilan: Default sistem, Terang, atau Gelap"
-    },
-    "themeSystem": {
-        "message": "Default sistem"
-    },
-    "themeLight": {
-        "message": "Terang"
-    },
-    "themeDark": {
-        "message": "Gelap"
-    },
-    "tabReport": {
-        "message": "Laporan"
-    },
-    "generalSettingsGroup": {
-        "message": "Pengaturan Umum"
-    },
-    "enableHideScrollbar": {
-        "message": "Sembunyikan scrollbar secara bawaan"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "Berlaku untuk situs tanpa aturan."
-    },
-    "backupGroup": {
-        "message": "Cadangan dan Pulihkan"
-    },
-    "backupDesc": {
-        "message": "Ekspor atau impor konfigurasi ScrollHide dan aturan situs Anda."
-    },
-    "backupExport": {
-        "message": "Cadangkan ke berkas"
-    },
-    "backupImport": {
-        "message": "Pulihkan dari berkas"
-    },
-    "backupReset": {
-        "message": "Atur ulang ke default"
-    },
-    "btnImportAppend": {
-        "message": "Impor dan tambahkan"
-    },
-    "btnExport": {
-        "message": "Ekspor"
-    },
-    "reportDesc": {
-        "message": "Menemukan situs web yang bilah gulirnya masih terlihat atau mengalami bug? Kirimkan laporan untuk membantu kami meningkatkan kompatibilitas!"
-    },
-    "btnCopySystemInfo": {
-        "message": "Salin Info Sistem"
-    },
-    "shortcutsGroup": {
-        "message": "Pintasan Keyboard"
-    },
-    "shortcutsDesc": {
-        "message": "Jalankan fitur ScrollHide dengan cepat menggunakan pintasan keyboard yang dapat dikonfigurasi."
-    },
-    "btnConfigureShortcuts": {
-        "message": "Konfigurasi"
-    },
-    "buyMeACoffee": {
-        "message": "Traktir Kopi"
-    },
     "toggleHide": {
         "message": "Sembunyikan"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Perubahan disimpan"
     },
-    "msgInvalidConfig": {
-        "message": "File konfigurasi tidak valid."
-    },
-    "msgSettingsRestored": {
-        "message": "Pengaturan berhasil dipulihkan!"
-    },
-    "msgBackupParseFailed": {
-        "message": "Gagal membaca file JSON cadangan."
-    },
-    "msgConfirmReset": {
-        "message": "Yakin ingin mengatur ulang semua pengaturan dan aturan situs ke bawaan?"
-    },
-    "msgNoValidDomains": {
-        "message": "Tidak ada entri domain yang valid di file."
-    },
-    "msgImportedDomains": {
-        "message": "$COUNT$ domain diimpor",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Tersalin!"
-    },
-    "btnRateExtension": {
-        "message": "Beri ulasan ekstensi"
-    },
-    "rateExtensionTitle": {
-        "message": "Beri ulasan di toko"
-    },
-    "githubRepoTitle": {
-        "message": "Repositori GitHub"
-    },
     "toggleScrollbarTitle": {
         "message": "Aktifkan/nonaktifkan penyembunyian scrollbar"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Aturan situs"
     },
-    "rulesDesc": {
-        "message": "Sembunyikan atau tampilkan scrollbar di situs tertentu. Situs lain mengikuti bawaan di \"Pengaturan Umum\". Aturan yang paling spesifik yang berlaku."
+    "btnApply": {
+        "message": "Terapkan"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com atau *.example.com"
+    "btnRevert": {
+        "message": "Kembalikan"
     },
-    "btnAddRule": {
-        "message": "Tambah"
-    },
-    "btnRemoveRule": {
-        "message": "Hapus aturan"
-    },
-    "rulesEmpty": {
-        "message": "Belum ada aturan situs."
-    },
-    "msgInvalidDomain": {
-        "message": "Masukkan domain yang valid, misalnya example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "File tidak valid. Diharapkan satu aturan per baris (example.com hide), array JSON berisi domain, atau cadangan pengaturan."
-    },
-    "ruleNotice": {
-        "message": "Aturan situs: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "Baris $LINE$: tulis sebagai example.com = 1 atau example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "Baris $LINE$: situs ini sudah ada di daftar",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "Situs ini"
-    },
-    "ruleDefault": {
-        "message": "Bawaan"
     },
     "allSitesLabel": {
         "message": "Semua situs"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Bilah gulir ditampilkan"
-    },
-    "powerHintHidden": {
-        "message": "Klik untuk menampilkannya di sini"
-    },
-    "powerHintShown": {
-        "message": "Klik untuk menyembunyikannya di sini"
     }
 }

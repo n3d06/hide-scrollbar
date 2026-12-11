@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "無効なページ"
     },
-    "reloadTab": {
-        "message": "ページを再読み込み"
-    },
-    "settings": {
-        "message": "ダッシュボード"
-    },
-    "themeTitle": {
-        "message": "テーマ"
-    },
-    "themeDesc": {
-        "message": "テーマを選択：システムデフォルト、ライト、またはダーク"
-    },
-    "themeSystem": {
-        "message": "システムデフォルト"
-    },
-    "themeLight": {
-        "message": "ライト"
-    },
-    "themeDark": {
-        "message": "ダーク"
-    },
-    "tabReport": {
-        "message": "問題の報告"
-    },
-    "generalSettingsGroup": {
-        "message": "一般設定"
-    },
-    "enableHideScrollbar": {
-        "message": "既定でスクロールバーを非表示"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "ルールのないサイトに適用されます。"
-    },
-    "backupGroup": {
-        "message": "バックアップと復元"
-    },
-    "backupDesc": {
-        "message": "ScrollHide の設定とサイトルールをエクスポートまたはインポートします。"
-    },
-    "backupExport": {
-        "message": "ファイルにバックアップ"
-    },
-    "backupImport": {
-        "message": "ファイルから復元"
-    },
-    "backupReset": {
-        "message": "初期設定に戻す"
-    },
-    "btnImportAppend": {
-        "message": "インポートして追加"
-    },
-    "btnExport": {
-        "message": "エクスポート"
-    },
-    "reportDesc": {
-        "message": "スクロールバーが表示されたままのサイトやバグを発見しましたか？互換性向上のためレポートをお寄せください！"
-    },
-    "btnCopySystemInfo": {
-        "message": "システム情報をコピー"
-    },
-    "shortcutsGroup": {
-        "message": "キーボードショートカット"
-    },
-    "shortcutsDesc": {
-        "message": "設定可能なキーボードショートカットで ScrollHide の機能をすばやく実行できます。"
-    },
-    "btnConfigureShortcuts": {
-        "message": "設定"
-    },
-    "buyMeACoffee": {
-        "message": "コーヒーをおごる"
-    },
     "toggleHide": {
         "message": "非表示"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "変更を保存しました"
     },
-    "msgInvalidConfig": {
-        "message": "無効な設定ファイルです。"
-    },
-    "msgSettingsRestored": {
-        "message": "設定を復元しました。"
-    },
-    "msgBackupParseFailed": {
-        "message": "バックアップのJSONファイルを解析できませんでした。"
-    },
-    "msgConfirmReset": {
-        "message": "すべての設定とサイトルールを既定値にリセットしますか？"
-    },
-    "msgNoValidDomains": {
-        "message": "ファイルに有効なドメインがありません。"
-    },
-    "msgImportedDomains": {
-        "message": "$COUNT$ 件のドメインをインポートしました",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "コピーしました！"
-    },
-    "btnRateExtension": {
-        "message": "拡張機能を評価"
-    },
-    "rateExtensionTitle": {
-        "message": "ストアで評価"
-    },
-    "githubRepoTitle": {
-        "message": "GitHub リポジトリ"
-    },
     "toggleScrollbarTitle": {
         "message": "スクロールバーの非表示を切り替え"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "サイトルール"
     },
-    "rulesDesc": {
-        "message": "特定のサイトでスクロールバーを非表示または表示にします。その他のサイトは「一般設定」の既定に従います。最も具体的なルールが優先されます。"
+    "btnApply": {
+        "message": "適用"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com または *.example.com"
+    "btnRevert": {
+        "message": "元に戻す"
     },
-    "btnAddRule": {
-        "message": "追加"
-    },
-    "btnRemoveRule": {
-        "message": "ルールを削除"
-    },
-    "rulesEmpty": {
-        "message": "サイトルールはまだありません。"
-    },
-    "msgInvalidDomain": {
-        "message": "有効なドメインを入力してください（例: example.com）"
-    },
-    "msgInvalidRulesFile": {
-        "message": "無効なファイルです。1 行に 1 つのルール（example.com hide）、ドメインの JSON 配列、または設定のバックアップが必要です。"
-    },
-    "ruleNotice": {
-        "message": "サイトルール: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "$LINE$ 行目: example.com = 1 または example.com = 0 の形式で書いてください",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "$LINE$ 行目: このサイトはすでにリストにあります",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "このサイト"
-    },
-    "ruleDefault": {
-        "message": "デフォルト"
     },
     "allSitesLabel": {
         "message": "すべてのサイト"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "スクロールバー表示中"
-    },
-    "powerHintHidden": {
-        "message": "クリックしてこのサイトで表示"
-    },
-    "powerHintShown": {
-        "message": "クリックしてこのサイトで非表示"
     }
 }

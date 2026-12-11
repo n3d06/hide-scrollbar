@@ -4,103 +4,27 @@ body {
 }
 
 body {
-  width: 220px;
-  font-size: 12px;
-  line-height: 1.5;
-  display: flex;
-  flex-direction: column;
+  width: 280px;
+  font-size: 13px;
+  line-height: 1.4;
+  background: var(--surface);
 }
 
 .header {
   display: flex;
   align-items: center;
-  justify-content: center;
-  height: 40px;
-  padding: 0 12px;
-  background: var(--plate);
-  color: var(--on-plate);
-  border-bottom: var(--bar) solid var(--ink);
+  height: 48px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--rule);
 }
 
 .domain-display {
   max-width: 100%;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.site {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 24px 12px 20px;
-}
-
-.power {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 88px;
-  height: 88px;
-  border: var(--bar) solid var(--accent);
-  border-radius: 0;
-  background: var(--accent);
-  color: var(--accent-contrast);
-  cursor: pointer;
-}
-
-.power:hover:not(:disabled) {
-  border-color: var(--accent-hover);
-  background: var(--accent-hover);
-}
-
-.power:active:not(:disabled) {
-  transform: scale(0.96);
-}
-
-.power.off {
-  border-color: var(--ink);
-  background: transparent;
-  color: var(--text);
-}
-
-.power.off:hover:not(:disabled) {
-  background: var(--hover);
-}
-
-.power:focus-visible {
-  outline-offset: 4px;
-}
-
-.power:disabled {
-  border-color: var(--disabled-bg);
-  background: var(--disabled-bg);
-  color: var(--disabled-ink);
-  cursor: not-allowed;
-}
-
-.status {
-  text-align: center;
-}
-
-.status-text {
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.status-hint {
-  margin-top: 4px;
-  color: var(--muted);
-}
-
-.status.restricted .status-text {
-  color: var(--muted);
 }
 
 .permission-notice {
@@ -108,81 +32,90 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 12px;
-  border-bottom: var(--bar) solid var(--ink);
-  background: var(--amber);
-  color: var(--on-amber);
-  font-weight: 500;
-}
-
-.permission-notice .btn {
-  border-color: var(--on-amber);
-  background: var(--on-amber);
-  color: var(--amber);
+  margin: 8px 8px 0;
+  padding: 8px 8px 8px 12px;
+  border-radius: var(--radius);
+  background: var(--warn-soft);
+  color: var(--on-warn-soft);
 }
 
 .permission-notice.visible {
   display: flex;
 }
 
-.toolbar {
+.list {
   display: flex;
-  align-items: center;
-  border-top: var(--bar) solid var(--ink);
+  flex-direction: column;
 }
 
-.default-switch {
+.row {
   display: flex;
-  flex: 1;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  height: 40px;
-  padding: 0 12px;
-  border-inline-end: var(--bar) solid var(--ink);
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.default-switch:hover {
-  background: var(--hover);
-}
-
-.toggle-sm {
-  width: 36px;
-  height: 20px;
-}
-
-.toggle-sm::after {
-  width: 12px;
-  height: 12px;
-}
-
-.toggle-sm:checked::after {
-  transform: translateX(16px);
-}
-
-[dir='rtl'] .toggle-sm:checked::after {
-  transform: translateX(-16px);
-}
-
-.tool-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
+  gap: 16px;
+  min-height: 48px;
+  padding: 8px 16px;
   border: 0;
+  border-bottom: 1px solid var(--rule);
   background: transparent;
-  color: var(--text);
+  text-align: start;
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+label.row,
+.row-link {
   cursor: pointer;
 }
 
-.tool-btn:hover {
+label.row:hover,
+.row-link:hover {
   background: var(--hover);
 }
 
-.tool-btn:active {
-  background: var(--active);
+/* On a restricted page the switch is off limits, so the row is not clickable either */
+label.row:has(:disabled) {
+  cursor: default;
+}
+
+label.row:has(:disabled):hover {
+  background: transparent;
+}
+
+.row-link {
+  width: 100%;
+  color: var(--muted);
+}
+
+.row-link .row-name {
+  color: var(--text);
+}
+
+/* The chevron points the way the page reads */
+[dir='rtl'] .row-link svg {
+  transform: scaleX(-1);
+}
+
+.row-text {
+  display: block;
+  min-width: 0;
+}
+
+.row-name {
+  font-weight: 500;
+}
+
+.row-text > *,
+.status-text {
+  display: block;
+}
+
+.status-text {
+  margin-top: 2px;
+}
+
+.status.restricted .status-text {
+  color: var(--muted);
 }

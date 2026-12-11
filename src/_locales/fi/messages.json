@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Virheellinen sivu"
     },
-    "reloadTab": {
-        "message": "Lataa sivu uudelleen"
-    },
-    "settings": {
-        "message": "Hallintapaneeli"
-    },
-    "themeTitle": {
-        "message": "Teema"
-    },
-    "themeDesc": {
-        "message": "Valitse ulkoasu: järjestelmän oletus, vaalea tai tumma"
-    },
-    "themeSystem": {
-        "message": "Järjestelmän oletus"
-    },
-    "themeLight": {
-        "message": "Vaalea"
-    },
-    "themeDark": {
-        "message": "Tumma"
-    },
-    "tabReport": {
-        "message": "Ilmoita"
-    },
-    "generalSettingsGroup": {
-        "message": "Yleiset asetukset"
-    },
-    "enableHideScrollbar": {
-        "message": "Piilota vierityspalkit oletuksena"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "Koskee sivustoja, joilla ei ole omaa sääntöä."
-    },
-    "backupGroup": {
-        "message": "Varmuuskopiointi ja palautus"
-    },
-    "backupDesc": {
-        "message": "Vie tai tuo ScrollHide-asetukset ja sivustosäännöt."
-    },
-    "backupExport": {
-        "message": "Varmuuskopioi tiedostoon"
-    },
-    "backupImport": {
-        "message": "Palauta tiedostosta"
-    },
-    "backupReset": {
-        "message": "Palauta oletukset"
-    },
-    "btnImportAppend": {
-        "message": "Tuo ja lisää"
-    },
-    "btnExport": {
-        "message": "Vie"
-    },
-    "reportDesc": {
-        "message": "Löysitkö sivuston, jolla vierityspalkit näkyvät yhä, tai kohtasitko virheen? Lähetä ilmoitus, niin voimme lisätä tuen ja parantaa yhteensopivuutta!"
-    },
-    "btnCopySystemInfo": {
-        "message": "Kopioi järjestelmätiedot"
-    },
-    "shortcutsGroup": {
-        "message": "Pikanäppäimet"
-    },
-    "shortcutsDesc": {
-        "message": "Käynnistä ScrollHiden toiminnot nopeasti muokattavilla pikanäppäimillä."
-    },
-    "btnConfigureShortcuts": {
-        "message": "Määritä"
-    },
-    "buyMeACoffee": {
-        "message": "Osta minulle kahvi"
-    },
     "toggleHide": {
         "message": "Piilota"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Muutokset tallennettu"
     },
-    "msgInvalidConfig": {
-        "message": "Virheellinen asetustiedosto."
-    },
-    "msgSettingsRestored": {
-        "message": "Asetukset palautettiin onnistuneesti!"
-    },
-    "msgBackupParseFailed": {
-        "message": "JSON-varmuuskopiotiedoston jäsentäminen epäonnistui."
-    },
-    "msgConfirmReset": {
-        "message": "Haluatko varmasti palauttaa kaikki asetukset ja sivustosäännöt oletuksiin?"
-    },
-    "msgNoValidDomains": {
-        "message": "Tiedostosta ei löytynyt kelvollisia verkkotunnuksia."
-    },
-    "msgImportedDomains": {
-        "message": "Tuotu $COUNT$ verkkotunnusta",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Kopioitu!"
-    },
-    "btnRateExtension": {
-        "message": "Arvioi laajennus"
-    },
-    "rateExtensionTitle": {
-        "message": "Arvioi kaupassa"
-    },
-    "githubRepoTitle": {
-        "message": "GitHub-repositorio"
-    },
     "toggleScrollbarTitle": {
         "message": "Vaihda vierityspalkin piilotusta"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Sivustosäännöt"
     },
-    "rulesDesc": {
-        "message": "Piilota tai näytä vierityspalkit tietyillä sivustoilla. Muut sivustot noudattavat oletusta kohdassa ”Yleiset asetukset”. Tarkin sääntö on voimassa."
+    "btnApply": {
+        "message": "Käytä"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com tai *.example.com"
+    "btnRevert": {
+        "message": "Palauta"
     },
-    "btnAddRule": {
-        "message": "Lisää"
-    },
-    "btnRemoveRule": {
-        "message": "Poista sääntö"
-    },
-    "rulesEmpty": {
-        "message": "Ei vielä sivustosääntöjä."
-    },
-    "msgInvalidDomain": {
-        "message": "Anna kelvollinen verkkotunnus, esim. example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "Virheellinen tiedosto. Odotettiin yhtä sääntöä riviä kohden (example.com hide), JSON-taulukkoa verkkotunnuksista tai asetusten varmuuskopiota."
-    },
-    "ruleNotice": {
-        "message": "Sivustosääntö: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "Rivi $LINE$: kirjoita muodossa example.com = 1 tai example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "Rivi $LINE$: tämä sivusto on jo listalla",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "Tämä sivusto"
-    },
-    "ruleDefault": {
-        "message": "Oletus"
     },
     "allSitesLabel": {
         "message": "Kaikki sivustot"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Vierityspalkit näkyvissä"
-    },
-    "powerHintHidden": {
-        "message": "Napsauta näyttääksesi ne täällä"
-    },
-    "powerHintShown": {
-        "message": "Napsauta piilottaaksesi ne täällä"
     }
 }

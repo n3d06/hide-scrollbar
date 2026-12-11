@@ -1,6 +1,6 @@
 (() => {
   const { applyI18n, getMessage } = globalThis.ScrollHideI18n;
-  const { applyTheme, getSyncState, normalizeSyncState, setSyncValue } = globalThis.ScrollHideStorage;
+  const { getSyncState, normalizeSyncState, setSyncValue } = globalThis.ScrollHideStorage;
   const { describeUrl, matchingRule, setSiteRule } = globalThis.ScrollHideWhitelist;
 
   const { getElement: $, revealPage } = globalThis.ScrollHideDom;
@@ -9,7 +9,6 @@
     defaultToggle: $('defaultToggle', HTMLInputElement),
     domain: $('domainDisplay'),
     statusText: $('statusText'),
-    statusHint: $('statusHint'),
     permissionNotice: $('permissionNotice'),
     grantPermission: $('grantPermissionBtn', HTMLButtonElement),
     openSettings: $('openSettingsBtn', HTMLButtonElement),
@@ -30,7 +29,6 @@
 
   const render = () => {
     const usable = canSetRule();
-    const rule = usable ? matchingRule(page.host, state.rules) : null;
     const hiding = isHiding();
 
     ui.domain.textContent = page.label || getMessage('cantAddPage');
@@ -43,12 +41,6 @@
       ? getMessage('restrictedNotice')
       : getMessage(hiding ? 'statusHidden' : 'statusShown');
     ui.statusText.parentElement?.classList.toggle('restricted', page.restricted);
-
-    // A site rule (its own, or a broader one such as *.google.com) decides this site, not "All sites"
-    let hint = '';
-    if (rule) hint = getMessage('ruleNotice', [rule.key]);
-    else if (usable) hint = getMessage(hiding ? 'powerHintHidden' : 'powerHintShown');
-    ui.statusHint.textContent = hint;
 
     ui.defaultToggle.checked = state.scrollbarHidden;
   };
@@ -100,7 +92,6 @@
       const raw = { ...state };
       for (const [key, { newValue }] of Object.entries(changes)) raw[key] = newValue;
       state = normalizeSyncState(raw);
-      applyTheme(state.theme);
       render();
     }
   });
@@ -114,7 +105,6 @@
     ]);
     page = describeUrl(activeTab?.url ?? '');
     state = syncState;
-    applyTheme(state.theme);
     ui.permissionNotice.classList.toggle('visible', !hasAllSites);
     render();
   };

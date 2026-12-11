@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Maling pahina"
     },
-    "reloadTab": {
-        "message": "I-reload ang pahina"
-    },
-    "settings": {
-        "message": "Dashboard"
-    },
-    "themeTitle": {
-        "message": "Tema"
-    },
-    "themeDesc": {
-        "message": "Pumili ng hitsura: default ng system, maliwanag, o madilim"
-    },
-    "themeSystem": {
-        "message": "Default ng system"
-    },
-    "themeLight": {
-        "message": "Maliwanag"
-    },
-    "themeDark": {
-        "message": "Madilim"
-    },
-    "tabReport": {
-        "message": "Mag-ulat"
-    },
-    "generalSettingsGroup": {
-        "message": "Pangkalahatang Setting"
-    },
-    "enableHideScrollbar": {
-        "message": "Itago ang mga scrollbar bilang default"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "Nalalapat sa mga site na walang panuntunan."
-    },
-    "backupGroup": {
-        "message": "Backup at Pag-restore"
-    },
-    "backupDesc": {
-        "message": "I-export o i-import ang iyong ScrollHide configuration at mga panuntunan ng site."
-    },
-    "backupExport": {
-        "message": "I-backup sa file"
-    },
-    "backupImport": {
-        "message": "I-restore mula sa file"
-    },
-    "backupReset": {
-        "message": "I-reset sa default"
-    },
-    "btnImportAppend": {
-        "message": "I-import at idagdag"
-    },
-    "btnExport": {
-        "message": "I-export"
-    },
-    "reportDesc": {
-        "message": "May nakita kang website na nakikita pa rin ang mga scrollbar, o nakaranas ng bug? Magsumite ng ulat para madagdagan namin ang suporta at mapabuti ang compatibility!"
-    },
-    "btnCopySystemInfo": {
-        "message": "Kopyahin ang Impormasyon ng System"
-    },
-    "shortcutsGroup": {
-        "message": "Mga Keyboard Shortcut"
-    },
-    "shortcutsDesc": {
-        "message": "Mabilis na gamitin ang mga feature ng ScrollHide gamit ang mga nako-configure na keyboard shortcut."
-    },
-    "btnConfigureShortcuts": {
-        "message": "I-configure"
-    },
-    "buyMeACoffee": {
-        "message": "Ibili Ako ng Kape"
-    },
     "toggleHide": {
         "message": "Itago"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Nai-save ang mga pagbabago"
     },
-    "msgInvalidConfig": {
-        "message": "Hindi wastong configuration file."
-    },
-    "msgSettingsRestored": {
-        "message": "Matagumpay na na-restore ang mga setting!"
-    },
-    "msgBackupParseFailed": {
-        "message": "Nabigong i-parse ang backup na JSON file."
-    },
-    "msgConfirmReset": {
-        "message": "Sigurado ka bang gusto mong i-reset ang lahat ng setting at panuntunan ng site sa default?"
-    },
-    "msgNoValidDomains": {
-        "message": "Walang nakitang wastong domain entry sa file."
-    },
-    "msgImportedDomains": {
-        "message": "Na-import ang $COUNT$ domain",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Nakopya!"
-    },
-    "btnRateExtension": {
-        "message": "I-rate ang extension"
-    },
-    "rateExtensionTitle": {
-        "message": "I-rate sa store"
-    },
-    "githubRepoTitle": {
-        "message": "Repositoryo ng GitHub"
-    },
     "toggleScrollbarTitle": {
         "message": "I-toggle ang pagtatago ng scrollbar"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Mga panuntunan ng site"
     },
-    "rulesDesc": {
-        "message": "Itago o ipakita ang mga scrollbar sa partikular na mga site. Sinusunod ng ibang site ang default sa \"Pangkalahatang Setting\". Ang pinakaispesipikong panuntunan ang masusunod."
+    "btnApply": {
+        "message": "Ilapat"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com o *.example.com"
+    "btnRevert": {
+        "message": "Ibalik"
     },
-    "btnAddRule": {
-        "message": "Idagdag"
-    },
-    "btnRemoveRule": {
-        "message": "Alisin ang panuntunan"
-    },
-    "rulesEmpty": {
-        "message": "Wala pang panuntunan ng site."
-    },
-    "msgInvalidDomain": {
-        "message": "Maglagay ng wastong domain, gaya ng example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "Di-wastong file. Inaasahan ang isang panuntunan bawat linya (example.com hide), isang JSON array ng mga domain, o isang backup ng mga setting."
-    },
-    "ruleNotice": {
-        "message": "Panuntunan ng site: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "Linya $LINE$: isulat bilang example.com = 1 o example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "Linya $LINE$: nasa listahan na ang site na ito",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "Site na ito"
-    },
-    "ruleDefault": {
-        "message": "Default na setting"
     },
     "allSitesLabel": {
         "message": "Lahat ng site"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Nakikita ang mga scrollbar"
-    },
-    "powerHintHidden": {
-        "message": "I-click para ipakita rito"
-    },
-    "powerHintShown": {
-        "message": "I-click para itago rito"
     }
 }

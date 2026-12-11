@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Trang không hợp lệ"
     },
-    "reloadTab": {
-        "message": "Tải lại trang"
-    },
-    "settings": {
-        "message": "Bảng điều khiển"
-    },
-    "themeTitle": {
-        "message": "Chủ đề giao diện"
-    },
-    "themeDesc": {
-        "message": "Tùy chọn giao diện: Theo hệ thống, Sáng hoặc Tối"
-    },
-    "themeSystem": {
-        "message": "Theo hệ thống"
-    },
-    "themeLight": {
-        "message": "Sáng"
-    },
-    "themeDark": {
-        "message": "Tối"
-    },
-    "tabReport": {
-        "message": "Báo cáo"
-    },
-    "generalSettingsGroup": {
-        "message": "Cài đặt chung"
-    },
-    "enableHideScrollbar": {
-        "message": "Ẩn thanh cuộn theo mặc định"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "Áp dụng cho các trang chưa có quy tắc riêng."
-    },
-    "backupGroup": {
-        "message": "Sao lưu & Khôi phục"
-    },
-    "backupDesc": {
-        "message": "Xuất hoặc nhập cấu hình ScrollHide và các quy tắc trang web."
-    },
-    "backupExport": {
-        "message": "Sao lưu ra tệp"
-    },
-    "backupImport": {
-        "message": "Khôi phục từ tệp"
-    },
-    "backupReset": {
-        "message": "Đặt lại mặc định"
-    },
-    "btnImportAppend": {
-        "message": "Nhập và thêm tiếp"
-    },
-    "btnExport": {
-        "message": "Xuất danh sách"
-    },
-    "reportDesc": {
-        "message": "Tìm thấy trang web chưa ẩn thanh cuộn hoặc gặp lỗi? Hãy gửi báo cáo để chúng tôi hỗ trợ và hoàn thiện hơn!"
-    },
-    "btnCopySystemInfo": {
-        "message": "Sao chép thông tin hệ thống"
-    },
-    "shortcutsGroup": {
-        "message": "Phím tắt"
-    },
-    "shortcutsDesc": {
-        "message": "Kích hoạt nhanh các tính năng của ScrollHide bằng phím tắt có thể tùy chỉnh."
-    },
-    "btnConfigureShortcuts": {
-        "message": "Cấu hình"
-    },
-    "buyMeACoffee": {
-        "message": "Mời tôi một ly cà phê"
-    },
     "toggleHide": {
         "message": "Ẩn"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Đã lưu thay đổi"
     },
-    "msgInvalidConfig": {
-        "message": "Tệp cấu hình không hợp lệ."
-    },
-    "msgSettingsRestored": {
-        "message": "Đã khôi phục cài đặt thành công!"
-    },
-    "msgBackupParseFailed": {
-        "message": "Không thể phân tích tệp JSON sao lưu."
-    },
-    "msgConfirmReset": {
-        "message": "Bạn có chắc muốn đặt lại toàn bộ cài đặt và quy tắc trang web về mặc định?"
-    },
-    "msgNoValidDomains": {
-        "message": "Không tìm thấy tên miền hợp lệ nào trong tệp."
-    },
-    "msgImportedDomains": {
-        "message": "Đã nhập $COUNT$ tên miền",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Đã sao chép!"
-    },
-    "btnRateExtension": {
-        "message": "Đánh giá tiện ích"
-    },
-    "rateExtensionTitle": {
-        "message": "Đánh giá trên cửa hàng"
-    },
-    "githubRepoTitle": {
-        "message": "Kho GitHub"
-    },
     "toggleScrollbarTitle": {
         "message": "Bật/tắt ẩn thanh cuộn"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Quy tắc trang web"
     },
-    "rulesDesc": {
-        "message": "Ẩn hoặc hiện thanh cuộn trên từng trang web. Các trang khác theo mặc định trong \"Cài đặt chung\". Quy tắc cụ thể nhất sẽ được áp dụng."
+    "btnApply": {
+        "message": "Áp dụng"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com hoặc *.example.com"
+    "btnRevert": {
+        "message": "Hoàn tác"
     },
-    "btnAddRule": {
-        "message": "Thêm"
-    },
-    "btnRemoveRule": {
-        "message": "Xoá quy tắc"
-    },
-    "rulesEmpty": {
-        "message": "Chưa có quy tắc nào."
-    },
-    "msgInvalidDomain": {
-        "message": "Hãy nhập tên miền hợp lệ, ví dụ example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "Tệp không hợp lệ. Cần mỗi dòng một quy tắc (example.com hide), một mảng JSON các tên miền, hoặc tệp sao lưu cài đặt."
-    },
-    "ruleNotice": {
-        "message": "Quy tắc trang: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "Dòng $LINE$: viết dạng example.com = 1 hoặc example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "Dòng $LINE$: trang này đã có trong danh sách",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "Trang này"
-    },
-    "ruleDefault": {
-        "message": "Mặc định"
     },
     "allSitesLabel": {
         "message": "Tất cả trang"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Đang hiện thanh cuộn"
-    },
-    "powerHintHidden": {
-        "message": "Bấm để hiện lại trên trang này"
-    },
-    "powerHintShown": {
-        "message": "Bấm để ẩn trên trang này"
     }
 }

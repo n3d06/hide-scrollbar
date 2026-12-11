@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Pagină invalidă"
     },
-    "reloadTab": {
-        "message": "Reîncărcați pagina"
-    },
-    "settings": {
-        "message": "Tablou de bord"
-    },
-    "themeTitle": {
-        "message": "Temă"
-    },
-    "themeDesc": {
-        "message": "Alege aspectul: implicit sistem, luminos sau întunecat"
-    },
-    "themeSystem": {
-        "message": "Implicit sistem"
-    },
-    "themeLight": {
-        "message": "Luminos"
-    },
-    "themeDark": {
-        "message": "Întunecat"
-    },
-    "tabReport": {
-        "message": "Raportează"
-    },
-    "generalSettingsGroup": {
-        "message": "Setări generale"
-    },
-    "enableHideScrollbar": {
-        "message": "Ascunde implicit barele de derulare"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "Se aplică site-urilor fără regulă proprie."
-    },
-    "backupGroup": {
-        "message": "Copie de rezervă și restaurare"
-    },
-    "backupDesc": {
-        "message": "Exportați sau importați configurația ScrollHide și regulile pentru site-uri."
-    },
-    "backupExport": {
-        "message": "Copie de rezervă în fișier"
-    },
-    "backupImport": {
-        "message": "Restaurează din fișier"
-    },
-    "backupReset": {
-        "message": "Resetează la valorile implicite"
-    },
-    "btnImportAppend": {
-        "message": "Importă și adaugă"
-    },
-    "btnExport": {
-        "message": "Exportă"
-    },
-    "reportDesc": {
-        "message": "Ai găsit un site unde barele de derulare sunt încă vizibile sau ai întâmpinat o eroare? Trimite un raport ca să putem adăuga suport și să îmbunătățim compatibilitatea!"
-    },
-    "btnCopySystemInfo": {
-        "message": "Copiază informațiile despre sistem"
-    },
-    "shortcutsGroup": {
-        "message": "Comenzi rapide de la tastatură"
-    },
-    "shortcutsDesc": {
-        "message": "Pornește rapid funcțiile ScrollHide cu comenzi rapide configurabile."
-    },
-    "btnConfigureShortcuts": {
-        "message": "Configurează"
-    },
-    "buyMeACoffee": {
-        "message": "Cumpără-mi o cafea"
-    },
     "toggleHide": {
         "message": "Ascunde"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Modificări salvate"
     },
-    "msgInvalidConfig": {
-        "message": "Fișier de configurare nevalid."
-    },
-    "msgSettingsRestored": {
-        "message": "Setările au fost restaurate cu succes!"
-    },
-    "msgBackupParseFailed": {
-        "message": "Fișierul JSON de rezervă nu a putut fi analizat."
-    },
-    "msgConfirmReset": {
-        "message": "Sigur doriți să resetați toate setările și regulile pentru site-uri la valorile implicite?"
-    },
-    "msgNoValidDomains": {
-        "message": "Nu s-au găsit intrări de domeniu valide în fișier."
-    },
-    "msgImportedDomains": {
-        "message": "Au fost importate $COUNT$ domenii",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Copiat!"
-    },
-    "btnRateExtension": {
-        "message": "Evaluează extensia"
-    },
-    "rateExtensionTitle": {
-        "message": "Evaluează în magazin"
-    },
-    "githubRepoTitle": {
-        "message": "Depozit GitHub"
-    },
     "toggleScrollbarTitle": {
         "message": "Comută ascunderea barei de derulare"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Reguli pentru site-uri"
     },
-    "rulesDesc": {
-        "message": "Ascunde sau afișează barele de derulare pe anumite site-uri. Celelalte site-uri urmează setarea implicită din „Setări generale”. Se aplică regula cea mai specifică."
+    "btnApply": {
+        "message": "Aplică"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com sau *.example.com"
+    "btnRevert": {
+        "message": "Revino"
     },
-    "btnAddRule": {
-        "message": "Adaugă"
-    },
-    "btnRemoveRule": {
-        "message": "Elimină regula"
-    },
-    "rulesEmpty": {
-        "message": "Nicio regulă pentru site-uri încă."
-    },
-    "msgInvalidDomain": {
-        "message": "Introduceți un domeniu valid, de ex. example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "Fișier nevalid. Se așteaptă o regulă pe linie (example.com hide), un array JSON de domenii sau o copie de rezervă a setărilor."
-    },
-    "ruleNotice": {
-        "message": "Regulă site: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "Rândul $LINE$: scrie ca example.com = 1 sau example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "Rândul $LINE$: acest site este deja în listă",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "Acest site"
-    },
-    "ruleDefault": {
-        "message": "Implicit"
     },
     "allSitesLabel": {
         "message": "Toate site-urile"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Bare de derulare afișate"
-    },
-    "powerHintHidden": {
-        "message": "Dă clic pentru a le afișa aici"
-    },
-    "powerHintShown": {
-        "message": "Dă clic pentru a le ascunde aici"
     }
 }

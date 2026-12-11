@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "หน้าไม่ถูกต้อง"
     },
-    "reloadTab": {
-        "message": "โหลดหน้านี้ใหม่"
-    },
-    "settings": {
-        "message": "แดชบอร์ด"
-    },
-    "themeTitle": {
-        "message": "ธีม"
-    },
-    "themeDesc": {
-        "message": "เลือกธีมรูปลักษณ์: ค่าเริ่มต้นของระบบ, โหมดสว่าง หรือโหมดมืด"
-    },
-    "themeSystem": {
-        "message": "ค่าเริ่มต้นของระบบ"
-    },
-    "themeLight": {
-        "message": "โหมดสว่าง"
-    },
-    "themeDark": {
-        "message": "โหมดมืด"
-    },
-    "tabReport": {
-        "message": "รายงานปัญหา"
-    },
-    "generalSettingsGroup": {
-        "message": "การตั้งค่าทั่วไป"
-    },
-    "enableHideScrollbar": {
-        "message": "ซ่อนแถบเลื่อนเป็นค่าเริ่มต้น"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "ใช้กับเว็บไซต์ที่ไม่มีกฎ"
-    },
-    "backupGroup": {
-        "message": "การสำรองข้อมูลและการกู้คืน"
-    },
-    "backupDesc": {
-        "message": "ส่งออกหรือนำเข้าการกำหนดค่า ScrollHide และกฎของเว็บไซต์"
-    },
-    "backupExport": {
-        "message": "สำรองข้อมูลไปยังไฟล์"
-    },
-    "backupImport": {
-        "message": "กู้คืนจากไฟล์"
-    },
-    "backupReset": {
-        "message": "รีเซ็ตเป็นค่าเริ่มต้น"
-    },
-    "btnImportAppend": {
-        "message": "นำเข้าและต่อท้าย"
-    },
-    "btnExport": {
-        "message": "ส่งออก"
-    },
-    "reportDesc": {
-        "message": "พบเว็บไซต์ที่ยังแสดงแถบเลื่อนหรือพบบั๊ก? ส่งรายงานเพื่อให้เราปรับปรุงความเข้ากันได้!"
-    },
-    "btnCopySystemInfo": {
-        "message": "คัดลอกข้อมูลระบบ"
-    },
-    "shortcutsGroup": {
-        "message": "แป้นพิมพ์ลัด"
-    },
-    "shortcutsDesc": {
-        "message": "เรียกใช้ฟีเจอร์ ScrollHide ได้อย่างรวดเร็วด้วยแป้นพิมพ์ลัดที่กำหนดเองได้"
-    },
-    "btnConfigureShortcuts": {
-        "message": "กำหนดค่า"
-    },
-    "buyMeACoffee": {
-        "message": "เลี้ยงกาแฟฉัน"
-    },
     "toggleHide": {
         "message": "ซ่อน"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "บันทึกการเปลี่ยนแปลงแล้ว"
     },
-    "msgInvalidConfig": {
-        "message": "ไฟล์การกำหนดค่าไม่ถูกต้อง"
-    },
-    "msgSettingsRestored": {
-        "message": "กู้คืนการตั้งค่าสำเร็จ!"
-    },
-    "msgBackupParseFailed": {
-        "message": "แยกวิเคราะห์ไฟล์ JSON สำรองไม่สำเร็จ"
-    },
-    "msgConfirmReset": {
-        "message": "แน่ใจหรือไม่ว่าต้องการรีเซ็ตการตั้งค่าและกฎของเว็บไซต์ทั้งหมดเป็นค่าเริ่มต้น?"
-    },
-    "msgNoValidDomains": {
-        "message": "ไม่พบโดเมนที่ถูกต้องในไฟล์"
-    },
-    "msgImportedDomains": {
-        "message": "นำเข้า $COUNT$ โดเมนแล้ว",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "คัดลอกแล้ว!"
-    },
-    "btnRateExtension": {
-        "message": "ให้คะแนนส่วนขยาย"
-    },
-    "rateExtensionTitle": {
-        "message": "ให้คะแนนในสโตร์"
-    },
-    "githubRepoTitle": {
-        "message": "ที่เก็บ GitHub"
-    },
     "toggleScrollbarTitle": {
         "message": "สลับการซ่อนแถบเลื่อน"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "กฎของเว็บไซต์"
     },
-    "rulesDesc": {
-        "message": "ซ่อนหรือแสดงแถบเลื่อนบนเว็บไซต์ที่ระบุ เว็บไซต์อื่นจะใช้ค่าเริ่มต้นใน \"การตั้งค่าทั่วไป\" กฎที่เจาะจงที่สุดจะถูกใช้"
+    "btnApply": {
+        "message": "ใช้"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com หรือ *.example.com"
+    "btnRevert": {
+        "message": "ย้อนกลับ"
     },
-    "btnAddRule": {
-        "message": "เพิ่ม"
-    },
-    "btnRemoveRule": {
-        "message": "ลบกฎ"
-    },
-    "rulesEmpty": {
-        "message": "ยังไม่มีกฎของเว็บไซต์"
-    },
-    "msgInvalidDomain": {
-        "message": "ป้อนโดเมนที่ถูกต้อง เช่น example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "ไฟล์ไม่ถูกต้อง ต้องเป็นกฎหนึ่งข้อต่อบรรทัด (example.com hide) อาร์เรย์ JSON ของโดเมน หรือไฟล์สำรองการตั้งค่า"
-    },
-    "ruleNotice": {
-        "message": "กฎของเว็บไซต์: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "บรรทัด $LINE$: เขียนเป็น example.com = 1 หรือ example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "บรรทัด $LINE$: เว็บไซต์นี้อยู่ในรายการแล้ว",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "เว็บไซต์นี้"
-    },
-    "ruleDefault": {
-        "message": "ค่าเริ่มต้น"
     },
     "allSitesLabel": {
         "message": "ทุกเว็บไซต์"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "แสดงแถบเลื่อนอยู่"
-    },
-    "powerHintHidden": {
-        "message": "คลิกเพื่อแสดงที่นี่"
-    },
-    "powerHintShown": {
-        "message": "คลิกเพื่อซ่อนที่นี่"
     }
 }

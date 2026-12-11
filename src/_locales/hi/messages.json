@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "अमान्य पृष्ठ"
     },
-    "reloadTab": {
-        "message": "पृष्ठ पुनः लोड करें"
-    },
-    "settings": {
-        "message": "डैशबोर्ड"
-    },
-    "themeTitle": {
-        "message": "थीम"
-    },
-    "themeDesc": {
-        "message": "थीम चुनें: सिस्टम डिफ़ॉल्ट, लाइट या डार्क"
-    },
-    "themeSystem": {
-        "message": "सिस्टम डिफ़ॉल्ट"
-    },
-    "themeLight": {
-        "message": "लाइट"
-    },
-    "themeDark": {
-        "message": "डार्क"
-    },
-    "tabReport": {
-        "message": "रिपोर्ट करें"
-    },
-    "generalSettingsGroup": {
-        "message": "सामान्य सेटिंग्स"
-    },
-    "enableHideScrollbar": {
-        "message": "डिफ़ॉल्ट रूप से स्क्रॉलबार छिपाएँ"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "उन साइटों पर लागू होता है जिनका कोई नियम नहीं है।"
-    },
-    "backupGroup": {
-        "message": "बैकअप और पुनर्स्थापना"
-    },
-    "backupDesc": {
-        "message": "अपना ScrollHide कॉन्फ़िगरेशन और साइट नियम निर्यात या आयात करें।"
-    },
-    "backupExport": {
-        "message": "फ़ाइल में बैकअप लें"
-    },
-    "backupImport": {
-        "message": "फ़ाइल से पुनर्स्थापित करें"
-    },
-    "backupReset": {
-        "message": "डिफ़ॉल्ट पर रीसेट करें"
-    },
-    "btnImportAppend": {
-        "message": "आयात करें और जोड़ें"
-    },
-    "btnExport": {
-        "message": "निर्यात करें"
-    },
-    "reportDesc": {
-        "message": "क्या आपको कोई ऐसी वेबसाइट मिली जहाँ स्क्रॉलबार अभी भी दिखाई दे रहे हैं? अनुकूलता सुधारने के लिए रिपोर्ट सबमिट करें!"
-    },
-    "btnCopySystemInfo": {
-        "message": "सिस्टम जानकारी कॉपी करें"
-    },
-    "shortcutsGroup": {
-        "message": "कीबोर्ड शॉर्टकट"
-    },
-    "shortcutsDesc": {
-        "message": "कॉन्फ़िगर करने योग्य कीबोर्ड शॉर्टकट से ScrollHide की सुविधाएँ तेज़ी से चलाएँ।"
-    },
-    "btnConfigureShortcuts": {
-        "message": "कॉन्फ़िगर करें"
-    },
-    "buyMeACoffee": {
-        "message": "मुझे एक कॉफ़ी पिलाएँ"
-    },
     "toggleHide": {
         "message": "छिपाएँ"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "बदलाव सहेजे गए"
     },
-    "msgInvalidConfig": {
-        "message": "अमान्य कॉन्फ़िगरेशन फ़ाइल।"
-    },
-    "msgSettingsRestored": {
-        "message": "सेटिंग सफलतापूर्वक पुनर्स्थापित हुईं!"
-    },
-    "msgBackupParseFailed": {
-        "message": "बैकअप JSON फ़ाइल पढ़ने में विफल।"
-    },
-    "msgConfirmReset": {
-        "message": "क्या आप वाकई सभी सेटिंग्स और साइट नियमों को डिफ़ॉल्ट पर रीसेट करना चाहते हैं?"
-    },
-    "msgNoValidDomains": {
-        "message": "फ़ाइल में कोई मान्य डोमेन प्रविष्टि नहीं मिली।"
-    },
-    "msgImportedDomains": {
-        "message": "$COUNT$ डोमेन आयात किए गए",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "कॉपी हो गया!"
-    },
-    "btnRateExtension": {
-        "message": "एक्सटेंशन को रेट करें"
-    },
-    "rateExtensionTitle": {
-        "message": "स्टोर पर रेट करें"
-    },
-    "githubRepoTitle": {
-        "message": "GitHub रिपॉज़िटरी"
-    },
     "toggleScrollbarTitle": {
         "message": "स्क्रॉलबार छिपाना चालू/बंद करें"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "साइट नियम"
     },
-    "rulesDesc": {
-        "message": "विशिष्ट साइटों पर स्क्रॉलबार छिपाएँ या दिखाएँ। अन्य साइटें \"सामान्य सेटिंग्स\" में दिए डिफ़ॉल्ट का पालन करती हैं। सबसे विशिष्ट नियम लागू होता है।"
+    "btnApply": {
+        "message": "लागू करें"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com या *.example.com"
+    "btnRevert": {
+        "message": "पहले जैसा करें"
     },
-    "btnAddRule": {
-        "message": "जोड़ें"
-    },
-    "btnRemoveRule": {
-        "message": "नियम हटाएँ"
-    },
-    "rulesEmpty": {
-        "message": "अभी कोई साइट नियम नहीं है।"
-    },
-    "msgInvalidDomain": {
-        "message": "मान्य डोमेन दर्ज करें, जैसे example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "अमान्य फ़ाइल। हर पंक्ति में एक नियम (example.com hide), डोमेन की JSON सूची, या सेटिंग्स बैकअप अपेक्षित है।"
-    },
-    "ruleNotice": {
-        "message": "साइट नियम: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "पंक्ति $LINE$: इसे example.com = 1 या example.com = 0 की तरह लिखें",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "पंक्ति $LINE$: यह साइट पहले से सूची में है",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "यह साइट"
-    },
-    "ruleDefault": {
-        "message": "डिफ़ॉल्ट"
     },
     "allSitesLabel": {
         "message": "सभी साइटें"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "स्क्रॉलबार दिख रहे हैं"
-    },
-    "powerHintHidden": {
-        "message": "यहाँ दिखाने के लिए क्लिक करें"
-    },
-    "powerHintShown": {
-        "message": "यहाँ छिपाने के लिए क्लिक करें"
     }
 }

@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Ogiltig sida"
     },
-    "reloadTab": {
-        "message": "Ladda om sidan"
-    },
-    "settings": {
-        "message": "Instrumentpanel"
-    },
-    "themeTitle": {
-        "message": "Tema"
-    },
-    "themeDesc": {
-        "message": "Välj utseende: systemstandard, ljust eller mörkt"
-    },
-    "themeSystem": {
-        "message": "Systemstandard"
-    },
-    "themeLight": {
-        "message": "Ljust"
-    },
-    "themeDark": {
-        "message": "Mörkt"
-    },
-    "tabReport": {
-        "message": "Rapportera"
-    },
-    "generalSettingsGroup": {
-        "message": "Allmänna inställningar"
-    },
-    "enableHideScrollbar": {
-        "message": "Dölj rullningslister som standard"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "Gäller webbplatser utan egen regel."
-    },
-    "backupGroup": {
-        "message": "Säkerhetskopiering och återställning"
-    },
-    "backupDesc": {
-        "message": "Exportera eller importera din ScrollHide-konfiguration och dina webbplatsregler."
-    },
-    "backupExport": {
-        "message": "Säkerhetskopiera till fil"
-    },
-    "backupImport": {
-        "message": "Återställ från fil"
-    },
-    "backupReset": {
-        "message": "Återställ till standard"
-    },
-    "btnImportAppend": {
-        "message": "Importera och lägg till"
-    },
-    "btnExport": {
-        "message": "Exportera"
-    },
-    "reportDesc": {
-        "message": "Hittade du en webbplats där rullningslister fortfarande syns, eller stötte du på ett fel? Skicka en rapport så att vi kan lägga till stöd och förbättra kompatibiliteten!"
-    },
-    "btnCopySystemInfo": {
-        "message": "Kopiera systeminformation"
-    },
-    "shortcutsGroup": {
-        "message": "Kortkommandon"
-    },
-    "shortcutsDesc": {
-        "message": "Starta snabbt ScrollHide-funktioner med anpassningsbara kortkommandon."
-    },
-    "btnConfigureShortcuts": {
-        "message": "Konfigurera"
-    },
-    "buyMeACoffee": {
-        "message": "Köp en kaffe"
-    },
     "toggleHide": {
         "message": "Dölj"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Ändringar sparade"
     },
-    "msgInvalidConfig": {
-        "message": "Ogiltig konfigurationsfil."
-    },
-    "msgSettingsRestored": {
-        "message": "Inställningarna återställdes!"
-    },
-    "msgBackupParseFailed": {
-        "message": "Det gick inte att tolka JSON-säkerhetskopian."
-    },
-    "msgConfirmReset": {
-        "message": "Vill du verkligen återställa alla inställningar och webbplatsregler till standard?"
-    },
-    "msgNoValidDomains": {
-        "message": "Inga giltiga domänposter hittades i filen."
-    },
-    "msgImportedDomains": {
-        "message": "$COUNT$ domän(er) importerade",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Kopierat!"
-    },
-    "btnRateExtension": {
-        "message": "Betygsätt tillägget"
-    },
-    "rateExtensionTitle": {
-        "message": "Betygsätt i butiken"
-    },
-    "githubRepoTitle": {
-        "message": "GitHub-arkiv"
-    },
     "toggleScrollbarTitle": {
         "message": "Slå på/av döljning av rullningslist"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Webbplatsregler"
     },
-    "rulesDesc": {
-        "message": "Dölj eller visa rullningslister på vissa webbplatser. Övriga webbplatser följer standardvalet under ”Allmänna inställningar”. Den mest specifika regeln gäller."
+    "btnApply": {
+        "message": "Verkställ"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com eller *.example.com"
+    "btnRevert": {
+        "message": "Återställ"
     },
-    "btnAddRule": {
-        "message": "Lägg till"
-    },
-    "btnRemoveRule": {
-        "message": "Ta bort regel"
-    },
-    "rulesEmpty": {
-        "message": "Inga webbplatsregler ännu."
-    },
-    "msgInvalidDomain": {
-        "message": "Ange en giltig domän, t.ex. example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "Ogiltig fil. En regel per rad (example.com hide), en JSON-array med domäner eller en säkerhetskopia av inställningarna förväntades."
-    },
-    "ruleNotice": {
-        "message": "Webbplatsregel: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "Rad $LINE$: skriv som example.com = 1 eller example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "Rad $LINE$: den här webbplatsen finns redan i listan",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "Den här webbplatsen"
-    },
-    "ruleDefault": {
-        "message": "Standard"
     },
     "allSitesLabel": {
         "message": "Alla webbplatser"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Rullningslister visas"
-    },
-    "powerHintHidden": {
-        "message": "Klicka för att visa dem här"
-    },
-    "powerHintShown": {
-        "message": "Klicka för att dölja dem här"
     }
 }

@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Недопустимая страница"
     },
-    "reloadTab": {
-        "message": "Перезагрузить страницу"
-    },
-    "settings": {
-        "message": "Панель управления"
-    },
-    "themeTitle": {
-        "message": "Тема оформления"
-    },
-    "themeDesc": {
-        "message": "Выберите тему: Системная, Светлая или Темная"
-    },
-    "themeSystem": {
-        "message": "Как в системе"
-    },
-    "themeLight": {
-        "message": "Светлая"
-    },
-    "themeDark": {
-        "message": "Темная"
-    },
-    "tabReport": {
-        "message": "Отчет об ошибке"
-    },
-    "generalSettingsGroup": {
-        "message": "Основные настройки"
-    },
-    "enableHideScrollbar": {
-        "message": "Скрывать полосы прокрутки по умолчанию"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "Действует для сайтов без собственного правила."
-    },
-    "backupGroup": {
-        "message": "Резервное копирование и восстановление"
-    },
-    "backupDesc": {
-        "message": "Экспорт или импорт конфигурации ScrollHide и правил для сайтов."
-    },
-    "backupExport": {
-        "message": "Создать резервную копию"
-    },
-    "backupImport": {
-        "message": "Восстановить из файла"
-    },
-    "backupReset": {
-        "message": "Сбросить настройки по умолчанию"
-    },
-    "btnImportAppend": {
-        "message": "Импортировать и добавить"
-    },
-    "btnExport": {
-        "message": "Экспорт"
-    },
-    "reportDesc": {
-        "message": "Нашли сайт с видимыми полосами прокрутки или баг? Отправьте отчет для улучшения совместимости!"
-    },
-    "btnCopySystemInfo": {
-        "message": "Копировать данные о системе"
-    },
-    "shortcutsGroup": {
-        "message": "Сочетания клавиш"
-    },
-    "shortcutsDesc": {
-        "message": "Быстро запускайте функции ScrollHide с помощью настраиваемых сочетаний клавиш."
-    },
-    "btnConfigureShortcuts": {
-        "message": "Настроить"
-    },
-    "buyMeACoffee": {
-        "message": "Угостить кофе"
-    },
     "toggleHide": {
         "message": "Скрыть"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Изменения сохранены"
     },
-    "msgInvalidConfig": {
-        "message": "Недопустимый файл конфигурации."
-    },
-    "msgSettingsRestored": {
-        "message": "Настройки успешно восстановлены!"
-    },
-    "msgBackupParseFailed": {
-        "message": "Не удалось разобрать JSON-файл резервной копии."
-    },
-    "msgConfirmReset": {
-        "message": "Вы уверены, что хотите сбросить все настройки и правила для сайтов?"
-    },
-    "msgNoValidDomains": {
-        "message": "В файле не найдено допустимых доменов."
-    },
-    "msgImportedDomains": {
-        "message": "Импортировано доменов: $COUNT$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Скопировано!"
-    },
-    "btnRateExtension": {
-        "message": "Оценить расширение"
-    },
-    "rateExtensionTitle": {
-        "message": "Оценить в магазине"
-    },
-    "githubRepoTitle": {
-        "message": "Репозиторий GitHub"
-    },
     "toggleScrollbarTitle": {
         "message": "Переключить скрытие полосы прокрутки"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Правила для сайтов"
     },
-    "rulesDesc": {
-        "message": "Скрывайте или показывайте полосы прокрутки на отдельных сайтах. Остальные сайты следуют значению по умолчанию в разделе «Основные настройки». Действует самое точное правило."
+    "btnApply": {
+        "message": "Применить"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com или *.example.com"
+    "btnRevert": {
+        "message": "Отменить"
     },
-    "btnAddRule": {
-        "message": "Добавить"
-    },
-    "btnRemoveRule": {
-        "message": "Удалить правило"
-    },
-    "rulesEmpty": {
-        "message": "Правил для сайтов пока нет."
-    },
-    "msgInvalidDomain": {
-        "message": "Введите корректный домен, например example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "Неверный файл. Ожидается одно правило на строку (example.com hide), JSON-массив доменов или резервная копия настроек."
-    },
-    "ruleNotice": {
-        "message": "Правило сайта: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "Строка $LINE$: пишите как example.com = 1 или example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "Строка $LINE$: этот сайт уже есть в списке",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "Этот сайт"
-    },
-    "ruleDefault": {
-        "message": "По умолчанию"
     },
     "allSitesLabel": {
         "message": "Все сайты"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Полосы прокрутки видны"
-    },
-    "powerHintHidden": {
-        "message": "Нажмите, чтобы показать их здесь"
-    },
-    "powerHintShown": {
-        "message": "Нажмите, чтобы скрыть их здесь"
     }
 }

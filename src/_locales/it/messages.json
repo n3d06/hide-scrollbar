@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Pagina non valida"
     },
-    "reloadTab": {
-        "message": "Ricarica pagina"
-    },
-    "settings": {
-        "message": "Dashboard"
-    },
-    "themeTitle": {
-        "message": "Tema"
-    },
-    "themeDesc": {
-        "message": "Scegli il tema: Predefinito di sistema, Chiaro o Scuro"
-    },
-    "themeSystem": {
-        "message": "Predefinito di sistema"
-    },
-    "themeLight": {
-        "message": "Chiaro"
-    },
-    "themeDark": {
-        "message": "Scuro"
-    },
-    "tabReport": {
-        "message": "Segnala"
-    },
-    "generalSettingsGroup": {
-        "message": "Impostazioni Generali"
-    },
-    "enableHideScrollbar": {
-        "message": "Nascondi le barre di scorrimento per impostazione predefinita"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "Vale per i siti senza una regola."
-    },
-    "backupGroup": {
-        "message": "Backup e Ripristino"
-    },
-    "backupDesc": {
-        "message": "Esporta o importa la configurazione di ScrollHide e le regole dei siti."
-    },
-    "backupExport": {
-        "message": "Backup su file"
-    },
-    "backupImport": {
-        "message": "Ripristina da file"
-    },
-    "backupReset": {
-        "message": "Ripristina impostazioni predefinite"
-    },
-    "btnImportAppend": {
-        "message": "Importa e aggiungi"
-    },
-    "btnExport": {
-        "message": "Esporta"
-    },
-    "reportDesc": {
-        "message": "Hai trovato un sito con barre visibili o un bug? Invia una segnalazione per migliorare la compatibilità!"
-    },
-    "btnCopySystemInfo": {
-        "message": "Copia info di sistema"
-    },
-    "shortcutsGroup": {
-        "message": "Scorciatoie da tastiera"
-    },
-    "shortcutsDesc": {
-        "message": "Attiva rapidamente le funzioni di ScrollHide con scorciatoie da tastiera configurabili."
-    },
-    "btnConfigureShortcuts": {
-        "message": "Configura"
-    },
-    "buyMeACoffee": {
-        "message": "Offrimi un caffè"
-    },
     "toggleHide": {
         "message": "Nascondi"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Modifiche salvate"
     },
-    "msgInvalidConfig": {
-        "message": "File di configurazione non valido."
-    },
-    "msgSettingsRestored": {
-        "message": "Impostazioni ripristinate con successo!"
-    },
-    "msgBackupParseFailed": {
-        "message": "Impossibile analizzare il file JSON di backup."
-    },
-    "msgConfirmReset": {
-        "message": "Vuoi davvero ripristinare tutte le impostazioni e le regole dei siti ai valori predefiniti?"
-    },
-    "msgNoValidDomains": {
-        "message": "Nessun dominio valido trovato nel file."
-    },
-    "msgImportedDomains": {
-        "message": "Importati $COUNT$ domini",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Copiato!"
-    },
-    "btnRateExtension": {
-        "message": "Valuta l'estensione"
-    },
-    "rateExtensionTitle": {
-        "message": "Valuta nello store"
-    },
-    "githubRepoTitle": {
-        "message": "Repository GitHub"
-    },
     "toggleScrollbarTitle": {
         "message": "Attiva/disattiva nascondi barra di scorrimento"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Regole dei siti"
     },
-    "rulesDesc": {
-        "message": "Nascondi o mostra le barre di scorrimento su siti specifici. Gli altri siti seguono l’impostazione predefinita in «Impostazioni Generali». Vale la regola più specifica."
+    "btnApply": {
+        "message": "Applica"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com o *.example.com"
+    "btnRevert": {
+        "message": "Ripristina"
     },
-    "btnAddRule": {
-        "message": "Aggiungi"
-    },
-    "btnRemoveRule": {
-        "message": "Rimuovi regola"
-    },
-    "rulesEmpty": {
-        "message": "Nessuna regola per ora."
-    },
-    "msgInvalidDomain": {
-        "message": "Inserisci un dominio valido, ad esempio example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "File non valido. È prevista una regola per riga (example.com hide), un array JSON di domini o un backup delle impostazioni."
-    },
-    "ruleNotice": {
-        "message": "Regola del sito: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "Riga $LINE$: scrivila come example.com = 1 o example.com = 0",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "Riga $LINE$: questo sito è già nell'elenco",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "Questo sito"
-    },
-    "ruleDefault": {
-        "message": "Predefinito"
     },
     "allSitesLabel": {
         "message": "Tutti i siti"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Barre di scorrimento visibili"
-    },
-    "powerHintHidden": {
-        "message": "Fai clic per mostrarle qui"
-    },
-    "powerHintShown": {
-        "message": "Fai clic per nasconderle qui"
     }
 }

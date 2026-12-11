@@ -11,78 +11,6 @@
     "cantAddPage": {
         "message": "Ungültige Seite"
     },
-    "reloadTab": {
-        "message": "Seite neu laden"
-    },
-    "settings": {
-        "message": "Dashboard"
-    },
-    "themeTitle": {
-        "message": "Design"
-    },
-    "themeDesc": {
-        "message": "Design auswählen: Systemstandard, Hell oder Dunkel"
-    },
-    "themeSystem": {
-        "message": "Systemstandard"
-    },
-    "themeLight": {
-        "message": "Hell"
-    },
-    "themeDark": {
-        "message": "Dunkel"
-    },
-    "tabReport": {
-        "message": "Problem melden"
-    },
-    "generalSettingsGroup": {
-        "message": "Allgemeine Einstellungen"
-    },
-    "enableHideScrollbar": {
-        "message": "Bildlaufleisten standardmäßig ausblenden"
-    },
-    "enableHideScrollbarDesc": {
-        "message": "Gilt für Websites ohne eigene Regel."
-    },
-    "backupGroup": {
-        "message": "Sicherung und Wiederherstellung"
-    },
-    "backupDesc": {
-        "message": "Exportiere oder importiere deine ScrollHide-Konfiguration und Website-Regeln."
-    },
-    "backupExport": {
-        "message": "In Datei sichern"
-    },
-    "backupImport": {
-        "message": "Aus Datei wiederherstellen"
-    },
-    "backupReset": {
-        "message": "Auf Standardwerte zurücksetzen"
-    },
-    "btnImportAppend": {
-        "message": "Importieren und anhängen"
-    },
-    "btnExport": {
-        "message": "Exportieren"
-    },
-    "reportDesc": {
-        "message": "Haben Sie eine Website mit sichtbaren Scrollleisten oder einen Fehler gefunden? Senden Sie einen Bericht für bessere Kompatibilität!"
-    },
-    "btnCopySystemInfo": {
-        "message": "Systeminfo kopieren"
-    },
-    "shortcutsGroup": {
-        "message": "Tastenkombinationen"
-    },
-    "shortcutsDesc": {
-        "message": "Starten Sie ScrollHide-Funktionen schnell über konfigurierbare Tastenkombinationen."
-    },
-    "btnConfigureShortcuts": {
-        "message": "Konfigurieren"
-    },
-    "buyMeACoffee": {
-        "message": "Kaffee spendieren"
-    },
     "toggleHide": {
         "message": "Ausblenden"
     },
@@ -98,41 +26,6 @@
     "msgChangesSaved": {
         "message": "Änderungen gespeichert"
     },
-    "msgInvalidConfig": {
-        "message": "Ungültige Konfigurationsdatei."
-    },
-    "msgSettingsRestored": {
-        "message": "Einstellungen erfolgreich wiederhergestellt!"
-    },
-    "msgBackupParseFailed": {
-        "message": "Die JSON-Sicherungsdatei konnte nicht gelesen werden."
-    },
-    "msgConfirmReset": {
-        "message": "Möchtest du wirklich alle Einstellungen und Website-Regeln auf die Standardwerte zurücksetzen?"
-    },
-    "msgNoValidDomains": {
-        "message": "Keine gültigen Domain-Einträge in der Datei gefunden."
-    },
-    "msgImportedDomains": {
-        "message": "$COUNT$ Domain(s) importiert",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "msgCopied": {
-        "message": "Kopiert!"
-    },
-    "btnRateExtension": {
-        "message": "Erweiterung bewerten"
-    },
-    "rateExtensionTitle": {
-        "message": "Im Store bewerten"
-    },
-    "githubRepoTitle": {
-        "message": "GitHub-Repository"
-    },
     "toggleScrollbarTitle": {
         "message": "Ausblenden der Bildlaufleiste umschalten"
     },
@@ -142,40 +35,32 @@
     "tabRules": {
         "message": "Website-Regeln"
     },
-    "rulesDesc": {
-        "message": "Bildlaufleisten auf bestimmten Websites aus- oder einblenden. Andere Websites folgen der Standardeinstellung unter „Allgemeine Einstellungen“. Die spezifischste Regel gilt."
+    "btnApply": {
+        "message": "Übernehmen"
     },
-    "ruleDomainPlaceholder": {
-        "message": "example.com oder *.example.com"
+    "btnRevert": {
+        "message": "Zurücksetzen"
     },
-    "btnAddRule": {
-        "message": "Hinzufügen"
-    },
-    "btnRemoveRule": {
-        "message": "Regel entfernen"
-    },
-    "rulesEmpty": {
-        "message": "Noch keine Website-Regeln."
-    },
-    "msgInvalidDomain": {
-        "message": "Gib eine gültige Domain ein, z. B. example.com"
-    },
-    "msgInvalidRulesFile": {
-        "message": "Ungültige Datei. Erwartet wird eine Regel pro Zeile (example.com hide), ein JSON-Array mit Domains oder eine Sicherung der Einstellungen."
-    },
-    "ruleNotice": {
-        "message": "Website-Regel: $RULE$",
+    "msgRuleLineFormat": {
+        "message": "Zeile $LINE$: als example.com = 1 oder example.com = 0 schreiben",
         "placeholders": {
-            "rule": {
-                "content": "$1"
+            "line": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "msgRuleLineDuplicate": {
+        "message": "Zeile $LINE$: diese Website steht schon in der Liste",
+        "placeholders": {
+            "line": {
+                "content": "$1",
+                "example": "3"
             }
         }
     },
     "siteRuleLabel": {
         "message": "Diese Website"
-    },
-    "ruleDefault": {
-        "message": "Standard"
     },
     "allSitesLabel": {
         "message": "Alle Websites"
@@ -185,11 +70,5 @@
     },
     "statusShown": {
         "message": "Bildlaufleisten sichtbar"
-    },
-    "powerHintHidden": {
-        "message": "Klicken, um sie hier anzuzeigen"
-    },
-    "powerHintShown": {
-        "message": "Klicken, um sie hier auszublenden"
     }
 }

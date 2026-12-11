@@ -13,13 +13,11 @@
    * @returns {SyncState}
    */
   const normalizeSyncState = (raw) => {
-    const { THEMES } = getConstants();
     /** @type {Record<string, any>} */
     const state = raw && typeof raw === 'object' ? raw : {};
     return {
       scrollbarHidden: state.scrollbarHidden !== false,
       rules: globalThis.ScrollHideWhitelist.normalizeRules(state.rules),
-      theme: THEMES.includes(state.theme) ? state.theme : 'system',
     };
   };
 
@@ -37,25 +35,6 @@
       Object.fromEntries(whitelist.map((domain) => [domain, value])),
     );
     return listMode === 'include' ? { rules, scrollbarHidden: false } : { rules };
-  };
-
-  /**
-   * Settings to restore from a backup file. Only keys present and valid in the file are
-   * returned, so a partial backup leaves the other settings alone. Null if it is not an object.
-   * @param {any} data parsed JSON
-   * @returns {Partial<SyncState> | null}
-   */
-  const parseBackup = (data) => {
-    if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
-    const { THEMES } = getConstants();
-    /** @type {Partial<SyncState>} */
-    const next = {};
-    if (typeof data.scrollbarHidden === 'boolean') next.scrollbarHidden = data.scrollbarHidden;
-    if (data.rules && typeof data.rules === 'object')
-      next.rules = globalThis.ScrollHideWhitelist.normalizeRules(data.rules);
-    else Object.assign(next, fromLegacy(data));
-    if (THEMES.includes(data.theme)) next.theme = data.theme;
-    return next;
   };
 
   /** Convert stored settings from before site rules, once (no-op when "rules" exists). */
@@ -77,33 +56,10 @@
     if (hasStorage()) await chrome.storage.sync.set(value);
   };
 
-  /**
-   * @param {string} theme
-   * @param {Pick<Element, 'setAttribute' | 'removeAttribute'>} [target]
-   */
-  const applyTheme = (theme, target = globalThis.document?.documentElement) => {
-    if (!target) return;
-    if (theme === 'light' || theme === 'dark') {
-      target.setAttribute('data-theme', theme);
-    } else {
-      target.removeAttribute('data-theme');
-    }
-    // Remembered for shared/boot.js, which sets it before the next page paints
-    if (target === globalThis.document?.documentElement) {
-      try {
-        localStorage.setItem('scrollhide.theme', theme);
-      } catch {
-        // No storage: the next load starts from the system theme
-      }
-    }
-  };
-
   const ScrollHideStorage = {
-    applyTheme,
     getSyncState,
     migrateLegacySettings,
     normalizeSyncState,
-    parseBackup,
     setSyncValue,
   };
 

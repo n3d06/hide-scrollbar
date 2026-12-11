@@ -14,12 +14,12 @@ const {
   isRestrictedUrl,
   matchingRule,
   normalizeRules,
-  parseRulesFile,
+  parseRulesText,
   resolveHide,
   ruleKey,
   rulesToScopes,
+  rulesToText,
   sanitizeDomain,
-  serializeRules,
   setSiteRule,
   shouldHideOn,
 } = globalThis.ScrollHideWhitelist;
@@ -411,45 +411,6 @@ describe('describeUrl', () => {
   });
 });
 
-describe('parseRulesFile and serializeRules', () => {
-  test('text: "domain hide|show" per line; a bare domain is a "show" rule', () => {
-    assert.deepEqual(parseRulesFile('youtube.com hide\n\n  b.com  \r\nc.com SHOW\n# note\nd.com\thide'), {
-      'b.com': 'show',
-      'c.com': 'show',
-      'd.com': 'hide',
-      'youtube.com': 'hide',
-    });
-  });
-
-  test('round-trips through serializeRules', () => {
-    const rules = { '*.b.org': 'show', 'a.com': 'hide' };
-    assert.equal(serializeRules(rules), '*.b.org show\na.com hide');
-    assert.deepEqual(parseRulesFile(serializeRules(rules)), rules);
-  });
-
-  test('JSON array of domains (old whitelist export)', () => {
-    assert.deepEqual(parseRulesFile('["a.com", "b.com"]'), { 'a.com': 'show', 'b.com': 'show' });
-  });
-
-  test('settings backup, new and old', () => {
-    assert.deepEqual(parseRulesFile('{"rules": {"a.com": "hide"}}'), { 'a.com': 'hide' });
-    assert.deepEqual(parseRulesFile('{"scrollbarHidden": true, "whitelist": ["a.com"]}'), { 'a.com': 'show' });
-  });
-
-  test('JSON object without rules is rejected', () => {
-    assert.equal(parseRulesFile('{"foo": 1}'), null);
-  });
-
-  test('text that only looks like JSON is read as lines', () => {
-    assert.deepEqual(parseRulesFile('[comment\na.com'), { 'a.com': 'show' });
-  });
-
-  test('empty file gives no rules', () => {
-    assert.deepEqual(parseRulesFile(''), {});
-    assert.deepEqual(parseRulesFile('   \n  '), {});
-  });
-});
-
 describe('internationalized domains (IDN)', () => {
   // Browsers report hostnames in punycode; users type the Unicode form
   test('a Unicode rule matches the punycode hostname', () => {
@@ -558,5 +519,36 @@ describe('applyInFrame', () => {
         assert.equal(frame.off, !resolveHide(host, rules, defaultHide), `host "${host}"`);
       }
     }
+  });
+});
+
+describe('rules as text', () => {
+  test('rulesToText writes one sorted line per rule, 1 = hide, 0 = show', () => {
+    assert.equal(rulesToText({ 'b.com': 'show', 'a.com': 'hide' }), 'a.com = 1\nb.com = 0');
+    assert.equal(rulesToText({}), '');
+  });
+
+  test('parseRulesText reads what rulesToText writes', () => {
+    const rules = { '*.google.com': 'hide', 'github.com': 'show', 'youtube.com': 'hide' };
+    assert.deepEqual(parseRulesText(rulesToText(rules)), { rules, errors: [] });
+  });
+
+  test('parseRulesText accepts loose spacing, blank lines, CRLF and URLs', () => {
+    const text = '  WWW.Example.com=1 \r\n\n\thttps://github.com/foo =   0\n';
+    assert.deepEqual(parseRulesText(text), { rules: { 'example.com': 'hide', 'github.com': 'show' }, errors: [] });
+  });
+
+  test('parseRulesText reports bad lines and repeated domains by line number', () => {
+    const text = ['a.com = 1', 'b.com = 2', 'just text', '= 1', 'www.a.com = 0', 'c.com 1', 'd.com = 0'].join('\n');
+    assert.deepEqual(parseRulesText(text), {
+      rules: { 'a.com': 'hide', 'd.com': 'show' },
+      errors: [
+        { line: 2, reason: 'format' },
+        { line: 3, reason: 'format' },
+        { line: 4, reason: 'format' },
+        { line: 5, reason: 'duplicate' },
+        { line: 6, reason: 'format' },
+      ],
+    });
   });
 });

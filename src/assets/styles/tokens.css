@@ -1,85 +1,65 @@
+/* Shared look for the popup and the site rules page, after the browser's own settings pages:
+   system font, flat cards on a tinted page, thin dividers, pill buttons, one blue accent. */
+
 :root {
   color-scheme: light;
-  --bg: #edf0f4;
-  --surface: #fbfeff;
-  --subtle: #dde2e7;
-  --hover: #dde2e7;
-  --active: #ccd2d7;
-  --text: #0a0d13;
-  --text-soft: #282b32;
-  --muted: #565b64;
-  --rule: #b9bec5;
-  --ink: #0a0d13;
-  --plate: #0a0d13;
-  --on-plate: #edf0f4;
-  --on-plate-muted: #a0a5ac;
-  --plate-rule: #34383f;
-  --plate-hover: #282b32;
-  --accent: #2055e1;
-  --accent-hover: #1a47c4;
-  --accent-soft: #d7e5ff;
-  --accent-contrast: #fcfeff;
-  --amber: #f4b522;
-  --on-amber: #0a0d13;
-  --focus: #2055e1;
-  --disabled-bg: #dde2e7;
-  --disabled-ink: #80858e;
-  --font: 'Chivo Mono', ui-monospace, 'Cascadia Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
-  --bar: 2px;
+  --bg: #f8fafd;
+  --surface: #ffffff;
+  --subtle: #f0f4f9;
+  --hover: rgb(31 31 31 / 0.06);
+  --active: rgb(31 31 31 / 0.12);
+  --text: #1f1f1f;
+  --muted: #5e5e5e;
+  --error: #b3261e;
+  --rule: #e3e3e3;
+  --outline: #c4c7c5;
+  --accent: #0b57d0;
+  --accent-hover: #0a4fbd;
+  --accent-soft: #d3e3fd;
+  --on-accent-soft: #041e49;
+  --accent-contrast: #ffffff;
+  --canvas: #eef2f8;
+  --tonal: #c2e7ff;
+  --on-tonal: #001d35;
+  --warn-soft: #ffefc9;
+  --on-warn-soft: #3d2c00;
+  --switch-off: #747775;
+  --disabled-bg: #e3e3e3;
+  --disabled-ink: #9a9a9a;
+  --focus: #0b57d0;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace;
+  --radius: 8px;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :root {
     color-scheme: dark;
-    --bg: #0c0d0f;
-    --surface: #141518;
-    --subtle: #1b1c1f;
-    --hover: #222327;
-    --active: #2b2c30;
-    --text: #eff1f4;
-    --text-soft: #d3d6da;
-    --muted: #a0a4aa;
-    --rule: #2e3034;
-    --ink: #eff1f4;
-    --plate: #1b1c1f;
-    --on-plate: #eff1f4;
-    --on-plate-muted: #a0a4aa;
-    --plate-rule: #3a3c41;
-    --plate-hover: #2b2c30;
-    --accent: #4a7dfa;
-    --accent-hover: #6390fb;
-    --accent-soft: #1a2440;
-    --accent-contrast: #0c0d0f;
-    --focus: #6390fb;
-    --disabled-bg: #1b1c1f;
-    --disabled-ink: #62666c;
+    --bg: #1f1f1f;
+    --surface: #2a2a2b;
+    --subtle: #333435;
+    --hover: rgb(227 227 227 / 0.08);
+    --active: rgb(227 227 227 / 0.14);
+    --text: #e3e3e3;
+    --muted: #b4b7b5;
+    --error: #f2b8b5;
+    --rule: #3c3d3e;
+    --outline: #8e918f;
+    --accent: #a8c7fa;
+    --accent-hover: #bdd5fb;
+    --accent-soft: #0b3b8c;
+    --on-accent-soft: #d3e3fd;
+    --accent-contrast: #062e6f;
+    --canvas: #161617;
+    --tonal: #004a77;
+    --on-tonal: #c2e7ff;
+    --warn-soft: #4a3b12;
+    --on-warn-soft: #ffefc9;
+    --switch-off: #8e918f;
+    --disabled-bg: #3c3d3e;
+    --disabled-ink: #7a7c7b;
+    --focus: #a8c7fa;
   }
-}
-
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --bg: #0c0d0f;
-  --surface: #141518;
-  --subtle: #1b1c1f;
-  --hover: #222327;
-  --active: #2b2c30;
-  --text: #eff1f4;
-  --text-soft: #d3d6da;
-  --muted: #a0a4aa;
-  --rule: #2e3034;
-  --ink: #eff1f4;
-  --plate: #1b1c1f;
-  --on-plate: #eff1f4;
-  --on-plate-muted: #a0a4aa;
-  --plate-rule: #3a3c41;
-  --plate-hover: #2b2c30;
-  --accent: #4a7dfa;
-  --accent-hover: #6390fb;
-  --accent-soft: #1a2440;
-  --accent-contrast: #0c0d0f;
-  --focus: #6390fb;
-  --disabled-bg: #1b1c1f;
-  --disabled-ink: #62666c;
 }
 
 *,
@@ -88,10 +68,6 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  box-shadow: none !important;
-  text-shadow: none !important;
-  animation: none !important;
-  transition: none !important;
 }
 
 html,
@@ -115,20 +91,24 @@ textarea {
   color: inherit;
 }
 
-::selection {
-  background: var(--amber);
-  color: var(--on-amber);
-}
-
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
-/* Hidden until boot.js marks the page ready */
+/* Hidden until boot.js marks the page ready; no transitions before that, so the saved
+   state doesn't slide into place */
 html:not(.ready) body {
   visibility: hidden;
 }
+
+html:not(.ready) *,
+html:not(.ready) *::before,
+html:not(.ready) *::after {
+  transition: none !important;
+}
+
+/* ── Buttons ── */
 
 .btn {
   display: inline-flex;
@@ -136,19 +116,20 @@ html:not(.ready) body {
   justify-content: center;
   flex-shrink: 0;
   gap: 8px;
-  height: 40px;
+  height: 36px;
   padding: 0 16px;
-  border: var(--bar) solid var(--ink);
-  border-radius: 0;
+  border: 1px solid var(--outline);
+  border-radius: 999px;
   background: transparent;
-  color: var(--text);
+  color: var(--accent);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 500;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
   user-select: none;
   cursor: pointer;
+  transition: background-color 0.15s;
 }
 
 .btn:hover:not(:disabled) {
@@ -174,56 +155,37 @@ html:not(.ready) body {
   background: var(--accent);
 }
 
-.btn-ghost {
-  border-color: transparent;
-}
-
-.btn-sm {
-  height: 32px;
-  padding: 0 8px;
-  gap: 4px;
-  font-size: 12px;
-}
-
 .btn-xs {
-  height: 24px;
-  padding: 0 8px;
+  height: 28px;
+  padding: 0 12px;
   font-size: 12px;
 }
 
 .btn:disabled {
   border-color: var(--disabled-bg);
-  background: var(--disabled-bg);
+  background: transparent;
   color: var(--disabled-ink);
   cursor: not-allowed;
 }
 
-.text-input,
-.select-input {
-  height: 40px;
+/* ── Inputs ── */
+
+.text-input {
+  height: 36px;
   padding: 0 12px;
-  border: var(--bar) solid var(--ink);
-  border-radius: 0;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
   background: var(--surface);
   font-size: 13px;
 }
 
-.select-input {
-  flex-shrink: 0;
-  padding: 0 8px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.select-input:hover:not(:disabled),
 .text-input:hover {
-  background: var(--hover);
+  border-color: var(--text);
 }
 
-.text-input:focus,
-.select-input:focus {
-  background: var(--surface);
-  outline: 2px solid var(--focus);
+.text-input:focus {
+  border-color: var(--accent);
+  outline: 1px solid var(--accent);
   outline-offset: 0;
 }
 
@@ -231,55 +193,69 @@ html:not(.ready) body {
   color: var(--muted);
 }
 
-.select-input:disabled {
-  border-color: var(--disabled-bg);
-  background: var(--disabled-bg);
-  color: var(--disabled-ink);
-  cursor: not-allowed;
-}
+/* ── Switch: a checkbox (.toggle) or a button with role="switch" (.switch, "off" class when off) ── */
 
-.toggle {
+.toggle,
+.switch {
   appearance: none;
   position: relative;
   flex-shrink: 0;
-  width: 44px;
-  height: 24px;
-  border: var(--bar) solid var(--ink);
-  border-radius: 0;
-  background: var(--surface);
+  width: 36px;
+  height: 20px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
   cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
 }
 
-.toggle::after {
+.toggle::after,
+.switch::after {
   content: '';
   position: absolute;
   top: 2px;
   inset-inline-start: 2px;
-  width: 16px;
-  height: 16px;
-  background: var(--ink);
-}
-
-.toggle:hover {
-  background: var(--hover);
-}
-
-.toggle:checked {
-  border-color: var(--accent);
-  background: var(--accent);
-}
-
-.toggle:checked::after {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
   background: var(--accent-contrast);
-  transform: translateX(20px);
+  transform: translateX(16px);
+  transition: transform 0.15s;
 }
 
-[dir='rtl'] .toggle:checked::after {
-  transform: translateX(-20px);
+[dir='rtl'] .toggle::after,
+[dir='rtl'] .switch::after {
+  transform: translateX(-16px);
 }
 
-.toggle:disabled {
+.toggle:not(:checked),
+.switch.off {
+  border-color: var(--switch-off);
+  background: transparent;
+}
+
+.toggle:not(:checked)::after,
+.switch.off::after {
+  background: var(--switch-off);
+  transform: none;
+}
+
+.toggle:disabled,
+.switch:disabled {
   border-color: var(--disabled-bg);
   background: var(--disabled-bg);
   cursor: not-allowed;
+}
+
+.toggle:disabled::after,
+.switch:disabled::after {
+  background: var(--disabled-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
