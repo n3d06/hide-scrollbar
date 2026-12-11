@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Полосы прокрутки видны"
+    },
+    "powerHintHidden": {
+        "message": "Нажмите, чтобы показать их здесь"
+    },
+    "powerHintShown": {
+        "message": "Нажмите, чтобы скрыть их здесь"
     }
 }

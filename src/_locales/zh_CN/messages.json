@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "滚动条已显示"
+    },
+    "powerHintHidden": {
+        "message": "点击以在此网站显示"
+    },
+    "powerHintShown": {
+        "message": "点击以在此网站隐藏"
     }
 }

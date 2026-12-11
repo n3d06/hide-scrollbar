@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "捲軸已顯示"
+    },
+    "powerHintHidden": {
+        "message": "點擊以在此網站顯示"
+    },
+    "powerHintShown": {
+        "message": "點擊以在此網站隱藏"
     }
 }

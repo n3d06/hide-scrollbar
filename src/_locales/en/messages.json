@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Scrollbars shown"
+    },
+    "powerHintHidden": {
+        "message": "Click to show them here"
+    },
+    "powerHintShown": {
+        "message": "Click to hide them here"
     }
 }

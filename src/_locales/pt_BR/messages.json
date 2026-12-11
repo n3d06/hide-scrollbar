@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Barras de rolagem visíveis"
+    },
+    "powerHintHidden": {
+        "message": "Clique para mostrá-las aqui"
+    },
+    "powerHintShown": {
+        "message": "Clique para ocultá-las aqui"
     }
 }

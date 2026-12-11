@@ -1,66 +1,56 @@
 (() => {
   const { applyI18n, getMessage } = globalThis.ScrollHideI18n;
   const { applyTheme, getSyncState, normalizeSyncState, setSyncValue } = globalThis.ScrollHideStorage;
-  const { describeUrl, matchingRule, ruleKey, setSiteRule } = globalThis.ScrollHideWhitelist;
+  const { describeUrl, matchingRule, setSiteRule } = globalThis.ScrollHideWhitelist;
 
   const { getElement: $, revealPage } = globalThis.ScrollHideDom;
   const ui = {
-    toggle: $('toggleScroll', HTMLButtonElement),
-    siteRule: $('siteRule', HTMLSelectElement),
+    power: $('powerBtn', HTMLButtonElement),
+    defaultToggle: $('defaultToggle', HTMLInputElement),
     domain: $('domainDisplay'),
-    status: $('statusValue'),
     statusText: $('statusText'),
+    statusHint: $('statusHint'),
     permissionNotice: $('permissionNotice'),
     grantPermission: $('grantPermissionBtn', HTMLButtonElement),
-    ruleNotice: $('ruleNotice'),
-    reloadTab: $('reloadTabBtn', HTMLButtonElement),
     openSettings: $('openSettingsBtn', HTMLButtonElement),
   };
 
   const ALL_SITES = { origins: ['<all_urls>'] };
 
-  // Status dot class -> what this site does now
-  const STATUS_TEXT = {
-    restricted: getMessage('restrictedNotice'),
-    active: getMessage('statusHidden'),
-    disabled: getMessage('statusShown'),
-  };
-
-  /** @type {chrome.tabs.Tab | null} */
-  let tab = null;
   let page = describeUrl('');
   let state = normalizeSyncState({});
 
-  /* ── Rendering ────────────────────────────────────────────── */
+  const canSetRule = () => !!page.host && !page.restricted;
+
+  // Pages without a host (file://, ...) can't get a rule but still follow the default
+  const isHiding = (rules = state.rules) => {
+    const rule = canSetRule() ? matchingRule(page.host, rules) : null;
+    return !page.restricted && !!page.label && (rule?.hide ?? state.scrollbarHidden);
+  };
 
   const render = () => {
-    // A site rule needs a host; the Hide/Show switch is the default for every site
-    const canSetRule = !!page.host && !page.restricted;
-    const ownKey = canSetRule ? ruleKey(page.host) : '';
-    const rule = canSetRule ? matchingRule(page.host, state.rules) : null;
-    const hiding = !page.restricted && (rule?.hide ?? state.scrollbarHidden);
+    const usable = canSetRule();
+    const rule = usable ? matchingRule(page.host, state.rules) : null;
+    const hiding = isHiding();
 
     ui.domain.textContent = page.label || getMessage('cantAddPage');
 
-    ui.toggle.classList.toggle('active', state.scrollbarHidden);
-    ui.toggle.setAttribute('aria-checked', String(state.scrollbarHidden));
+    ui.power.disabled = !usable;
+    ui.power.classList.toggle('off', !hiding);
+    ui.power.setAttribute('aria-checked', String(hiding));
 
-    ui.siteRule.value = state.rules[ownKey] ?? '';
-    ui.siteRule.disabled = !canSetRule;
-
-    let status = 'disabled';
-    if (page.restricted) status = 'restricted';
-    else if (hiding && page.label) status = 'active';
-    ui.status.className = `status-dot ${status}`;
-    ui.statusText.textContent = STATUS_TEXT[status];
+    ui.statusText.textContent = page.restricted
+      ? getMessage('restrictedNotice')
+      : getMessage(hiding ? 'statusHidden' : 'statusShown');
     ui.statusText.parentElement?.classList.toggle('restricted', page.restricted);
 
-    // A broader rule (such as *.google.com) decides this site
-    const inherited = rule && rule.key !== ownKey;
-    ui.ruleNotice.textContent = inherited ? getMessage('ruleNotice', [rule.key]) : '';
-    ui.ruleNotice.classList.toggle('visible', !!inherited);
+    // A site rule (its own, or a broader one such as *.google.com) decides this site, not "All sites"
+    let hint = '';
+    if (rule) hint = getMessage('ruleNotice', [rule.key]);
+    else if (usable) hint = getMessage(hiding ? 'powerHintHidden' : 'powerHintShown');
+    ui.statusHint.textContent = hint;
 
-    ui.reloadTab.disabled = page.restricted;
+    ui.defaultToggle.checked = state.scrollbarHidden;
   };
 
   // Update the UI right away, then save; storage.onChanged re-renders with what was saved
@@ -76,29 +66,20 @@
     }
   };
 
-  /* ── Actions ──────────────────────────────────────────────── */
-
-  ui.toggle.addEventListener('click', (e) => {
-    // Segmented control: clicking the side that is already selected does nothing
-    const segment = e.target instanceof Element ? e.target.closest('[data-value]') : null;
-    const isHideSegment = segment?.getAttribute('data-value') === 'hide';
-    if (segment && isHideSegment === state.scrollbarHidden) return;
-    save({ scrollbarHidden: !state.scrollbarHidden });
+  // Flip this site; keep a rule only when it differs from what would apply without one
+  ui.power.addEventListener('click', () => {
+    if (!canSetRule()) return;
+    const hide = !isHiding();
+    const withoutOwn = setSiteRule(state.rules, page.host, null);
+    const value = hide === isHiding(withoutOwn) ? null : hide ? 'hide' : 'show';
+    save({ rules: setSiteRule(state.rules, page.host, value) });
   });
 
-  ui.siteRule.addEventListener('change', () => {
-    const value = ui.siteRule.value;
-    save({ rules: setSiteRule(state.rules, page.host, value === 'hide' || value === 'show' ? value : null) });
-  });
-
-  ui.reloadTab.addEventListener('click', async () => {
-    if (page.restricted || tab?.id === undefined) return;
-    await chrome.tabs.reload(tab.id).catch(() => {});
-    window.close();
+  ui.defaultToggle.addEventListener('change', () => {
+    save({ scrollbarHidden: ui.defaultToggle.checked });
   });
 
   ui.openSettings.addEventListener('click', async () => {
-    // Focuses the options tab if it is already open
     await chrome.runtime.openOptionsPage();
     window.close();
   });
@@ -124,8 +105,6 @@
     }
   });
 
-  /* ── Init ─────────────────────────────────────────────────── */
-
   const init = async () => {
     applyI18n();
     const [[activeTab], syncState, hasAllSites] = await Promise.all([
@@ -133,8 +112,7 @@
       getSyncState(),
       chrome.permissions.contains(ALL_SITES).catch(() => true),
     ]);
-    tab = activeTab ?? null;
-    page = describeUrl(tab?.url ?? '');
+    page = describeUrl(activeTab?.url ?? '');
     state = syncState;
     applyTheme(state.theme);
     ui.permissionNotice.classList.toggle('visible', !hasAllSites);

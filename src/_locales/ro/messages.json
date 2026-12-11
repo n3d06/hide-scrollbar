@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Bare de derulare afișate"
+    },
+    "powerHintHidden": {
+        "message": "Dă clic pentru a le afișa aici"
+    },
+    "powerHintShown": {
+        "message": "Dă clic pentru a le ascunde aici"
     }
 }

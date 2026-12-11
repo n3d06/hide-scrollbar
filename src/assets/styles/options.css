@@ -1,19 +1,12 @@
-/* Options page layout. Palette and shared controls (buttons, inputs, toggle) live in tokens.css. */
-
 html,
 body {
   min-height: 100vh;
-  font-size: 14px;
-  line-height: 1.5;
-  /* clip, not hidden: hidden would make body a scroll box and break the sticky header */
+  font-size: 13px;
+  line-height: 1.55;
+  /* clip, not hidden: keeps the sticky header working */
   overflow-x: clip;
 }
 
-body {
-  background: var(--bg);
-}
-
-/* ── Layout: a grey header bar that stays on top, then the sections on the white canvas ── */
 .page-header {
   position: sticky;
   top: 0;
@@ -22,20 +15,18 @@ body {
   align-items: center;
   gap: 8px;
   height: 56px;
-  padding: 0 16px;
-  border-bottom: 1px solid var(--border);
-  background: var(--subtle);
+  padding: 0 24px;
+  border-bottom: var(--bar) solid var(--ink);
+  background: var(--plate);
+  color: var(--on-plate);
 }
 
-/* Logo / name / Dashboard on the left; links and version on the right */
 .brand {
   display: flex;
   flex: 1;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   min-width: 0;
-  color: var(--muted);
-  font-size: 14px;
 }
 
 .logo {
@@ -45,19 +36,20 @@ body {
 }
 
 .brand-name {
-  font-weight: 400;
-  color: var(--text);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   white-space: nowrap;
 }
 
 .crumb-sep {
-  color: var(--muted);
+  color: var(--on-plate-muted);
 }
 
 .page-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text);
+  color: var(--on-plate-muted);
+  font-size: 13px;
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -66,42 +58,59 @@ body {
   gap: 4px;
 }
 
-/* Primer Label: the version */
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  color: var(--on-plate);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.link-btn:hover {
+  background: var(--plate-hover);
+}
+
+.link-btn:active {
+  background: var(--plate-rule);
+}
+
 .version {
   padding: 0 8px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  color: var(--muted);
+  border: var(--bar) solid var(--on-plate);
   font-size: 12px;
-  font-weight: 500;
-  line-height: 18px;
-  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 24px;
 }
 
 .content {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 40px;
-  padding: 32px 40px 48px;
+  gap: 24px;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 40px 24px 56px;
 }
 
-/* Wide windows: two columns, site rules on the right, the rest stacked on the left */
 @media (min-width: 900px) {
   .content {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-areas:
       'general rules'
-      'backup rules'
-      'report rules';
+      'backup report';
     align-items: start;
-    column-gap: 48px;
-    max-width: 1200px;
-    margin-inline: auto;
+    padding-inline: 40px;
   }
 
   #general {
     grid-area: general;
+  }
+
+  #rules {
+    grid-area: rules;
   }
 
   #backup {
@@ -112,43 +121,20 @@ body {
     grid-area: report;
   }
 
-  #rules {
-    grid-area: rules;
+  .panel-ink {
+    align-self: stretch;
   }
 }
 
-/* Primer invisible button */
-.link-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 32px;
-  padding: 0 12px;
-  border-radius: var(--radius);
-  color: var(--text-soft);
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
+.panel {
+  padding: 24px;
+  border: var(--bar) solid var(--ink);
+  background: var(--surface);
 }
 
-.link-btn svg {
-  color: var(--muted);
-}
-
-.link-btn:hover {
-  background: var(--hover);
-}
-
-.link-btn:active {
-  background: var(--active);
-}
-
-/* ── Panels: a Primer Subhead (title over a rule), then the rows ── */
-.panel > .panel-title,
-.panel-head {
-  margin-bottom: 16px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border);
+.panel-ink {
+  background: var(--plate);
+  color: var(--on-plate);
 }
 
 .panel-head {
@@ -156,19 +142,31 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  margin-bottom: 8px;
 }
 
 .panel-title {
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 1.25;
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.panel-head .panel-title {
+  margin-bottom: 0;
 }
 
 .panel-desc {
-  max-width: 62ch;
-  margin-bottom: 16px;
+  max-width: 60ch;
+  margin-bottom: 20px;
   color: var(--muted);
-  font-size: 14px;
+}
+
+.panel-ink .panel-desc {
+  color: var(--on-plate-muted);
 }
 
 .row {
@@ -177,11 +175,7 @@ body {
   justify-content: space-between;
   gap: 24px;
   padding: 16px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.row:first-child {
-  padding-top: 0;
+  border-bottom: 1px solid var(--rule);
 }
 
 .row:last-child {
@@ -198,52 +192,62 @@ label.row {
 }
 
 .row-name {
-  font-weight: 600;
-  color: var(--text);
+  font-weight: 800;
 }
 
 .row-hint {
-  margin-top: 4px;
-  font-size: 12px;
-  line-height: 1.5;
+  margin-top: 2px;
   color: var(--muted);
+  font-size: 12px;
 }
 
-/* ── Select (look in tokens.css) ── */
 .select-input {
   min-width: 160px;
 }
 
-/* ── Buttons (look in tokens.css) ── */
 .btn-group {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-/* ── Site rules ── */
-/* Primer Label, accent */
+.panel-ink .btn {
+  border-color: var(--on-plate);
+  color: var(--on-plate);
+}
+
+.panel-ink .btn:hover:not(:disabled) {
+  background: var(--plate-hover);
+}
+
+.panel-ink .btn-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.panel-ink .btn-primary:hover:not(:disabled) {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
 .save-indicator {
   display: none;
   padding: 0 8px;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-pill);
-  color: var(--accent-ink);
+  background: var(--amber);
+  color: var(--on-amber);
   font-size: 12px;
-  font-weight: 500;
-  line-height: 18px;
+  font-weight: 800;
+  line-height: 24px;
 }
 
 .save-indicator.visible {
   display: inline-block;
 }
 
-/* Primer Box: a bordered list with a grey header */
 .editor {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: clip;
+  margin: 0 -24px -24px;
+  border-top: var(--bar) solid var(--ink);
 }
 
 .editor-head {
@@ -251,28 +255,24 @@ label.row {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 8px 8px 16px;
-  border-bottom: 1px solid var(--border);
-  background: var(--subtle);
+  padding: 8px 8px 8px 24px;
+  background: var(--plate);
+  color: var(--on-plate);
 }
 
-/* Primer Counter */
 .editor-count {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 0 8px;
-  border-radius: var(--radius-pill);
-  background: var(--active);
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 20px;
-  font-variant-numeric: tabular-nums;
+  gap: 8px;
+  color: var(--on-plate-muted);
 }
 
-.editor-count svg {
-  color: var(--muted);
+#rulesCount {
+  color: var(--amber);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
 .editor-actions {
@@ -281,38 +281,40 @@ label.row {
   gap: 4px;
 }
 
+.editor-head .btn {
+  color: var(--on-plate);
+}
+
+.editor-head .btn:hover:not(:disabled) {
+  background: var(--plate-hover);
+}
+
 .rule-form {
   display: flex;
   gap: 8px;
-  padding: 16px;
-  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  border-bottom: var(--bar) solid var(--ink);
+  background: var(--subtle);
 }
 
 .rule-form .text-input {
   flex: 1;
   min-width: 0;
-  font-family: var(--mono);
-  font-size: 13px;
 }
 
-.rule-form .btn {
-  height: 32px;
-}
-
-/* Square "+" add button */
 .rule-form .btn-add {
-  width: 32px;
+  width: 40px;
+  height: 40px;
   padding: 0;
 }
 
 .rule-select {
   min-width: 96px;
-  height: 28px;
+  height: 32px;
 }
 
-/* In the add form it lines up with the domain input */
 .rule-form .rule-select {
-  height: 32px;
+  height: 40px;
 }
 
 .rule-list {
@@ -323,17 +325,16 @@ label.row {
   overflow: auto;
 }
 
-/* Primer Box-row */
 .rule-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 8px 8px 16px;
-  border-bottom: 1px solid var(--border);
+  padding: 8px 8px 8px 24px;
+  border-bottom: 1px solid var(--rule);
 }
 
 .rule-row:hover {
-  background: var(--subtle);
+  background: var(--accent-soft);
 }
 
 .rule-row:last-child {
@@ -344,17 +345,15 @@ label.row {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  font-family: var(--mono);
-  font-size: 13px;
+  font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .rules-empty {
   margin: 0;
-  padding: 32px 16px;
+  padding: 40px 24px;
   color: var(--muted);
-  font-size: 14px;
   text-align: center;
 }
 
@@ -362,16 +361,35 @@ label.row {
   display: none;
 }
 
-/* ── Narrow windows ── */
 @media (max-width: 720px) {
   .content {
-    gap: 32px;
+    gap: 16px;
     padding: 24px 16px 40px;
   }
 
-  /* Icons only, so the header fits */
+  .page-header {
+    padding: 0 16px;
+  }
+
+  .panel {
+    padding: 20px 16px;
+  }
+
+  .editor {
+    margin: 0 -16px -20px;
+  }
+
+  .editor-head,
+  .rule-row {
+    padding-inline-start: 16px;
+  }
+
+  .rule-form {
+    padding-inline: 16px;
+  }
+
   .header-links .link-btn {
-    width: 32px;
+    width: 36px;
     padding: 0;
     justify-content: center;
   }
@@ -394,7 +412,6 @@ label.row {
   }
 }
 
-/* ── Hidden page scrollbar (the page still scrolls; the rule list keeps its own) ── */
 html,
 body {
   scrollbar-width: none;

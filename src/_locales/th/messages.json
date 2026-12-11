@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "แสดงแถบเลื่อนอยู่"
+    },
+    "powerHintHidden": {
+        "message": "คลิกเพื่อแสดงที่นี่"
+    },
+    "powerHintShown": {
+        "message": "คลิกเพื่อซ่อนที่นี่"
     }
 }

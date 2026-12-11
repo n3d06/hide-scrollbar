@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Смуги прокрутки видно"
+    },
+    "powerHintHidden": {
+        "message": "Натисніть, щоб показати їх тут"
+    },
+    "powerHintShown": {
+        "message": "Натисніть, щоб приховати їх тут"
     }
 }

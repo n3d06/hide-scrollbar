@@ -1,154 +1,87 @@
-/* Hallmark · shape: app screen · genre: modern-minimal (inferred) · theme: GitHub Primer-like (by request) · redesign: restyle
- * paper: #ffffff · accent: #0969da · display: system-ui · body: system-ui
- * nav: kept · signature: kept (the Hide | Show switch, the site-rule list) · states: empty, restricted, no access
- * axes: white canvas/system sans/Primer blue and green · posture: Primer settings page, flat · contrast: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P3 H4 E4 S3 R5 V2 · weakest: V, Primer by request; kept the page's own layout and the icon-blue selection so it is still this extension */
-
-/* Shared design system for the popup and the options page, after GitHub Primer:
-   white canvas, #f6f8fa headers, #d1d9e0 borders, 6px corners, green primary buttons,
-   blue for selection and focus. No shadow / gradient / blur. */
-
-/* ── Palette ── */
 :root {
   color-scheme: light;
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --subtle: #f6f8fa;
-  --input: #ffffff;
-  --hover: #eff2f5;
-  --active: #e6eaef;
-  --text: #1f2328;
-  --text-soft: #25292e;
-  --muted: #59636e;
-  --border: #d1d9e0;
-  --border-strong: #818b98;
-  --accent: #0969da;
-  --accent-hover: #0860ca;
-  --accent-ink: #0969da;
-  --accent-soft: #ddf4ff;
-  --accent-contrast: #fbfdff;
-  --primary: #1f883d;
-  --primary-hover: #1c8139;
-  --primary-active: #197935;
-  --primary-edge: #1a7334;
-  --primary-contrast: #fbfdff;
-  --btn: #f6f8fa;
-  --btn-hover: #eff2f5;
-  --btn-active: #e6eaef;
-  --btn-border: #d1d9e0;
-  --btn-text: #25292e;
-  --danger: #d1242f;
-  --danger-hover: #a40e26;
-  --danger-ink: #d1242f;
-  --danger-soft: #ffebe9;
-  --danger-contrast: #fbfdff;
-  --warning: #9a6700;
-  --disabled-bg: #eff2f5;
-  --disabled-ink: #818b98;
-  --toggle-off: #e6eaef;
-  --knob: #ffffff;
-  --seg-track: #e6eaef;
-  --seg-knob: #ffffff;
-  --seg-knob-border: #d1d9e0;
-  --radius: 6px;
-  --radius-sm: 3px;
-  --radius-lg: 6px;
-  --radius-pill: 999px;
-  --font:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji';
-  --mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --bg: #edf0f4;
+  --surface: #fbfeff;
+  --subtle: #dde2e7;
+  --hover: #dde2e7;
+  --active: #ccd2d7;
+  --text: #0a0d13;
+  --text-soft: #282b32;
+  --muted: #565b64;
+  --rule: #b9bec5;
+  --ink: #0a0d13;
+  --plate: #0a0d13;
+  --on-plate: #edf0f4;
+  --on-plate-muted: #a0a5ac;
+  --plate-rule: #34383f;
+  --plate-hover: #282b32;
+  --accent: #2055e1;
+  --accent-hover: #1a47c4;
+  --accent-soft: #d7e5ff;
+  --accent-contrast: #fcfeff;
+  --amber: #f4b522;
+  --on-amber: #0a0d13;
+  --focus: #2055e1;
+  --disabled-bg: #dde2e7;
+  --disabled-ink: #80858e;
+  --font: 'Chivo Mono', ui-monospace, 'Cascadia Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+  --bar: 2px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bg: #181818;
-    --surface: #181818;
-    --subtle: #202020;
-    --input: #181818;
-    --hover: #2a2a2a;
-    --active: #303030;
-    --text: #ededed;
-    --text-soft: #d4d4d4;
-    --muted: #a0a0a0;
-    --border: #383838;
-    --border-strong: #5c5c5c;
-    --accent: #1f6feb;
-    --accent-hover: #2a7aef;
-    --accent-ink: #4493f8;
-    --accent-soft: #22262c;
-    --accent-contrast: #fbfdff;
-    --primary: #238636;
-    --primary-hover: #29903b;
-    --primary-active: #2e9a40;
-    --primary-edge: #2f9b42;
-    --primary-contrast: #fbfdff;
-    --btn: #242424;
-    --btn-hover: #2c2c2c;
-    --btn-active: #333333;
-    --btn-border: #3d3d3d;
-    --btn-text: #ededed;
-    --danger: #da3633;
-    --danger-hover: #b62324;
-    --danger-ink: #f85149;
-    --danger-soft: #2a1a1a;
-    --danger-contrast: #fbfdff;
-    --warning: #d29922;
-    --disabled-bg: #242424;
-    --disabled-ink: #6a6a6a;
-    --toggle-off: #303030;
-    --knob: #ededed;
-    --seg-track: #2c2c2c;
-    --seg-knob: #474747;
-    --seg-knob-border: #474747;
+    --bg: #0c0d0f;
+    --surface: #141518;
+    --subtle: #1b1c1f;
+    --hover: #222327;
+    --active: #2b2c30;
+    --text: #eff1f4;
+    --text-soft: #d3d6da;
+    --muted: #a0a4aa;
+    --rule: #2e3034;
+    --ink: #eff1f4;
+    --plate: #1b1c1f;
+    --on-plate: #eff1f4;
+    --on-plate-muted: #a0a4aa;
+    --plate-rule: #3a3c41;
+    --plate-hover: #2b2c30;
+    --accent: #4a7dfa;
+    --accent-hover: #6390fb;
+    --accent-soft: #1a2440;
+    --accent-contrast: #0c0d0f;
+    --focus: #6390fb;
+    --disabled-bg: #1b1c1f;
+    --disabled-ink: #62666c;
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #181818;
-  --surface: #181818;
-  --subtle: #202020;
-  --input: #181818;
-  --hover: #2a2a2a;
-  --active: #303030;
-  --text: #ededed;
-  --text-soft: #d4d4d4;
-  --muted: #a0a0a0;
-  --border: #383838;
-  --border-strong: #5c5c5c;
-  --accent: #1f6feb;
-  --accent-hover: #2a7aef;
-  --accent-ink: #4493f8;
-  --accent-soft: #22262c;
-  --accent-contrast: #fbfdff;
-  --primary: #238636;
-  --primary-hover: #29903b;
-  --primary-active: #2e9a40;
-  --primary-edge: #2f9b42;
-  --primary-contrast: #fbfdff;
-  --btn: #242424;
-  --btn-hover: #2c2c2c;
-  --btn-active: #333333;
-  --btn-border: #3d3d3d;
-  --btn-text: #ededed;
-  --danger: #da3633;
-  --danger-hover: #b62324;
-  --danger-ink: #f85149;
-  --danger-soft: #2a1a1a;
-  --danger-contrast: #fbfdff;
-  --warning: #d29922;
-  --disabled-bg: #242424;
-  --disabled-ink: #6a6a6a;
-  --toggle-off: #303030;
-  --knob: #ededed;
-  --seg-track: #2c2c2c;
-  --seg-knob: #474747;
-  --seg-knob-border: #474747;
+  --bg: #0c0d0f;
+  --surface: #141518;
+  --subtle: #1b1c1f;
+  --hover: #222327;
+  --active: #2b2c30;
+  --text: #eff1f4;
+  --text-soft: #d3d6da;
+  --muted: #a0a4aa;
+  --rule: #2e3034;
+  --ink: #eff1f4;
+  --plate: #1b1c1f;
+  --on-plate: #eff1f4;
+  --on-plate-muted: #a0a4aa;
+  --plate-rule: #3a3c41;
+  --plate-hover: #2b2c30;
+  --accent: #4a7dfa;
+  --accent-hover: #6390fb;
+  --accent-soft: #1a2440;
+  --accent-contrast: #0c0d0f;
+  --focus: #6390fb;
+  --disabled-bg: #1b1c1f;
+  --disabled-ink: #62666c;
 }
 
-/* ── Base ── */
 *,
 *::before,
 *::after {
@@ -168,6 +101,7 @@ body {
 
 body {
   font-family: var(--font);
+  font-variant-numeric: tabular-nums;
   background: var(--bg);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
@@ -181,110 +115,71 @@ textarea {
   color: inherit;
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
+::selection {
+  background: var(--amber);
+  color: var(--on-amber);
 }
 
-/* Until the page shows its saved state (shared/boot.js): hidden, and nothing animates */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Hidden until boot.js marks the page ready */
 html:not(.ready) body {
   visibility: hidden;
 }
 
-html:not(.ready) *,
-html:not(.ready) *::after {
-  transition: none !important;
-}
-
-/* ── Buttons (Primer): default grey, primary green, danger red text that fills on hover ── */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   gap: 8px;
-  height: 32px;
-  padding: 0 12px;
-  border: 1px solid var(--btn-border);
-  border-radius: var(--radius);
-  background: var(--btn);
-  color: var(--btn-text);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
+  height: 40px;
+  padding: 0 16px;
+  border: var(--bar) solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
   text-decoration: none;
   white-space: nowrap;
   user-select: none;
   cursor: pointer;
 }
 
-.btn svg {
-  color: var(--muted);
-}
-
 .btn:hover:not(:disabled) {
-  background: var(--btn-hover);
-}
-
-.btn:active:not(:disabled) {
-  background: var(--btn-active);
-}
-
-.btn-primary {
-  border-color: var(--primary-edge);
-  background: var(--primary);
-  color: var(--primary-contrast);
-}
-
-.btn-primary svg {
-  color: currentColor;
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: var(--primary-hover);
-}
-
-.btn-primary:active:not(:disabled) {
-  background: var(--primary-active);
-}
-
-.btn-danger {
-  color: var(--danger-ink);
-}
-
-.btn-danger svg {
-  color: currentColor;
-}
-
-.btn-danger:hover:not(:disabled) {
-  border-color: var(--danger);
-  background: var(--danger);
-  color: var(--danger-contrast);
-}
-
-.btn-danger:active:not(:disabled) {
-  border-color: var(--danger-hover);
-  background: var(--danger-hover);
-  color: var(--danger-contrast);
-}
-
-/* Invisible: no fill or border until hovered */
-.btn-ghost {
-  border-color: transparent;
-  background: transparent;
-  color: var(--text-soft);
-}
-
-.btn-ghost:hover:not(:disabled) {
   background: var(--hover);
 }
 
-.btn-ghost:active:not(:disabled) {
+.btn:active:not(:disabled) {
   background: var(--active);
 }
 
+.btn-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.btn-primary:hover:not(:disabled) {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+  background: var(--accent);
+}
+
+.btn-ghost {
+  border-color: transparent;
+}
+
 .btn-sm {
-  height: 28px;
+  height: 32px;
   padding: 0 8px;
   gap: 4px;
   font-size: 12px;
@@ -293,45 +188,43 @@ html:not(.ready) *::after {
 .btn-xs {
   height: 24px;
   padding: 0 8px;
-  border-radius: var(--radius);
   font-size: 12px;
 }
 
 .btn:disabled {
-  border-color: var(--btn-border);
+  border-color: var(--disabled-bg);
   background: var(--disabled-bg);
   color: var(--disabled-ink);
   cursor: not-allowed;
 }
 
-/* ── Inputs and selects (Primer): white, grey border, blue ring when focused ── */
 .text-input,
 .select-input {
-  height: 32px;
+  height: 40px;
   padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--input);
-  font-size: 14px;
-  line-height: 20px;
+  border: var(--bar) solid var(--ink);
+  border-radius: 0;
+  background: var(--surface);
+  font-size: 13px;
 }
 
 .select-input {
   flex-shrink: 0;
   padding: 0 8px;
-  background: var(--btn);
+  font-weight: 500;
   cursor: pointer;
 }
 
-.select-input:hover:not(:disabled) {
-  background: var(--btn-hover);
+.select-input:hover:not(:disabled),
+.text-input:hover {
+  background: var(--hover);
 }
 
 .text-input:focus,
 .select-input:focus {
-  border-color: var(--accent);
-  outline: 1px solid var(--accent);
-  outline-offset: -1px;
+  background: var(--surface);
+  outline: 2px solid var(--focus);
+  outline-offset: 0;
 }
 
 .text-input::placeholder {
@@ -339,47 +232,36 @@ html:not(.ready) *::after {
 }
 
 .select-input:disabled {
+  border-color: var(--disabled-bg);
   background: var(--disabled-bg);
   color: var(--disabled-ink);
   cursor: not-allowed;
 }
 
-.select-sm {
-  height: 24px;
-  padding: 0 4px;
-  border-radius: var(--radius);
-  font-size: 12px;
-}
-
-/* ── Toggle switch (Primer): a 6px track, a knob with a border ── */
 .toggle {
   appearance: none;
   position: relative;
   flex-shrink: 0;
-  width: 40px;
+  width: 44px;
   height: 24px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--toggle-off);
+  border: var(--bar) solid var(--ink);
+  border-radius: 0;
+  background: var(--surface);
   cursor: pointer;
-  transition: background-color 0.15s ease !important;
 }
 
 .toggle::after {
   content: '';
   position: absolute;
-  top: -1px;
-  inset-inline-start: -1px;
-  width: 24px;
-  height: 24px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--knob);
-  transition: transform 0.15s ease !important;
+  top: 2px;
+  inset-inline-start: 2px;
+  width: 16px;
+  height: 16px;
+  background: var(--ink);
 }
 
 .toggle:hover {
-  background: var(--border);
+  background: var(--hover);
 }
 
 .toggle:checked {
@@ -387,27 +269,17 @@ html:not(.ready) *::after {
   background: var(--accent);
 }
 
-.toggle:checked:hover {
-  background: var(--accent-hover);
-}
-
 .toggle:checked::after {
-  border-color: var(--accent);
-  transform: translateX(16px);
+  background: var(--accent-contrast);
+  transform: translateX(20px);
 }
 
 [dir='rtl'] .toggle:checked::after {
-  transform: translateX(-16px);
+  transform: translateX(-20px);
 }
 
 .toggle:disabled {
+  border-color: var(--disabled-bg);
   background: var(--disabled-bg);
   cursor: not-allowed;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .toggle,
-  .toggle::after {
-    transition: none !important;
-  }
 }

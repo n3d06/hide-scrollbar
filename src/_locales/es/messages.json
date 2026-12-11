@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Barras de desplazamiento visibles"
+    },
+    "powerHintHidden": {
+        "message": "Haz clic para mostrarlas aquí"
+    },
+    "powerHintShown": {
+        "message": "Haz clic para ocultarlas aquí"
     }
 }

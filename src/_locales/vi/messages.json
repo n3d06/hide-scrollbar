@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Đang hiện thanh cuộn"
+    },
+    "powerHintHidden": {
+        "message": "Bấm để hiện lại trên trang này"
+    },
+    "powerHintShown": {
+        "message": "Bấm để ẩn trên trang này"
     }
 }

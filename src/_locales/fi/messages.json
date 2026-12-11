@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Vierityspalkit näkyvissä"
+    },
+    "powerHintHidden": {
+        "message": "Napsauta näyttääksesi ne täällä"
+    },
+    "powerHintShown": {
+        "message": "Napsauta piilottaaksesi ne täällä"
     }
 }

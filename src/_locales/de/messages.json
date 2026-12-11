@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Bildlaufleisten sichtbar"
+    },
+    "powerHintHidden": {
+        "message": "Klicken, um sie hier anzuzeigen"
+    },
+    "powerHintShown": {
+        "message": "Klicken, um sie hier auszublenden"
     }
 }

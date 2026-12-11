@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "أشرطة التمرير ظاهرة"
+    },
+    "powerHintHidden": {
+        "message": "انقر لإظهارها هنا"
+    },
+    "powerHintShown": {
+        "message": "انقر لإخفائها هنا"
     }
 }

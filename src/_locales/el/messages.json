@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Οι γραμμές κύλισης εμφανίζονται"
+    },
+    "powerHintHidden": {
+        "message": "Κάντε κλικ για εμφάνιση εδώ"
+    },
+    "powerHintShown": {
+        "message": "Κάντε κλικ για απόκρυψη εδώ"
     }
 }

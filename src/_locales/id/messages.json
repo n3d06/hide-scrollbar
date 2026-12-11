@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Bilah gulir ditampilkan"
+    },
+    "powerHintHidden": {
+        "message": "Klik untuk menampilkannya di sini"
+    },
+    "powerHintShown": {
+        "message": "Klik untuk menyembunyikannya di sini"
     }
 }

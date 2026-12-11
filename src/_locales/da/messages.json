@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Rullepaneler vist"
+    },
+    "powerHintHidden": {
+        "message": "Klik for at vise dem her"
+    },
+    "powerHintShown": {
+        "message": "Klik for at skjule dem her"
     }
 }

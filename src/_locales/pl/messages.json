@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Paski przewijania widoczne"
+    },
+    "powerHintHidden": {
+        "message": "Kliknij, aby je tu pokazać"
+    },
+    "powerHintShown": {
+        "message": "Kliknij, aby je tu ukryć"
     }
 }

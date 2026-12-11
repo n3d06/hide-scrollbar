@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Kaydırma çubukları görünür"
+    },
+    "powerHintHidden": {
+        "message": "Burada göstermek için tıklayın"
+    },
+    "powerHintShown": {
+        "message": "Burada gizlemek için tıklayın"
     }
 }

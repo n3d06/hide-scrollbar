@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "स्क्रॉलबार दिख रहे हैं"
+    },
+    "powerHintHidden": {
+        "message": "यहाँ दिखाने के लिए क्लिक करें"
+    },
+    "powerHintShown": {
+        "message": "यहाँ छिपाने के लिए क्लिक करें"
     }
 }

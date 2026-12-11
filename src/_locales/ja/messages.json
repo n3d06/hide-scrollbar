@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "スクロールバー表示中"
+    },
+    "powerHintHidden": {
+        "message": "クリックしてこのサイトで表示"
+    },
+    "powerHintShown": {
+        "message": "クリックしてこのサイトで非表示"
     }
 }

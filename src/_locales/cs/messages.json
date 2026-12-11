@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Posuvníky zobrazeny"
+    },
+    "powerHintHidden": {
+        "message": "Kliknutím je zde zobrazíte"
+    },
+    "powerHintShown": {
+        "message": "Kliknutím je zde skryjete"
     }
 }

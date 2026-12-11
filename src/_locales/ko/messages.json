@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "스크롤바 표시"
+    },
+    "powerHintHidden": {
+        "message": "클릭하면 이 사이트에서 표시"
+    },
+    "powerHintShown": {
+        "message": "클릭하면 이 사이트에서 숨김"
     }
 }

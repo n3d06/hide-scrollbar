@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Görgetősávok láthatók"
+    },
+    "powerHintHidden": {
+        "message": "Kattints a megjelenítéshez itt"
+    },
+    "powerHintShown": {
+        "message": "Kattints az elrejtéshez itt"
     }
 }

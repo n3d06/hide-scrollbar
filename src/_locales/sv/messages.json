@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Rullningslister visas"
+    },
+    "powerHintHidden": {
+        "message": "Klicka för att visa dem här"
+    },
+    "powerHintShown": {
+        "message": "Klicka för att dölja dem här"
     }
 }

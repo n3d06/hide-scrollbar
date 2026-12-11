@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Barre di scorrimento visibili"
+    },
+    "powerHintHidden": {
+        "message": "Fai clic per mostrarle qui"
+    },
+    "powerHintShown": {
+        "message": "Fai clic per nasconderle qui"
     }
 }

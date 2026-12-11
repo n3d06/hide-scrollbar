@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Barres de défilement visibles"
+    },
+    "powerHintHidden": {
+        "message": "Cliquez pour les afficher ici"
+    },
+    "powerHintShown": {
+        "message": "Cliquez pour les masquer ici"
     }
 }

@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "របាររំកិលកំពុងបង្ហាញ"
+    },
+    "powerHintHidden": {
+        "message": "ចុចដើម្បីបង្ហាញនៅទីនេះ"
+    },
+    "powerHintShown": {
+        "message": "ចុចដើម្បីលាក់នៅទីនេះ"
     }
 }

@@ -185,5 +185,11 @@
     },
     "statusShown": {
         "message": "Schuifbalken zichtbaar"
+    },
+    "powerHintHidden": {
+        "message": "Klik om ze hier te tonen"
+    },
+    "powerHintShown": {
+        "message": "Klik om ze hier te verbergen"
     }
 }

@@ -1,4 +1,3 @@
-/* Popup layout. Palette and shared controls (buttons, selects) live in tokens.css. */
 html,
 body {
   overflow: clip;
@@ -6,237 +5,184 @@ body {
 
 body {
   width: 220px;
-  font-size: 12.5px;
-  line-height: 1.45;
+  font-size: 12px;
+  line-height: 1.5;
   display: flex;
   flex-direction: column;
-  background: var(--surface);
 }
 
-/* ── Header ── */
 .header {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
+  height: 40px;
   padding: 0 12px;
-  border-bottom: 1px solid var(--border);
-}
-
-/* ── All sites: label + Hide | Show switch ── */
-.hero {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-}
-
-/* The two middle sections: same height, on Primer's subtle grey */
-.site,
-.hero {
-  justify-content: center;
-  min-height: 88px;
-  background: var(--subtle);
-}
-
-.hero-label {
-  color: var(--muted);
-  font-weight: 600;
-}
-
-/* Segmented Hide | Show control: a grey track, the chosen side a lighter knob set 2px in */
-.segmented {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  width: 100%;
-  padding: 2px;
-  border: 0;
-  border-radius: var(--radius);
-  background: var(--seg-track);
-  cursor: pointer;
-}
-
-.seg {
-  padding: 2px 8px;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 20px;
-  text-align: center;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.seg:hover {
-  color: var(--text);
-}
-
-.segmented.active .seg-hide,
-.segmented:not(.active) .seg-show {
-  border-color: var(--seg-knob-border);
-  background: var(--seg-knob);
-  color: var(--text);
-  font-weight: 600;
-}
-
-.segmented:active .seg:hover {
-  background: var(--active);
-}
-
-.segmented.active:active .seg-hide,
-.segmented:not(.active):active .seg-show {
-  background: var(--seg-knob);
-}
-
-.segmented:disabled {
-  background: var(--disabled-bg);
-  cursor: not-allowed;
-}
-
-.segmented:disabled .seg {
-  border-color: transparent;
-  background: transparent;
-  color: var(--disabled-ink);
+  background: var(--plate);
+  color: var(--on-plate);
+  border-bottom: var(--bar) solid var(--ink);
 }
 
 .domain-display {
   max-width: 100%;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* ── This site: rule picker + what it does now ── */
 .site {
   display: flex;
   flex-direction: column;
-  /* Same space above, between and below the two lines */
-  justify-content: space-evenly;
-  padding: 0 12px;
-  border-bottom: 1px solid var(--border);
-}
-
-.site-row {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 16px;
+  padding: 24px 12px 20px;
 }
 
-.site-label {
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.status-line {
+.power {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--muted);
-}
-
-/* The state of this tab: green = hidden here, grey = shown, red = the browser blocks it */
-.status-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
-.status-dot.active {
-  background: var(--primary);
-}
-.status-dot.disabled {
-  background: var(--border-strong);
-}
-.status-dot.restricted {
-  background: var(--danger);
-}
-
-.status-line.restricted {
-  color: var(--danger-ink);
-}
-
-/* Per-site rule picker (look in tokens.css) */
-.rule-select {
-  max-width: 110px;
-}
-
-/* ── Notices ── */
-.rule-notice {
-  display: none;
   align-items: center;
   justify-content: center;
-  padding: 8px 12px;
-  border-bottom: 1px solid var(--border);
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-  font-size: 12px;
+  width: 88px;
+  height: 88px;
+  border: var(--bar) solid var(--accent);
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  cursor: pointer;
+}
+
+.power:hover:not(:disabled) {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.power:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.power.off {
+  border-color: var(--ink);
+  background: transparent;
+  color: var(--text);
+}
+
+.power.off:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.power:focus-visible {
+  outline-offset: 4px;
+}
+
+.power:disabled {
+  border-color: var(--disabled-bg);
+  background: var(--disabled-bg);
+  color: var(--disabled-ink);
+  cursor: not-allowed;
+}
+
+.status {
   text-align: center;
 }
 
-.rule-notice.visible {
-  display: flex;
+.status-text {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
-/* Shown when the browser hasn't granted access to all sites (Firefox, or Chrome "on click") */
+.status-hint {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.status.restricted .status-text {
+  color: var(--muted);
+}
+
 .permission-notice {
   display: none;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   padding: 8px 12px;
-  border-bottom: 1px solid var(--border);
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-  font-size: 12px;
+  border-bottom: var(--bar) solid var(--ink);
+  background: var(--amber);
+  color: var(--on-amber);
+  font-weight: 500;
+}
+
+.permission-notice .btn {
+  border-color: var(--on-amber);
+  background: var(--on-amber);
+  color: var(--amber);
 }
 
 .permission-notice.visible {
   display: flex;
 }
 
-/* ── Toolbar ── */
 .toolbar {
-  display: grid;
-  border-top: 1px solid var(--border);
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  align-items: center;
+  border-top: var(--bar) solid var(--ink);
+}
+
+.default-switch {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border-inline-end: var(--bar) solid var(--ink);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.default-switch:hover {
+  background: var(--hover);
+}
+
+.toggle-sm {
+  width: 36px;
+  height: 20px;
+}
+
+.toggle-sm::after {
+  width: 12px;
+  height: 12px;
+}
+
+.toggle-sm:checked::after {
+  transform: translateX(16px);
+}
+
+[dir='rtl'] .toggle-sm:checked::after {
+  transform: translateX(-16px);
 }
 
 .tool-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 35px; /* + the toolbar's 1px top border = 36px, as tall as the header */
+  width: 40px;
+  height: 40px;
   padding: 0;
   border: 0;
-  border-inline-end: 1px solid var(--border);
   background: transparent;
-  color: var(--muted);
+  color: var(--text);
   cursor: pointer;
 }
 
-.tool-btn:last-child {
-  border-inline-end: 0;
-}
-
-.tool-btn:hover:not(:disabled) {
+.tool-btn:hover {
   background: var(--hover);
-  color: var(--text);
 }
 
-.tool-btn:active:not(:disabled) {
+.tool-btn:active {
   background: var(--active);
-}
-
-.tool-btn:disabled {
-  background: var(--disabled-bg);
-  color: var(--disabled-ink);
-  cursor: not-allowed;
 }
