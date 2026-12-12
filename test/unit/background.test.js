@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { createFakeChrome, loadExtension, settle } = require('../helpers/fake-browser.js');
 
 // Same order as manifest.firefox.json (Chrome loads them with importScripts)
-const BACKGROUND = ['shared/constants.js', 'shared/storage.js', 'features/whitelist.js', 'entries/background.js'];
+const BACKGROUND = ['shared/constants.js', 'shared/storage.js', 'features/rules.js', 'entries/background.js'];
 const SCRIPT_ID = 'scrollhide-css';
 
 const frame = (frameId, hostname, extra = {}) => ({ frameId, hostname, hasCss: true, off: false, ...extra });

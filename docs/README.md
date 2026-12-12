@@ -9,7 +9,7 @@ A browser extension to hide scrollbars for a cleaner interface, while keeping sc
 ## Features
 - **Universal Hiding**: Works on most websites.
 - **Toggle Support**: Easily turn the effect on/off via the popup.
-- **Site rules**: Set each site to Hide or Show (e.g. hide only on youtube.com); the most specific rule wins.
+- **Site rules**: Set each site to Hide or Show (e.g. hide only on example.com); the most specific rule wins.
 - **Settings Page**: Edit site rules, import/export them, and back up your settings.
 - **Offline Sync**: Settings are synced across browser instances.
 

@@ -37,7 +37,7 @@ interface PageInfo {
   restricted: boolean;
 }
 
-interface ScrollHideWhitelistApi {
+interface ScrollHideRulesApi {
   applyInFrame(
     defaultHide: boolean,
     matcher: MatcherEntry[],
@@ -77,7 +77,7 @@ interface ScrollHideDomApi {
 }
 
 declare var ScrollHideConstants: ScrollHideConstantsApi;
-declare var ScrollHideWhitelist: ScrollHideWhitelistApi;
+declare var ScrollHideRules: ScrollHideRulesApi;
 declare var ScrollHideStorage: ScrollHideStorageApi;
 declare var ScrollHideI18n: ScrollHideI18nApi;
 declare var ScrollHideDom: ScrollHideDomApi;

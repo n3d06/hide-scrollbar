@@ -1,7 +1,7 @@
 (() => {
   const { applyI18n, getMessage } = globalThis.ScrollHideI18n;
   const { getSyncState, normalizeSyncState, setSyncValue } = globalThis.ScrollHideStorage;
-  const { describeUrl, matchingRule, setSiteRule } = globalThis.ScrollHideWhitelist;
+  const { describeUrl, matchingRule, setSiteRule } = globalThis.ScrollHideRules;
 
   const { getElement: $, revealPage } = globalThis.ScrollHideDom;
   const ui = {

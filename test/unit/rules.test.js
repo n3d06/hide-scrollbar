@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const { frameGlobals } = require('../helpers/fake-browser.js');
 
 require('../../src/shared/constants.js');
-require('../../src/features/whitelist.js');
+require('../../src/features/rules.js');
 
 const {
   applyInFrame,
@@ -22,7 +22,7 @@ const {
   sanitizeDomain,
   setSiteRule,
   shouldHideOn,
-} = globalThis.ScrollHideWhitelist;
+} = globalThis.ScrollHideRules;
 
 describe('sanitizeDomain', () => {
   const cases = [

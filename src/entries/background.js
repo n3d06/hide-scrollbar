@@ -1,11 +1,11 @@
 // Chrome runs this as a service worker and loads dependencies here.
 // Firefox runs it as an event page; manifest.firefox.json lists the dependencies instead.
 if (typeof importScripts === 'function') {
-  importScripts('/shared/constants.js', '/shared/storage.js', '/features/whitelist.js');
+  importScripts('/shared/constants.js', '/shared/storage.js', '/features/rules.js');
 }
 
 const { getSyncState, migrateLegacySettings, normalizeSyncState } = globalThis.ScrollHideStorage;
-const { applyInFrame, buildMatcher, isRestrictedUrl, rulesToScopes, shouldHideOn } = globalThis.ScrollHideWhitelist;
+const { applyInFrame, buildMatcher, isRestrictedUrl, rulesToScopes, shouldHideOn } = globalThis.ScrollHideRules;
 const { CSS_FILE, CSS_MARKER, ICONS, OFF_ATTR, SCRIPT_ID, STYLE_ID } = globalThis.ScrollHideConstants;
 
 const ignore = () => {};

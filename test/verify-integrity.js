@@ -150,7 +150,7 @@ checkHtmlFile('options.html');
 // 3a. Page scripts look up elements without null checks, so every id they use must exist
 [
   ['features/popup.js', 'popup.html'],
-  ['features/settings.js', 'options.html'],
+  ['features/options.js', 'options.html'],
 ].forEach(([script, page]) => {
   const code = fs.readFileSync(path.join(extRoot, script), 'utf8');
   const html = fs.readFileSync(path.join(extRoot, page), 'utf8');

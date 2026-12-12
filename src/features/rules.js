@@ -329,7 +329,7 @@
     return { rules: normalizeRules(rules), errors };
   };
 
-  const ScrollHideWhitelist = {
+  const ScrollHideRules = {
     applyInFrame,
     buildMatcher,
     describeUrl,
@@ -348,5 +348,5 @@
   };
 
   // Global assignment for the service worker & HTML script tags
-  globalThis.ScrollHideWhitelist = ScrollHideWhitelist;
+  globalThis.ScrollHideRules = ScrollHideRules;
 })();

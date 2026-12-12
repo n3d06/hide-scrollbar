@@ -17,7 +17,7 @@
     const state = raw && typeof raw === 'object' ? raw : {};
     return {
       scrollbarHidden: state.scrollbarHidden !== false,
-      rules: globalThis.ScrollHideWhitelist.normalizeRules(state.rules),
+      rules: globalThis.ScrollHideRules.normalizeRules(state.rules),
     };
   };
 
@@ -31,7 +31,7 @@
   const fromLegacy = ({ whitelist, listMode }) => {
     if (!Array.isArray(whitelist)) return null;
     const value = listMode === 'include' ? 'hide' : 'show';
-    const rules = globalThis.ScrollHideWhitelist.normalizeRules(
+    const rules = globalThis.ScrollHideRules.normalizeRules(
       Object.fromEntries(whitelist.map((domain) => [domain, value])),
     );
     return listMode === 'include' ? { rules, scrollbarHidden: false } : { rules };
