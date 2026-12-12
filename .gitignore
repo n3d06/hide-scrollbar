@@ -10,3 +10,6 @@ CLAUDE.md
 # Local build/CI staging
 dist/
 node_modules/
+
+# Local design tool state
+.hallmark/
