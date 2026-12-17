@@ -1,7 +1,3 @@
-// Packages src/ for each browser: dist/chrome and dist/firefox.
-// No bundling — src/ stays loadable in Chrome as-is. The only per-browser
-// difference is the manifest: manifest.json + manifest.<target>.json override.
-// Usage: node scripts/build.js [chrome|firefox ...]
 const fs = require('fs');
 const path = require('path');
 
@@ -10,8 +6,6 @@ const srcDir = path.join(root, 'src');
 const distDir = path.join(root, 'dist');
 const TARGETS = ['chrome', 'firefox'];
 
-// Top-level keys in the override replace the base value entirely
-// (e.g. Firefox's "background" must not keep Chrome's "service_worker").
 const buildManifest = (target) => {
   const base = JSON.parse(fs.readFileSync(path.join(srcDir, 'manifest.json'), 'utf8'));
   const overridePath = path.join(srcDir, `manifest.${target}.json`);

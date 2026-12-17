@@ -67,6 +67,12 @@ describe('install', () => {
     assert.equal(frameOf(chrome, 2, 0).off, false);
   });
 
+  test('skips discarded tabs', async () => {
+    const tabs = [...makeTabs(), { id: 5, url: 'https://sleeping.com/', discarded: true, frames: [] }];
+    const chrome = await start({ tabs });
+    assert.ok(!chrome.calls.executeScript.some((c) => c.tabId === 5));
+  });
+
   test('sets the default icon and one icon per tab', async () => {
     const chrome = await start({ sync: { rules: { 'shop.com': 'show' } } });
     const byTab = Object.fromEntries(tabIconCalls(chrome).map((c) => [c.tabId, isActiveIcon(c)]));

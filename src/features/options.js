@@ -24,12 +24,8 @@
     toastTimer = setTimeout(() => ui.saveIndicator.classList.remove('visible'), 2000);
   };
 
-  /* ── The editor: one rule per line, "example.com = 1" hides, "= 0" shows ── */
-
-  /** The saved rules as text: the editor has changes when its text differs */
   let savedText = '';
 
-  /** Line numbers (bad lines marked), the first problem, the buttons, the height */
   const refresh = () => {
     const text = ui.text.value;
     const { errors } = parseRulesText(text);
@@ -59,7 +55,6 @@
     syncGutter();
   };
 
-  /** The line numbers scroll with the text, with room for its horizontal scrollbar */
   const syncGutter = () => {
     ui.gutter.style.setProperty('--scrollbar', `${ui.text.offsetHeight - ui.text.clientHeight}px`);
     ui.gutter.scrollTop = ui.text.scrollTop;
@@ -77,11 +72,9 @@
     if (errors.length) return;
     try {
       await setSyncValue({ rules });
-      // Written back cleaned up: sorted, lower case, no "www."
       showSaved(rules);
       showToast(getMessage('msgChangesSaved'));
     } catch (err) {
-      // e.g. sync storage quota
       console.error('[Settings] Failed to save rules', err);
       alert(String(err?.message ?? err));
     }
@@ -92,7 +85,6 @@
   window.addEventListener('resize', syncGutter);
 
   ui.text.addEventListener('keydown', (e) => {
-    // Ctrl+S / Cmd+S applies, as in a code editor
     if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 's') {
       e.preventDefault();
       if (!ui.applyBtn.disabled) apply();
@@ -107,14 +99,10 @@
     ui.text.focus();
   });
 
-  // Leaving with changes not applied asks first
   window.addEventListener('beforeunload', (e) => {
     if (ui.text.value !== savedText) e.preventDefault();
   });
 
-  /* ── Import and export: the same text, as a .txt file ──────── */
-
-  // The file goes into the editor, checked like typed text; Apply saves it, Revert drops it
   ui.importBtn.addEventListener('click', () => ui.importFile.click());
 
   ui.importFile.addEventListener('change', async () => {
@@ -140,21 +128,16 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 
-  /* ── Changes from the popup, shortcut or another device ───── */
-
   chrome.storage.onChanged.addListener(async (changes, namespace) => {
     if (namespace !== 'sync' || !changes.rules) return;
     const { rules } = await getSyncState();
     if (ui.text.value === savedText) {
       showSaved(rules);
     } else {
-      // Keep what is being typed; Revert now brings back the new rules
       savedText = rulesToText(rules);
       refresh();
     }
   });
-
-  /* ── Init ─────────────────────────────────────────────────── */
 
   applyI18n();
   getSyncState()

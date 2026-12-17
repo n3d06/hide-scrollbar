@@ -76,7 +76,7 @@ const createFakeChrome = ({ sync = {}, local = {}, tabs = [] } = {}) => {
       },
     },
     tabs: {
-      query: async () => tabs.map(({ id, url }) => ({ id, url })),
+      query: async () => tabs.map(({ id, url, discarded }) => ({ id, url, discarded })),
       get: async (tabId) => {
         const { id, url } = findTab(tabId);
         return { id, url };

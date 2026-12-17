@@ -21,7 +21,6 @@
 
   const canSetRule = () => !!page.host && !page.restricted;
 
-  // Pages without a host (file://, ...) can't get a rule but still follow the default
   const isHiding = (rules = state.rules) => {
     const rule = canSetRule() ? matchingRule(page.host, rules) : null;
     return !page.restricted && !!page.label && (rule?.hide ?? state.scrollbarHidden);
@@ -45,7 +44,6 @@
     ui.defaultToggle.checked = state.scrollbarHidden;
   };
 
-  // Update the UI right away, then save; storage.onChanged re-renders with what was saved
   const save = async (patch) => {
     state = { ...state, ...patch };
     render();
@@ -58,7 +56,6 @@
     }
   };
 
-  // Flip this site; keep a rule only when it differs from what would apply without one
   ui.power.addEventListener('click', () => {
     if (!canSetRule()) return;
     const hide = !isHiding();
@@ -76,7 +73,6 @@
     window.close();
   });
 
-  // Site access: Firefox lets users revoke it, Chrome can be set to "on click"
   ui.grantPermission.addEventListener('click', async () => {
     try {
       // Must be the first await in the click handler (needs the user gesture)

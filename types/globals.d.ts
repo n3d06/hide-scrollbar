@@ -1,15 +1,8 @@
-// Types for the shared modules that attach themselves to globalThis
-// (classic scripts, no bundler). `globalThis.X = ...` in each module is
-// type-checked against these declarations, so they cannot drift apart.
-
-/** Domain ("example.com" or "*.example.com") -> whether scrollbars are hidden there */
 type SiteRules = Record<string, 'hide' | 'show'>;
 
-/** [ascii host, is wildcard, hide] */
 type MatcherEntry = [string, boolean, boolean];
 
 interface SyncState {
-  /** Default for sites without a rule */
   scrollbarHidden: boolean;
   rules: SiteRules;
 }
@@ -30,9 +23,7 @@ interface ScrollHideConstantsApi {
 }
 
 interface PageInfo {
-  /** What the popup shows; '' when the URL can't be described */
   label: string;
-  /** Hostname that can get a site rule; '' for browser pages, files, ... */
   host: string;
   restricted: boolean;
 }

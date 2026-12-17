@@ -1,16 +1,14 @@
 (() => {
   /** @type {SyncState} */
   const DEFAULT_SYNC_STATE = {
-    scrollbarHidden: true, // default for sites without a rule
+    scrollbarHidden: true,
     rules: {},
   };
 
   const ScrollHideConstants = {
     CSS_FILE: 'assets/styles/hide-scrollbar.css',
-    // Custom property set by CSS_FILE; present in a frame once the stylesheet is applied
     CSS_MARKER: '--scrollhide-css',
     DEFAULT_SYNC_STATE,
-    // Toolbar icons: colored while hiding is active, grey otherwise
     ICONS: {
       active: {
         16: '/assets/icons/icon16.png',
@@ -25,9 +23,6 @@
         128: '/assets/icons/icon128-off.png',
       },
     },
-    // Pages where the browser blocks all extensions (CSS can't be injected).
-    // Chrome has no official list; this follows Chromium source + Firefox's
-    // extensions.webextensions.restrictedDomains pref.
     RESTRICTED_PROTOCOLS: [
       'about:',
       'chrome:',
@@ -41,9 +36,7 @@
       'view-source:',
     ],
     RESTRICTED_HOSTS: [
-      // Chrome Web Store
       'chromewebstore.google.com',
-      // Mozilla (Firefox restrictedDomains)
       'accounts-static.cdn.mozilla.net',
       'accounts.firefox.com',
       'addons.cdn.mozilla.net',
@@ -57,13 +50,11 @@
       'support.mozilla.org',
       'sync.services.mozilla.com',
     ],
-    // host + path prefix, for stores that live under a shared domain
     RESTRICTED_PATHS: ['chrome.google.com/webstore', 'microsoftedge.microsoft.com/addons'],
     OFF_ATTR: 'data-scrollhide-off',
     SCRIPT_ID: 'scrollhide-css',
-    STYLE_ID: 'hide-scrollbar-style', // legacy <style> id (before 2.2), removed on update
+    STYLE_ID: 'hide-scrollbar-style',
   };
 
-  // Global assignment for the service worker & HTML script tags
   globalThis.ScrollHideConstants = ScrollHideConstants;
 })();

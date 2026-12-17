@@ -1,5 +1,4 @@
 (() => {
-  // Lists live in shared/constants.js, which every context loads first
   const getConstants = () => globalThis.ScrollHideConstants;
 
   const sanitizeDomain = (raw) => {
@@ -9,30 +8,23 @@
     if (!str || str.startsWith('!') || str.startsWith('#')) return '';
 
     str = str
-      .replace(/^[a-z][a-z0-9+.-]*:\/\//, '') // scheme
-      .replace(/[/?#].*$/, '') // path, query, fragment
-      .replace(/^.*@/, '') // credentials
-      .replace(/:\d+$/, ''); // port
+      .replace(/^[a-z][a-z0-9+.-]*:\/\//, '')
+      .replace(/[/?#].*$/, '')
+      .replace(/^.*@/, '')
+      .replace(/:\d+$/, '');
 
-    // Checked after the scheme is gone so "https://*.example.com" keeps its wildcard
     const hasWildcard = str.startsWith('*');
     str = str.replace(/^\*+\.?/, '');
     if (!str) return '';
     return hasWildcard ? `*.${str}` : str;
   };
 
-  /**
-   * The key a rule is stored under. A plain rule covers the bare domain and its www. alias,
-   * so "www.example.com" and "example.com" are the same rule.
-   */
   const ruleKey = (raw) => {
     const domain = sanitizeDomain(raw);
     return domain.startsWith('*.') ? domain : domain.replace(/^www\./, '');
   };
 
   /**
-   * Clean a stored or imported rule set: values 'hide' or 'show', sorted, and only domains
-   * the browser can match (anything else would never apply).
    * @param {unknown} raw
    * @returns {SiteRules}
    */
@@ -47,11 +39,6 @@
     return Object.fromEntries(Object.entries(rules).sort(([a], [b]) => a.localeCompare(b)));
   };
 
-  /**
-   * Normalize a host for use inside a Chrome match pattern.
-   * Converts IDN to punycode and rejects anything Chrome would refuse
-   * (one bad pattern makes registerContentScripts fail entirely).
-   */
   const toPatternHost = (host) => {
     try {
       const h = new URL(`http://${host}`).hostname;
@@ -61,9 +48,6 @@
     }
   };
 
-  /**
-   * Convert a single domain or wildcard rule into Chrome Extension match patterns
-   */
   const domainToMatchPatterns = (domain) => {
     const clean = sanitizeDomain(domain);
     if (!clean) return [];
@@ -77,7 +61,6 @@
     return /^\d+(\.\d+){3}$/.test(host) ? [`*://${host}/*`] : [`*://${host}/*`, `*://www.${host}/*`];
   };
 
-  // Browsers report hostnames in ASCII (punycode), so compare in that form: "bücher.de" -> "xn--bcher-kva.de"
   const toAsciiHost = (host) => {
     try {
       return new URL(`http://${host}`).hostname;
@@ -86,11 +69,7 @@
     }
   };
 
-  /**
-   * Rules most specific first: the first one that matches a host decides. A longer host is
-   * more specific, and a plain rule beats a wildcard on the same domain.
-   * @param {SiteRules} rules
-   */
+  /** @param {SiteRules} rules */
   const sortedRules = (rules) =>
     Object.entries(normalizeRules(rules))
       .map(([key, value]) => {
@@ -103,8 +82,6 @@
       );
 
   /**
-   * Rules as [asciiHost, isWildcard, hide], most specific first.
-   * Plain serializable data, so it can be passed to scripting.executeScript.
    * @param {SiteRules} rules
    * @returns {MatcherEntry[]}
    */
@@ -121,7 +98,6 @@
   let cachedSorted = [];
 
   /**
-   * The rule that decides a hostname or URL (the most specific match), or null if none does.
    * @param {string} hostnameOrUrl
    * @param {SiteRules} rules
    * @returns {{ key: string, hide: boolean } | null}
@@ -147,7 +123,6 @@
   };
 
   /**
-   * Whether scrollbars are hidden on a hostname or URL: the matching rule, else the default.
    * @param {string} hostnameOrUrl
    * @param {SiteRules} rules
    * @param {boolean} defaultHide
@@ -155,7 +130,6 @@
   const resolveHide = (hostnameOrUrl, rules, defaultHide) => matchingRule(hostnameOrUrl, rules)?.hide ?? defaultHide;
 
   /**
-   * The rules after picking a rule for one site in the popup; null removes its own rule.
    * @param {SiteRules} rules
    * @param {string} host
    * @param {'hide' | 'show' | null} value
@@ -173,15 +147,9 @@
   const uniqueSorted = (items) => [...new Set(items)].sort();
 
   /**
-   * The content scripts (stylesheet registrations) that make new page loads follow the rules.
-   * - Default: every site, minus sites with a "show" rule (only when hiding is the default).
-   * - "Hide" rules: their sites, minus more specific "show" rules inside them. Rules that need
-   *   the same exclusions share one registration, so there are usually one or two.
-   * A site is never left out wrongly: a "hide" rule nested in an excluded "show" rule has its
-   * own registration.
    * @param {SiteRules} rules
    * @param {boolean} defaultHide
-   * @returns {{ matches: string[], excludeMatches: string[] }[]} default scope first, if any
+   * @returns {{ matches: string[], excludeMatches: string[] }[]}
    */
   const rulesToScopes = (rules, defaultHide) => {
     const entries = sortedRules(rules).map((rule) => ({ ...rule, patterns: domainToMatchPatterns(rule.key) }));
@@ -194,7 +162,6 @@
     const groups = new Map();
     entries.forEach((rule, index) => {
       if (!rule.hide || !rule.patterns.length) return;
-      // "show" rules that come first (more specific) and can match one of this rule's sites
       const overlaps = (other) =>
         rule.wildcard
           ? other.host === rule.host || other.host.endsWith(`.${rule.host}`)
@@ -219,7 +186,6 @@
       const parsed = new URL(url);
       const { RESTRICTED_HOSTS = [], RESTRICTED_PROTOCOLS = [], RESTRICTED_PATHS = [] } = getConstants();
       if (RESTRICTED_PROTOCOLS.includes(parsed.protocol) || RESTRICTED_HOSTS.includes(parsed.hostname)) return true;
-      // "chrome.google.com/webstore" matches /webstore and /webstore/..., not /webstoreX
       const hostPath = parsed.hostname + parsed.pathname;
       return RESTRICTED_PATHS.some((prefix) => hostPath === prefix || hostPath.startsWith(`${prefix}/`));
     } catch (_) {
@@ -228,13 +194,8 @@
   };
 
   /**
-   * Runs inside every frame of an open tab (scripting.executeScript), so it must be
-   * self-contained: no outside variables, only its arguments and the page's globals.
-   * Turns hiding on or off for this frame by its own hostname (an embedded frame follows
-   * its own site rule) and returns true if the frame should hide but lacks the
-   * stylesheet: it was loaded while its site was showing scrollbars.
-   * @param {boolean} defaultHide for sites without a rule
-   * @param {MatcherEntry[]} matcher from buildMatcher
+   * @param {boolean} defaultHide
+   * @param {MatcherEntry[]} matcher
    * @param {{ offAttr: string, marker: string, legacyStyleId: string }} names
    */
   function applyInFrame(defaultHide, matcher, names) {
@@ -250,12 +211,10 @@
       : undefined;
     const hide = entry ? entry[2] : defaultHide;
     root.toggleAttribute(names.offAttr, !hide);
-    // Clean up the <style> injected by versions before 2.2
     document.getElementById(names.legacyStyleId)?.remove();
     return hide && !getComputedStyle(root).getPropertyValue(names.marker);
   }
 
-  /** Whether the stylesheet should be active on `url` for the given sync state. */
   const shouldHideOn = (url, { scrollbarHidden, rules }) => {
     if (isRestrictedUrl(url)) return false;
     try {
@@ -265,10 +224,6 @@
     }
   };
 
-  /**
-   * What the popup shows for a tab URL.
-   * `host` is set only for pages that can get a site rule (http, https, ...).
-   */
   const describeUrl = (url) => {
     const restricted = isRestrictedUrl(url);
     let parsed;
@@ -281,17 +236,12 @@
     if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
       return { label: parsed.hostname, host: parsed.hostname, restricted };
     }
-    // Other pages get a fake hostname, named the way uBlock Origin does:
-    // chrome://extensions -> extensions.chrome-scheme, about:addons -> addons.about-scheme,
-    // file:///a.html -> file-scheme
     const scheme = `${parsed.protocol.slice(0, -1)}-scheme`;
     let label = scheme;
     if (parsed.hostname) label = `${parsed.hostname}.${scheme}`;
     else if (parsed.protocol === 'about:' && parsed.pathname) label = `${parsed.pathname}.${scheme}`;
     return { label, host: '', restricted };
   };
-
-  /* ── Rules as text: one rule per line, "example.com = 1" hides, "example.com = 0" shows ── */
 
   /** @param {SiteRules} rules */
   const rulesToText = (rules) =>
@@ -300,8 +250,6 @@
       .join('\n');
 
   /**
-   * Reads the rules editor. Blank lines are skipped; a line that is not "domain = 0|1", names
-   * a domain the browser can't match, or repeats an earlier domain is reported by line number.
    * @param {string} text
    * @returns {{ rules: SiteRules, errors: { line: number, reason: 'format' | 'duplicate' }[] }}
    */
@@ -347,6 +295,5 @@
     shouldHideOn,
   };
 
-  // Global assignment for the service worker & HTML script tags
   globalThis.ScrollHideRules = ScrollHideRules;
 })();

@@ -1,5 +1,3 @@
-// Chrome runs this as a service worker and loads dependencies here.
-// Firefox runs it as an event page; manifest.firefox.json lists the dependencies instead.
 if (typeof importScripts === 'function') {
   importScripts('/shared/constants.js', '/shared/storage.js', '/features/rules.js');
 }
@@ -10,14 +8,9 @@ const { CSS_FILE, CSS_MARKER, ICONS, OFF_ATTR, SCRIPT_ID, STYLE_ID } = globalThi
 
 const ignore = () => {};
 
-/* ── State ────────────────────────────────────────────────── */
-
-// In-memory cache for the service worker lifetime
 /** @type {SyncState | null} */
 let cachedState = null;
 
-// Settles once onInstalled has moved old settings over, so no event reads them half-done
-// (the same idea as uBlock Origin's isFullyInitialized)
 /** @type {Promise<void>} */
 let migrated = Promise.resolve();
 
@@ -26,19 +19,14 @@ const getState = async () => {
   return (cachedState ??= await getSyncState());
 };
 
-// Run async jobs one after another (avoids register/unregister races on fast toggles)
 let queue = Promise.resolve();
 const enqueue = (job) => {
   queue = queue.then(job).catch((err) => console.error('[Background]', err));
   return queue;
 };
 
-/* ── Site access ──────────────────────────────────────────── */
-
-// Users can withhold site access (Firefox add-on settings, Chrome "on click" / "on specific
-// sites"). Nothing is hidden there, so the icon must not say it is.
 const ALL_SITES = { origins: ['<all_urls>'] };
-/** @type {Promise<boolean> | null} Reset whenever access changes */
+/** @type {Promise<boolean> | null} */
 let allSitesAccess = null;
 
 /** @param {string} url */
@@ -52,10 +40,6 @@ const hasAccess = async (url) => {
   }
 };
 
-/* ── Toolbar icon ─────────────────────────────────────────── */
-
-// setIcon({ path }) makes the browser fetch and decode every PNG on every call. Decode the
-// two icon sets once and pass the pixels instead; fall back to paths if decoding fails.
 const decodeIconSet = async (paths) => {
   const entries = await Promise.all(
     Object.entries(paths).map(async ([size, path]) => {
@@ -82,8 +66,6 @@ const iconDetails = async (active) => {
   return { path: active ? ICONS.active : ICONS.inactive };
 };
 
-// Icon last set per tab (and for the default), so unchanged tabs are skipped.
-// Lost when the service worker stops; the next update then simply sets every tab again.
 /** @type {Map<number, boolean>} */
 const tabIcons = new Map();
 /** @type {boolean | null} */
@@ -91,11 +73,11 @@ let defaultIcon = null;
 
 const setTabIcon = async (tabId, active, { force = false } = {}) => {
   if (!force && tabIcons.get(tabId) === active) return;
-  tabIcons.set(tabId, active); // before the await, so overlapping calls don't repeat it
+  tabIcons.set(tabId, active);
   try {
     await chrome.action.setIcon({ tabId, ...(await iconDetails(active)) });
   } catch (_) {
-    tabIcons.delete(tabId); // tab closed meanwhile
+    tabIcons.delete(tabId);
   }
 };
 
@@ -113,21 +95,14 @@ const updateAllIcons = async (state, tabs) => {
   tabs.forEach((tab) => updateTabIcon(tab, state));
 };
 
-/* ── Registered CSS (new page loads) ──────────────────────── */
-
 const isOurScript = (id) => id === SCRIPT_ID || id.startsWith(`${SCRIPT_ID}-`);
 
-// One registration per scope: SCRIPT_ID for the default ("hide everywhere"), SCRIPT_ID-N for
-// groups of "hide" rules. Existing ones are updated in place, so new page loads never miss
-// the stylesheet while settings change.
 const syncRegisteredCss = async ({ scrollbarHidden, rules }) => {
   const scopes = rulesToScopes(rules, scrollbarHidden);
   const ruleScopes = scrollbarHidden ? scopes.slice(1) : scopes;
   const wanted = [
     ...(scrollbarHidden ? [{ id: SCRIPT_ID, ...scopes[0] }] : []),
     ...ruleScopes.map((scope, i) => ({ id: `${SCRIPT_ID}-${i + 1}`, ...scope })),
-    // matchOriginAsFallback: also about:blank / blob: / data: frames, matched by the page that made them.
-    // It goes in updates too, so registrations saved by older versions pick it up.
   ].map((script) => ({ ...script, css: [CSS_FILE], matchOriginAsFallback: true }));
 
   const existing = new Set((await chrome.scripting.getRegisteredContentScripts()).map((s) => s.id).filter(isOurScript));
@@ -144,18 +119,14 @@ const syncRegisteredCss = async ({ scrollbarHidden, rules }) => {
   if (stale.length) await chrome.scripting.unregisterContentScripts({ ids: stale });
 };
 
-/* ── Already-open tabs (no reload needed) ─────────────────── */
-
 const FRAME_NAMES = { offAttr: OFF_ATTR, marker: CSS_MARKER, legacyStyleId: STYLE_ID };
 
-// Brings already-open tabs in line with the state, without a reload. The stylesheet is
-// inserted only into frames that lack it, so pages that already have it are not restyled.
 const syncOpenTabs = async ({ scrollbarHidden, rules }, tabs) => {
   const matcher = buildMatcher(rules);
 
   await Promise.all(
     tabs.map(async (tab) => {
-      if (tab.id === undefined || tab.id < 0 || !tab.url || isRestrictedUrl(tab.url)) return;
+      if (tab.id === undefined || tab.id < 0 || tab.discarded || !tab.url || isRestrictedUrl(tab.url)) return;
       try {
         const results = await chrome.scripting.executeScript({
           target: { tabId: tab.id, allFrames: true },
@@ -166,9 +137,7 @@ const syncOpenTabs = async ({ scrollbarHidden, rules }, tabs) => {
         if (frameIds.length) {
           await chrome.scripting.insertCSS({ target: { tabId: tab.id, frameIds }, files: [CSS_FILE] });
         }
-      } catch (_) {
-        // Tab not scriptable (Web Store, PDF viewer, discarded tab, ...)
-      }
+      } catch (_) {}
     }),
   );
 };
@@ -178,8 +147,6 @@ const applyState = (state) =>
     const tabs = await chrome.tabs.query({});
     await Promise.all([updateAllIcons(state, tabs), syncRegisteredCss(state).then(() => syncOpenTabs(state, tabs))]);
   });
-
-/* ── Events ───────────────────────────────────────────────── */
 
 chrome.runtime.onInstalled.addListener(async () => {
   migrated = migrateLegacySettings().catch((err) => console.error('[Background] Migration failed', err));
@@ -194,13 +161,11 @@ chrome.runtime.onStartup.addListener(async () => {
   updateAllIcons(state, await chrome.tabs.query({})).catch(ignore);
 });
 
-// Site access granted again: re-apply to open tabs
 chrome.permissions?.onAdded?.addListener(async () => {
   allSitesAccess = null;
   applyState(await getState());
 });
 
-// Site access withheld: those tabs no longer hide anything, so their icons go inactive
 chrome.permissions?.onRemoved?.addListener(() => {
   allSitesAccess = null;
   enqueue(async () => updateAllIcons(await getState(), await chrome.tabs.query({})));
@@ -234,11 +199,8 @@ chrome.storage.onChanged.addListener(async (changes, namespace) => {
   applyState(cachedState);
 });
 
-/* ── Keyboard shortcut ────────────────────────────────────── */
-
 chrome.commands.onCommand.addListener(async (command) => {
   if (command !== 'toggle-scrollbar') return;
   const { scrollbarHidden } = await getState();
-  // storage.onChanged applies the new state
   await chrome.storage.sync.set({ scrollbarHidden: !scrollbarHidden });
 });

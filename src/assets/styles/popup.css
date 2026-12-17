@@ -75,7 +75,6 @@ label.row:hover,
   background: var(--hover);
 }
 
-/* On a restricted page the switch is off limits, so the row is not clickable either */
 label.row:has(:disabled) {
   cursor: default;
 }
@@ -93,7 +92,6 @@ label.row:has(:disabled):hover {
   color: var(--text);
 }
 
-/* The chevron points the way the page reads */
 [dir='rtl'] .row-link svg {
   transform: scaleX(-1);
 }

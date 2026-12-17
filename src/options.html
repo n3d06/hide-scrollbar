@@ -11,7 +11,6 @@
   </head>
 
   <body>
-    <!-- Site rules as text, one site per line: "example.com = 1" hides its scrollbars, "= 0" shows them -->
     <main id="rules" class="page">
       <div class="panel-head">
         <h1 class="panel-title" data-i18n="tabRules">Site rules</h1>
@@ -76,7 +75,6 @@
         <span><code>0</code> = <span data-i18n="toggleShow">Show</span></span>
       </p>
 
-      <!-- Code reads left to right, line numbers on the left, whatever the page language -->
       <div class="code-editor" dir="ltr">
         <div id="gutter" class="gutter" aria-hidden="true"></div>
         <textarea
@@ -94,7 +92,6 @@
       </div>
       <p id="rulesError" class="rules-error" role="alert" hidden></p>
 
-      <!-- Import loads a text file into the editor (Apply saves it), Export downloads the saved rules -->
       <footer class="page-footer">
         <button id="importBtn" type="button" class="footer-btn">
           <svg

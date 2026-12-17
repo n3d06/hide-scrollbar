@@ -1,14 +1,9 @@
 (() => {
-  // chrome.storage returns Promises in MV3 (Chrome and Firefox). Outside an extension
-  // context, or after the extension was reloaded under an open page (runtime.id is gone),
-  // fall back to the defaults instead of throwing.
   const hasStorage = () => typeof chrome !== 'undefined' && !!chrome.runtime?.id && !!chrome.storage?.sync;
 
   const getConstants = () => globalThis.ScrollHideConstants;
 
   /**
-   * The one place that decides how stored values are read, so every context agrees.
-   * Missing or invalid values fall back to the defaults (hiding is on unless explicitly off).
    * @param {unknown} raw
    * @returns {SyncState}
    */
@@ -22,9 +17,6 @@
   };
 
   /**
-   * Settings from before site rules (up to 2.17): a "whitelist" of sites that show scrollbars,
-   * and briefly a listMode 'include' where the list meant "hide only here".
-   * Null when there is nothing to convert.
    * @param {Record<string, any>} data
    * @returns {Partial<SyncState> | null}
    */
@@ -37,13 +29,11 @@
     return listMode === 'include' ? { rules, scrollbarHidden: false } : { rules };
   };
 
-  /** Convert stored settings from before site rules, once (no-op when "rules" exists). */
   const migrateLegacySettings = async () => {
     if (!hasStorage()) return;
     const stored = await chrome.storage.sync.get(null);
     if (stored.rules) return;
     const converted = fromLegacy(stored);
-    // The old keys stay, so a device still on an older version keeps its list
     if (converted) await chrome.storage.sync.set(converted);
   };
 
@@ -63,6 +53,5 @@
     setSyncValue,
   };
 
-  // Global assignment for the service worker & HTML script tags
   globalThis.ScrollHideStorage = ScrollHideStorage;
 })();

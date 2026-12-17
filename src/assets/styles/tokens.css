@@ -1,6 +1,3 @@
-/* Shared look for the popup and the site rules page, after the browser's own settings pages:
-   system font, flat cards on a tinted page, thin dividers, pill buttons, one blue accent. */
-
 :root {
   color-scheme: light;
   --bg: #f8fafd;
@@ -96,8 +93,6 @@ textarea {
   outline-offset: 2px;
 }
 
-/* Hidden until boot.js marks the page ready; no transitions before that, so the saved
-   state doesn't slide into place */
 html:not(.ready) body {
   visibility: hidden;
 }
@@ -107,8 +102,6 @@ html:not(.ready) *::before,
 html:not(.ready) *::after {
   transition: none !important;
 }
-
-/* ── Buttons ── */
 
 .btn {
   display: inline-flex;
@@ -168,8 +161,6 @@ html:not(.ready) *::after {
   cursor: not-allowed;
 }
 
-/* ── Inputs ── */
-
 .text-input {
   height: 36px;
   padding: 0 12px;
@@ -192,8 +183,6 @@ html:not(.ready) *::after {
 .text-input::placeholder {
   color: var(--muted);
 }
-
-/* ── Switch: a checkbox (.toggle) or a button with role="switch" (.switch, "off" class when off) ── */
 
 .toggle,
 .switch {
