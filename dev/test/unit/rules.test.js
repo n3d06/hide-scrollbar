@@ -3,8 +3,8 @@ const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const { frameGlobals } = require('../helpers/fake-browser.js');
 
-require('../../src/shared/constants.js');
-require('../../src/features/rules.js');
+require('../../../src/shared/constants.js');
+require('../../../src/features/rules.js');
 
 const {
   applyInFrame,

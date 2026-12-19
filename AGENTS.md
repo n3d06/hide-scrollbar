@@ -7,14 +7,14 @@ Hide Scrollbar is a Manifest V3 browser extension (Chrome, Edge, Firefox) that h
 ## Commands
 
 ```bash
-npm test             # test/verify-integrity.js, then node --test "test/unit/*.test.js"
+npm test             # dev/test/verify-integrity.js, then node --test "dev/test/unit/*.test.js"
 npm run lint         # eslint + prettier --check + tsc (type-check only, checkJs)
 npm run format       # prettier --write + eslint --fix
-npm run build        # copies src/ to dist/chrome and dist/firefox (or: node scripts/build.js firefox)
+npm run build        # copies src/ to dist/chrome and dist/firefox (or: node dev/build.js firefox)
 
-node --test test/unit/rules.test.js                     # one test file
-node --test --test-name-pattern="ruleKey" test/unit/*.test.js  # tests matching a name
-node test/verify-integrity.js                                # static checks only
+node --test dev/test/unit/rules.test.js                     # one test file
+node --test --test-name-pattern="ruleKey" dev/test/unit/*.test.js  # tests matching a name
+node dev/test/verify-integrity.js                                # static checks only
 ```
 
 CI (`.github/workflows/release.yml`) is manual only (`workflow_dispatch`): lint, test, build, then a GitHub release. The release computes its own version from `src/manifest.json` plus the run number and writes it into `dist/*/manifest.json` only.
@@ -27,7 +27,7 @@ There are no modules. Every file in `src/shared/` and `src/features/` is a class
 
 - Load order matters: `constants.js` → `storage.js` → `rules.js` before any consumer. It is repeated in three places that must stay in sync: the `<script>` tags at the end of `popup.html` / `options.html`, `importScripts(...)` at the top of `entries/background.js` (Chrome service worker), and `background.scripts` in `manifest.firefox.json` (Firefox event page, which must list `entries/background.js` last).
 - New files in `shared/` or `features/` must start with `(() => {`. The integrity test enforces this, since a top-level `const` in two files is a SyntaxError.
-- Types come from JSDoc plus `types/globals.d.ts` (`SyncState`, `SiteRules`, the namespace globals), checked by `tsc` with `strictNullChecks`.
+- Types come from JSDoc plus `dev/globals.d.ts` (`SyncState`, `SiteRules`, the namespace globals), checked by `tsc` with `strictNullChecks`.
 
 ### Contexts
 
@@ -49,11 +49,12 @@ There are no modules. Every file in `src/shared/` and `src/features/` is a class
 
 ## Tests
 
-- `test/verify-integrity.js` is static: manifest paths, locale completeness, every i18n key used in HTML/JS/manifests exists, every `$('id')`/`getElementById('id')` in `popup.js`/`options.js` exists in its page, the IIFE wrappers, the `CSS_MARKER` in the stylesheet, the Firefox override, and **`package.json` version must equal `manifest.json` version** (`2.2` == `2.2.0`).
-- `test/unit/*.test.js` use `node:test`. `rules.test.js` and `storage.test.js` `require` the real `src/` scripts and read the globals. `background.test.js` runs `background.js` in a `vm` context against `test/helpers/fake-browser.js`, an in-memory `chrome.*` fake that records `setIcon`/`insertCSS`/`executeScript`/registration calls and models tabs and frames.
+- `dev/test/verify-integrity.js` is static: manifest paths, locale completeness, every i18n key used in HTML/JS/manifests exists, every `$('id')`/`getElementById('id')` in `popup.js`/`options.js` exists in its page, the IIFE wrappers, the `CSS_MARKER` in the stylesheet, the Firefox override, and **`package.json` version must equal `manifest.json` version** (`2.2` == `2.2.0`).
+- `dev/test/unit/*.test.js` use `node:test`. `rules.test.js` and `storage.test.js` `require` the real `src/` scripts and read the globals. `background.test.js` runs `background.js` in a `vm` context against `dev/test/helpers/fake-browser.js`, an in-memory `chrome.*` fake that records `setIcon`/`insertCSS`/`executeScript`/registration calls and models tabs and frames.
 
 ## Notes
 
-- `src/manifest.firefox.json` is a shallow override merged by `scripts/build.js`: each top-level key replaces the base value entirely.
+- `src/manifest.firefox.json` is a shallow override merged by `dev/build.js`: each top-level key replaces the base value entirely.
+- `dev/` holds everything that is not shipped: build script, ESLint config, global types, tests.
 - `dist/` and `.claude/` are git-ignored. `CLAUDE.md` only imports this file, so edit `AGENTS.md`.
 - Code style: Prettier with single quotes and `printWidth: 120` (the `prettier` key in `package.json`). Keep comments to a minimum. `catch (_) {}` is the convention for errors ignored on purpose.

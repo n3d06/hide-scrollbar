@@ -13,10 +13,10 @@
   "homepage": "https://github.com/n3d06/hide-scrollbar#readme",
   "private": true,
   "scripts": {
-    "build": "node scripts/build.js",
-    "test": "node test/verify-integrity.js && node --test \"test/unit/*.test.js\"",
-    "lint": "eslint . && prettier --check . && tsc -p .",
-    "format": "prettier --write . && eslint --fix .",
+    "build": "node dev/build.js",
+    "test": "node dev/test/verify-integrity.js && node --test \"dev/test/unit/*.test.js\"",
+    "lint": "eslint -c dev/eslint.config.js . && prettier --check . && tsc -p .",
+    "format": "prettier --write . && eslint -c dev/eslint.config.js --fix .",
     "typecheck": "tsc -p ."
   },
   "devDependencies": {

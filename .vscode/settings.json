@@ -1,0 +1,9 @@
+{
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "package.json": "package-lock.json, tsconfig.json, .prettierignore, .gitignore, .gitattributes",
+    "AGENTS.md": "CLAUDE.md, LICENSE"
+  },
+  "eslint.options": { "overrideConfigFile": "dev/eslint.config.js" }
+}

@@ -14,7 +14,7 @@ function assert(condition, message) {
 
 // 1. Verify Manifest
 console.log('\n--- 1. Testing manifest.json integrity ---');
-const extRoot = path.resolve(__dirname, '../src');
+const extRoot = path.resolve(__dirname, '../../src');
 const manifestPath = path.join(extRoot, 'manifest.json');
 assert(fs.existsSync(manifestPath), 'src/manifest.json exists');
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
@@ -92,7 +92,7 @@ console.log(`✅ All ${allDirs.length} locales passed verification with 100% key
   }
 });
 
-const srcRoot = path.resolve(__dirname, '..');
+const srcRoot = path.resolve(__dirname, '../..');
 
 // 2b. Check that all data-i18n and getMessage keys in code exist in en/messages.json
 const enKeySet = new Set(enKeys);
@@ -121,7 +121,7 @@ function scanKeysInDir(dir) {
     }
   }
 }
-scanKeysInDir(path.resolve(__dirname, '../src'));
+scanKeysInDir(path.resolve(__dirname, '../../src'));
 // 3. Verify HTML and referenced files
 console.log('\n--- 3. Testing HTML references and files ---');
 
@@ -179,7 +179,7 @@ manifestFiles.forEach((f) => assert(fs.existsSync(path.join(extRoot, f)), `Manif
 });
 
 // 3c. CSS injected via registerContentScripts and toolbar icons must exist
-require('../src/shared/constants.js');
+require('../../src/shared/constants.js');
 const { CSS_FILE, CSS_MARKER, ICONS } = global.ScrollHideConstants;
 assert(fs.existsSync(path.join(extRoot, CSS_FILE)), `Injected CSS exists: ${CSS_FILE}`);
 // The background detects frames that already have the stylesheet by this custom property
@@ -194,7 +194,7 @@ Object.entries(ICONS).forEach(([state, sizes]) => {
 });
 
 // 3d. package.json and manifest.json must carry the same version ("2.2" == "2.2.0")
-const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../package.json'), 'utf8'));
+const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../package.json'), 'utf8'));
 const trimVersion = (v) => String(v).replace(/(\.0)+$/, '');
 assert(
   trimVersion(pkg.version) === trimVersion(manifest.version),
