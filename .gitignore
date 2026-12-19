@@ -2,9 +2,6 @@
 .gitnexus/
 .claude/
 
-# Chrome debug profile (VS Code launch)
-.vscode/chrome-debug-profile/
-
 # Local build/CI staging
 dist/
 node_modules/
