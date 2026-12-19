@@ -1,8 +1,6 @@
 .agents
 .gitnexus/
 .claude/
-AGENTS.md
-CLAUDE.md
 
 # Chrome debug profile (VS Code launch)
 .vscode/chrome-debug-profile/
