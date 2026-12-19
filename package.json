@@ -16,8 +16,7 @@
     "build": "node dev/build.js",
     "test": "node dev/test/verify-integrity.js && node --test \"dev/test/unit/*.test.js\"",
     "lint": "eslint -c dev/eslint.config.js . && prettier --check . && tsc -p .",
-    "format": "prettier --write . && eslint -c dev/eslint.config.js --fix .",
-    "typecheck": "tsc -p ."
+    "format": "prettier --write . && eslint -c dev/eslint.config.js --fix ."
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -161,29 +161,6 @@ html:not(.ready) *::after {
   cursor: not-allowed;
 }
 
-.text-input {
-  height: 36px;
-  padding: 0 12px;
-  border: 1px solid var(--outline);
-  border-radius: var(--radius);
-  background: var(--surface);
-  font-size: 13px;
-}
-
-.text-input:hover {
-  border-color: var(--text);
-}
-
-.text-input:focus {
-  border-color: var(--accent);
-  outline: 1px solid var(--accent);
-  outline-offset: 0;
-}
-
-.text-input::placeholder {
-  color: var(--muted);
-}
-
 .toggle,
 .switch {
   appearance: none;
