@@ -52,6 +52,16 @@ There are no modules. Every file in `src/shared/` and `src/features/` is a class
 - `dev/test/verify-integrity.js` is static: manifest paths, locale completeness, every i18n key used in HTML/JS/manifests exists, every `$('id')`/`getElementById('id')` in `popup.js`/`options.js` exists in its page, the IIFE wrappers, the `CSS_MARKER` in the stylesheet, the Firefox override, and **`package.json` version must equal `manifest.json` version** (`2.2` == `2.2.0`).
 - `dev/test/unit/*.test.js` use `node:test`. `rules.test.js` and `storage.test.js` `require` the real `src/` scripts and read the globals. `background.test.js` runs `background.js` in a `vm` context against `dev/test/helpers/fake-browser.js`, an in-memory `chrome.*` fake that records `setIcon`/`insertCSS`/`executeScript`/registration calls and models tabs and frames.
 
+## Shift left
+
+Catch problems while writing the change, not at release: CI runs only on a manual release, so nothing else checks a commit.
+
+- While iterating, run the narrowest check that covers the edit (one test file, `--test-name-pattern`, or `verify-integrity.js` for HTML/i18n/manifest edits).
+- Before calling a change done, run `npm run lint` and `npm test`, and fix every failure, including ones in files you did not touch.
+- Write or update tests in the same change: pure logic in `rules.test.js` / `storage.test.js`, background behavior in `background.test.js` with `fake-browser.js` (extend the fake rather than skipping the test).
+- When a mistake could be caught statically (a missing id, key, path or load-order entry), add the check to `verify-integrity.js` instead of relying on review.
+- A user-facing string change edits all 30 locales in the same change.
+
 ## Notes
 
 - `src/manifest.firefox.json` is a shallow override merged by `dev/build.js`: each top-level key replaces the base value entirely.
