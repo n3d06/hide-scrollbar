@@ -5,7 +5,7 @@ body {
 
 body {
   width: 280px;
-  padding: 1px;
+  padding: 2px;
   font-size: 13px;
   line-height: 1.4;
   background: var(--surface);
@@ -16,11 +16,12 @@ body {
   align-items: center;
   padding: 10px 16px;
   border-bottom: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--text) 6%, var(--surface));
 }
 
 .domain-display {
   max-width: 100%;
-  color: color-mix(in srgb, var(--text) 60%, var(--muted));
+  color: var(--text);
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
