@@ -28,7 +28,6 @@ body {
   gap: 8px 12px;
   min-height: 36px;
   margin-bottom: 12px;
-  padding-inline: 8px;
 }
 
 .panel-title {
@@ -64,7 +63,6 @@ body {
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 12px;
-  padding-inline: 8px;
 }
 
 .head-actions {
@@ -150,7 +148,6 @@ body {
 
 .rules-error {
   margin: 10px 0 0;
-  padding-inline: 8px;
   color: var(--error);
   font-weight: 500;
 }
@@ -209,6 +206,7 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: 4px;
+  margin-inline: -12px;
 }
 
 .head-btn {
