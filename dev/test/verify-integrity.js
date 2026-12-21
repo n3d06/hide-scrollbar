@@ -212,6 +212,16 @@ Object.entries(ICONS).forEach(([state, sizes]) => {
     assert(fs.existsSync(path.join(extRoot, iconPath)), `Toolbar icon (${state}) exists: ${iconPath}`);
   });
 });
+const stylesDir = path.join(extRoot, 'assets/styles');
+fs.readdirSync(stylesDir)
+  .filter((f) => f.endsWith('.css'))
+  .forEach((f) => {
+    const css = fs.readFileSync(path.join(stylesDir, f), 'utf8');
+    for (const [, ref] of css.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) {
+      if (/^(data|https?):/.test(ref)) continue;
+      assert(fs.existsSync(path.join(stylesDir, ref)), `assets/styles/${f} references an existing file: ${ref}`);
+    }
+  });
 
 // 3d. package.json and manifest.json must carry the same version ("2.2" == "2.2.0")
 const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../package.json'), 'utf8'));

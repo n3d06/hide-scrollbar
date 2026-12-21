@@ -1,3 +1,11 @@
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('../fonts/Inter/InterVariable.woff2') format('woff2');
+}
+
 :root {
   color-scheme: light;
   --bg: #f8fafd;
@@ -22,7 +30,7 @@
   --disabled-bg: #e3e3e3;
   --disabled-ink: #9a9a9a;
   --focus: #0b57d0;
-  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace;
   --radius: 8px;
 }

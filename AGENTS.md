@@ -65,6 +65,7 @@ Catch problems while writing the change, not at release: CI runs only on a manua
 ## Notes
 
 - `src/manifest.firefox.json` is a shallow override merged by `dev/build.js`: each top-level key replaces the base value entirely.
+- The popup and options pages use the bundled Inter variable font (`assets/fonts/Inter/`, SIL OFL, license alongside), declared in `tokens.css`, so text sits the same on every OS.
 - `dev/` holds everything that is not shipped: build script, ESLint config, global types, tests.
 - `dist/` and `.claude/` are git-ignored. `CLAUDE.md` only imports this file, so edit `AGENTS.md`.
 - Code style: Prettier with single quotes and `printWidth: 120` (the `prettier` key in `package.json`). Keep comments to a minimum. `catch (_) {}` is the convention for errors ignored on purpose.

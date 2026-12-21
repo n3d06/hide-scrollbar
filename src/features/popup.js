@@ -109,7 +109,8 @@
 
   const init = async () => {
     applyI18n();
-    const [[activeTab], syncState, hasAllSites] = await Promise.all([
+    const [, [activeTab], syncState, hasAllSites] = await Promise.all([
+      document.fonts.load('500 14px Inter').catch(() => {}),
       chrome.tabs.query({ active: true, currentWindow: true }),
       getSyncState(),
       chrome.permissions.contains(ALL_SITES).catch(() => true),
