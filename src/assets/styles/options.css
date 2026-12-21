@@ -58,17 +58,26 @@ body {
   display: inline-block;
 }
 
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-inline: 8px;
+}
+
 .head-actions {
   display: flex;
-  gap: 8px;
+  gap: 6px;
 }
 
 .legend {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
-  margin: 0 0 12px;
-  padding-inline: 8px;
+  margin: 0;
   color: var(--muted);
 }
 
@@ -183,10 +192,11 @@ body {
   background: color-mix(in srgb, var(--tonal), var(--on-tonal) 8%);
 }
 
-.page .btn-icon {
-  justify-content: center;
-  width: 40px;
-  padding: 0;
+.page .btn-sm {
+  gap: 4px;
+  height: 28px;
+  padding: 0 12px;
+  font-size: 12px;
 }
 
 .page .btn:disabled {
