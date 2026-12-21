@@ -4,18 +4,7 @@ if (typeof importScripts === 'function') {
 
 const { getSyncState, migrateLegacySettings, normalizeSyncState } = globalThis.ScrollHideStorage;
 const { applyInFrame, buildMatcher, isRestrictedUrl, rulesToScopes, shouldHideOn } = globalThis.ScrollHideRules;
-const {
-  CSS_FILE,
-  CSS_MARKER,
-  ICONS,
-  OFF_ATTR,
-  SCRIPT_ID,
-  STYLE_ID,
-  THIN_CSS_FILE,
-  THIN_CSS_MARKER,
-  THIN_OFF_ATTR,
-  THIN_SCRIPT_ID,
-} = globalThis.ScrollHideConstants;
+const { CSS_FILE, CSS_MARKER, ICONS, OFF_ATTR, SCRIPT_ID, STYLE_ID } = globalThis.ScrollHideConstants;
 
 const ignore = () => {};
 
@@ -106,20 +95,16 @@ const updateAllIcons = async (state, tabs) => {
   tabs.forEach((tab) => updateTabIcon(tab, state));
 };
 
-const isOurScript = (id) => id === SCRIPT_ID || id === THIN_SCRIPT_ID || id.startsWith(`${SCRIPT_ID}-`);
+const LEGACY_THIN_SCRIPT_ID = 'scrollhide-thin-css';
+const isOurScript = (id) => id === SCRIPT_ID || id === LEGACY_THIN_SCRIPT_ID || id.startsWith(`${SCRIPT_ID}-`);
 
-const syncRegisteredCss = async ({ scrollbarHidden, thinScrollbar, rules }) => {
+const syncRegisteredCss = async ({ scrollbarHidden, rules }) => {
   const scopes = rulesToScopes(rules, scrollbarHidden);
   const ruleScopes = scrollbarHidden ? scopes.slice(1) : scopes;
   const wanted = [
-    ...[
-      ...(scrollbarHidden ? [{ id: SCRIPT_ID, ...scopes[0] }] : []),
-      ...ruleScopes.map((scope, i) => ({ id: `${SCRIPT_ID}-${i + 1}`, ...scope })),
-    ].map((script) => ({ ...script, css: [CSS_FILE] })),
-    ...(thinScrollbar
-      ? [{ id: THIN_SCRIPT_ID, matches: ['<all_urls>'], excludeMatches: [], css: [THIN_CSS_FILE] }]
-      : []),
-  ].map((script) => ({ ...script, matchOriginAsFallback: true }));
+    ...(scrollbarHidden ? [{ id: SCRIPT_ID, ...scopes[0] }] : []),
+    ...ruleScopes.map((scope, i) => ({ id: `${SCRIPT_ID}-${i + 1}`, ...scope })),
+  ].map((script) => ({ ...script, css: [CSS_FILE], matchOriginAsFallback: true }));
 
   const existing = new Set((await chrome.scripting.getRegisteredContentScripts()).map((s) => s.id).filter(isOurScript));
   const toUpdate = wanted.filter((s) => existing.has(s.id));
@@ -135,15 +120,9 @@ const syncRegisteredCss = async ({ scrollbarHidden, thinScrollbar, rules }) => {
   if (stale.length) await chrome.scripting.unregisterContentScripts({ ids: stale });
 };
 
-const FRAME_NAMES = {
-  offAttr: OFF_ATTR,
-  thinOffAttr: THIN_OFF_ATTR,
-  marker: CSS_MARKER,
-  thinMarker: THIN_CSS_MARKER,
-  legacyStyleId: STYLE_ID,
-};
+const FRAME_NAMES = { offAttr: OFF_ATTR, marker: CSS_MARKER, legacyStyleId: STYLE_ID };
 
-const syncOpenTabs = async ({ scrollbarHidden, thinScrollbar, rules }, tabs) => {
+const syncOpenTabs = async ({ scrollbarHidden, rules }, tabs) => {
   const matcher = buildMatcher(rules);
 
   await Promise.all(
@@ -153,13 +132,11 @@ const syncOpenTabs = async ({ scrollbarHidden, thinScrollbar, rules }, tabs) => 
         const results = await chrome.scripting.executeScript({
           target: { tabId: tab.id, allFrames: true },
           func: applyInFrame,
-          args: [scrollbarHidden, matcher, FRAME_NAMES, thinScrollbar],
+          args: [scrollbarHidden, matcher, FRAME_NAMES],
         });
-        const insert = async (key, file) => {
-          const frameIds = results.filter((r) => r.result?.[key]).map((r) => r.frameId);
-          if (frameIds.length) await chrome.scripting.insertCSS({ target: { tabId: tab.id, frameIds }, files: [file] });
-        };
-        await Promise.all([insert('needsCss', CSS_FILE), insert('needsThinCss', THIN_CSS_FILE)]);
+        const frameIds = results.filter((r) => r.result?.needsCss).map((r) => r.frameId);
+        if (frameIds.length)
+          await chrome.scripting.insertCSS({ target: { tabId: tab.id, frameIds }, files: [CSS_FILE] });
       } catch (_) {}
     }),
   );
@@ -216,7 +193,7 @@ chrome.tabs.onActivated.addListener(async ({ tabId }) => {
 });
 
 chrome.storage.onChanged.addListener(async (changes, namespace) => {
-  if (namespace !== 'sync' || (!changes.scrollbarHidden && !changes.thinScrollbar && !changes.rules)) return;
+  if (namespace !== 'sync' || (!changes.scrollbarHidden && !changes.rules)) return;
   const state = { ...(await getState()) };
   for (const [key, { newValue }] of Object.entries(changes)) state[key] = newValue;
   cachedState = normalizeSyncState(state);

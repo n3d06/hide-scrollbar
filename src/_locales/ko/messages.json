@@ -74,9 +74,6 @@
     "allSitesLabel": {
         "message": "모든 사이트"
     },
-    "thinScrollbarLabel": {
-        "message": "얇은 스크롤바"
-    },
     "statusHidden": {
         "message": "스크롤바 숨김"
     },

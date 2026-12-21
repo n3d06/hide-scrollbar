@@ -18,9 +18,8 @@ const makeEvent = () => {
 const clone = (value) => (value === undefined ? undefined : JSON.parse(JSON.stringify(value)));
 
 /**
- * Tabs are { id, url, unscriptable?, frames: [{ frameId, hostname, hasCss, hasThinCss, off }] }.
- * A frame's `hasCss` / `hasThinCss` mirror whether the hide / thin stylesheet is applied, `off` / `thinOff`
- * the data-scrollhide-off / data-scrollhide-thin-off attributes.
+ * Tabs are { id, url, unscriptable?, frames: [{ frameId, hostname, hasCss, off }] }.
+ * A frame's `hasCss` mirrors whether the hide stylesheet is applied, `off` the data-scrollhide-off attribute.
  */
 const createFakeChrome = ({ sync = {}, local = {}, tabs = [] } = {}) => {
   const calls = { setIcon: [], insertCSS: [], executeScript: [], register: [], update: [], unregister: [] };
@@ -112,8 +111,7 @@ const createFakeChrome = ({ sync = {}, local = {}, tabs = [] } = {}) => {
       insertCSS: async ({ target, files }) => {
         calls.insertCSS.push(clone({ target, files }));
         const tab = findTab(target.tabId);
-        const flag = files.some((f) => f.includes('thin')) ? 'hasThinCss' : 'hasCss';
-        tab.frames.filter((f) => target.frameIds.includes(f.frameId)).forEach((f) => (f[flag] = true));
+        tab.frames.filter((f) => target.frameIds.includes(f.frameId)).forEach((f) => (f.hasCss = true));
       },
     },
   };
@@ -121,19 +119,18 @@ const createFakeChrome = ({ sync = {}, local = {}, tabs = [] } = {}) => {
 };
 
 /** Make a frame's DOM globals, backed by the frame record. */
-const frameGlobals = (frame, { offAttr, thinOffAttr, marker, thinMarker }) => ({
+const frameGlobals = (frame, { offAttr, marker }) => ({
   document: {
     documentElement: {
       toggleAttribute: (name, force) => {
         if (name === offAttr) frame.off = force;
-        if (name === thinOffAttr) frame.thinOff = force;
       },
     },
     getElementById: () => null,
   },
   location: { hostname: frame.hostname },
   getComputedStyle: () => ({
-    getPropertyValue: (p) => ((frame.hasCss && p === marker) || (frame.hasThinCss && p === thinMarker) ? ' 1' : ''),
+    getPropertyValue: (p) => (frame.hasCss && p === marker ? ' 1' : ''),
   }),
 });
 
@@ -147,17 +144,9 @@ const loadExtension = (chrome, scripts, extraGlobals = {}) => {
     chrome.calls.executeScript.push({ tabId: target.tabId });
     const tab = chrome.tabsData.find((t) => t.id === target.tabId);
     if (!tab || tab.unscriptable) throw new Error('Cannot access contents of the page');
-    const { OFF_ATTR, THIN_OFF_ATTR, CSS_MARKER, THIN_CSS_MARKER } = context.ScrollHideConstants;
+    const { OFF_ATTR, CSS_MARKER } = context.ScrollHideConstants;
     return tab.frames.map((frame) => {
-      Object.assign(
-        context,
-        frameGlobals(frame, {
-          offAttr: OFF_ATTR,
-          thinOffAttr: THIN_OFF_ATTR,
-          marker: CSS_MARKER,
-          thinMarker: THIN_CSS_MARKER,
-        }),
-      );
+      Object.assign(context, frameGlobals(frame, { offAttr: OFF_ATTR, marker: CSS_MARKER }));
       return { frameId: frame.frameId, result: func(...args) };
     });
   };

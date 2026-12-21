@@ -229,14 +229,6 @@ body {
   transition: background-color 0.15s;
 }
 
-.head-check {
-  width: 14px;
-  height: 14px;
-  margin: 0;
-  accent-color: var(--accent);
-  cursor: pointer;
-}
-
 .head-btn:hover {
   background: var(--hover);
   color: var(--text);

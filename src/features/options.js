@@ -14,7 +14,6 @@
     importBtn: $('importBtn', HTMLButtonElement),
     importFile: $('importFile', HTMLInputElement),
     exportBtn: $('exportBtn', HTMLButtonElement),
-    thinToggle: $('thinToggle', HTMLInputElement),
   };
 
   let toastTimer;
@@ -129,19 +128,8 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 
-  ui.thinToggle.addEventListener('change', async () => {
-    try {
-      await setSyncValue({ thinScrollbar: ui.thinToggle.checked });
-    } catch (err) {
-      console.error('[Settings] Failed to save', err);
-      ui.thinToggle.checked = !ui.thinToggle.checked;
-    }
-  });
-
   chrome.storage.onChanged.addListener(async (changes, namespace) => {
-    if (namespace !== 'sync') return;
-    if (changes.thinScrollbar) ui.thinToggle.checked = (await getSyncState()).thinScrollbar;
-    if (!changes.rules) return;
+    if (namespace !== 'sync' || !changes.rules) return;
     const { rules } = await getSyncState();
     if (ui.text.value === savedText) {
       showSaved(rules);
@@ -153,10 +141,7 @@
 
   applyI18n();
   getSyncState()
-    .then((state) => {
-      ui.thinToggle.checked = state.thinScrollbar;
-      showSaved(state.rules);
-    })
+    .then((state) => showSaved(state.rules))
     .catch((err) => console.error('[Settings] Failed to load', err))
     .finally(revealPage);
 })();

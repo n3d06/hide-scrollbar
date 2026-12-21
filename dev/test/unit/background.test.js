@@ -5,14 +5,12 @@ const { createFakeChrome, loadExtension, settle } = require('../helpers/fake-bro
 // Same order as manifest.firefox.json (Chrome loads them with importScripts)
 const BACKGROUND = ['shared/constants.js', 'shared/storage.js', 'features/rules.js', 'entries/background.js'];
 const SCRIPT_ID = 'scrollhide-css';
-const THIN_ID = 'scrollhide-thin-css';
-const THIN_CSS = 'assets/styles/thin-scrollbar.css';
+const OLD_THIN_ID = 'scrollhide-thin-css';
 
 const frame = (frameId, hostname, extra = {}) => ({
   frameId,
   hostname,
   hasCss: true,
-  hasThinCss: true,
   off: false,
   ...extra,
 });
@@ -137,18 +135,15 @@ describe('site rule changes', () => {
     const chrome = await start();
     reset(chrome);
     await setSync(chrome, { rules: { 'video.com': 'show' } });
-    assert.deepEqual(
-      chrome.calls.update.filter((s) => s.id !== THIN_ID),
-      [
-        {
-          id: SCRIPT_ID,
-          css: ['assets/styles/hide-scrollbar.css'],
-          matches: ['<all_urls>'],
-          excludeMatches: ['*://video.com/*', '*://www.video.com/*'],
-          matchOriginAsFallback: true,
-        },
-      ],
-    );
+    assert.deepEqual(chrome.calls.update, [
+      {
+        id: SCRIPT_ID,
+        css: ['assets/styles/hide-scrollbar.css'],
+        matches: ['<all_urls>'],
+        excludeMatches: ['*://video.com/*', '*://www.video.com/*'],
+        matchOriginAsFallback: true,
+      },
+    ]);
     assert.equal(chrome.calls.register.length + chrome.calls.unregister.length, 0);
   });
 
@@ -224,10 +219,10 @@ describe('"hide" rules', () => {
 
   test('turning the default off keeps "hide" rules and drops the default registration', async () => {
     const chrome = await start({ sync: { rules: HIDE_SHOP } });
-    assert.deepEqual([...chrome.registered.keys()].sort(), [SCRIPT_ID, `${SCRIPT_ID}-1`, THIN_ID]);
+    assert.deepEqual([...chrome.registered.keys()].sort(), [SCRIPT_ID, `${SCRIPT_ID}-1`]);
     reset(chrome);
     await setSync(chrome, { scrollbarHidden: false });
-    assert.deepEqual([...chrome.registered.keys()].sort(), [`${SCRIPT_ID}-1`, THIN_ID]);
+    assert.deepEqual([...chrome.registered.keys()].sort(), [`${SCRIPT_ID}-1`]);
     assert.deepEqual(
       chrome.calls.unregister.map((ids) => [...ids]),
       [[SCRIPT_ID]],
@@ -245,85 +240,68 @@ describe('"hide" rules', () => {
     const chrome = await start({ sync: { scrollbarHidden: false, rules: HIDE_SHOP } });
     reset(chrome);
     await setSync(chrome, { rules: {} });
-    assert.deepEqual([...chrome.registered.keys()], [THIN_ID]);
+    assert.equal(chrome.registered.size, 0);
     assert.equal(frameOf(chrome, 2, 0).off, true);
   });
 });
 
-describe('thin scrollbar where hiding is off', () => {
-  test('registers the thin stylesheet for every site, whatever the settings', async () => {
-    for (const sync of [{}, { scrollbarHidden: false }, { rules: { 'shop.com': 'show' } }]) {
+describe('only the hide stylesheet', () => {
+  test('nothing else is registered, whatever the settings', async () => {
+    for (const sync of [{}, { scrollbarHidden: false, rules: { 'shop.com': 'hide' } }, { thinScrollbar: true }]) {
       const chrome = await start({ sync });
-      assert.deepEqual(chrome.registered.get(THIN_ID), {
-        id: THIN_ID,
-        matches: ['<all_urls>'],
-        excludeMatches: [],
-        css: [THIN_CSS],
-        matchOriginAsFallback: true,
-        allFrames: true,
-        runAt: 'document_start',
-        persistAcrossSessions: true,
-      });
+      for (const script of chrome.registered.values()) {
+        assert.deepEqual(script.css, ['assets/styles/hide-scrollbar.css']);
+        assert.ok(script.id === SCRIPT_ID || script.id.startsWith(`${SCRIPT_ID}-`), script.id);
+      }
     }
   });
 
-  test('turning hiding off inserts the thin stylesheet only into frames that lack it', async () => {
+  test('showing scrollbars inserts no stylesheet into open tabs', async () => {
     const tabs = makeTabs();
-    tabs[0].frames[1].hasThinCss = false;
-    tabs[1].frames[0].hasThinCss = false;
-    const chrome = await start({ tabs });
-    assert.equal(chrome.calls.insertCSS.length, 0, 'hidden frames do not need it');
-    reset(chrome);
-    await setSync(chrome, { scrollbarHidden: false });
-    assert.deepEqual(
-      chrome.calls.insertCSS.map((c) => [c.target, c.files]).sort(([a], [b]) => a.tabId - b.tabId),
-      [
-        [{ tabId: 1, frameIds: [5] }, [THIN_CSS]],
-        [{ tabId: 2, frameIds: [0] }, [THIN_CSS]],
-      ],
-    );
-    reset(chrome);
-    await setSync(chrome, { scrollbarHidden: true });
-    await setSync(chrome, { scrollbarHidden: false });
-    assert.equal(chrome.calls.insertCSS.length, 0, 'inserted once');
-  });
-
-  test('the setting off: unregisters, marks open frames off and inserts nothing', async () => {
-    const tabs = makeTabs();
-    tabs[1].frames[0].hasThinCss = false;
+    tabs.forEach((t) => t.frames.forEach((f) => (f.hasCss = false)));
     const chrome = await start({ tabs, sync: { scrollbarHidden: false } });
-    reset(chrome);
-    await setSync(chrome, { thinScrollbar: false });
-    assert.equal(chrome.registered.has(THIN_ID), false);
-    assert.deepEqual(
-      chrome.calls.unregister.map((ids) => [...ids]),
-      [[THIN_ID]],
-    );
-    assert.equal(frameOf(chrome, 1, 0).thinOff, true);
-    assert.equal(frameOf(chrome, 2, 0).thinOff, true);
     assert.equal(chrome.calls.insertCSS.length, 0);
-    assert.equal(tabIconCalls(chrome).length, 0, 'icons do not change');
-  });
-
-  test('the setting back on: registers again and fills in frames that lack it', async () => {
-    const tabs = makeTabs();
-    tabs[1].frames[0].hasThinCss = false;
-    const chrome = await start({ tabs, sync: { scrollbarHidden: false, thinScrollbar: false } });
-    assert.equal(chrome.registered.has(THIN_ID), false);
-    reset(chrome);
-    await setSync(chrome, { thinScrollbar: true });
-    assert.equal(chrome.registered.has(THIN_ID), true);
-    assert.equal(frameOf(chrome, 2, 0).thinOff, false);
-    assert.deepEqual(chrome.calls.insertCSS, [{ target: { tabId: 2, frameIds: [0] }, files: [THIN_CSS] }]);
-  });
-
-  test('a "show" rule inserts the thin stylesheet into that site only', async () => {
-    const tabs = makeTabs();
-    tabs[0].frames.forEach((f) => (f.hasThinCss = false));
-    const chrome = await start({ tabs });
     reset(chrome);
     await setSync(chrome, { rules: { 'video.com': 'show' } });
-    assert.deepEqual(chrome.calls.insertCSS, [{ target: { tabId: 1, frameIds: [5] }, files: [THIN_CSS] }]);
+    assert.equal(chrome.calls.insertCSS.length, 0);
+  });
+
+  test('a stored thinScrollbar change does nothing', async () => {
+    const chrome = await start({ sync: { scrollbarHidden: false } });
+    reset(chrome);
+    await setSync(chrome, { thinScrollbar: false });
+    await setSync(chrome, { thinScrollbar: true });
+    assert.equal(
+      Object.values(chrome.calls).reduce((n, list) => n + list.length, 0),
+      0,
+    );
+  });
+
+  test('an update unregisters the thin scrollbar script left by an older version', async () => {
+    const chrome = createFakeChrome({ sync: { thinScrollbar: true }, tabs: makeTabs() });
+    chrome.registered.set(OLD_THIN_ID, {
+      id: OLD_THIN_ID,
+      matches: ['<all_urls>'],
+      excludeMatches: [],
+      css: ['assets/styles/thin-scrollbar.css'],
+    });
+    loadExtension(chrome, BACKGROUND);
+    await chrome.runtime.onInstalled.fire({ reason: 'update' });
+    await settle();
+    assert.equal(chrome.registered.has(OLD_THIN_ID), false);
+    assert.ok(chrome.calls.unregister.some((ids) => ids.includes(OLD_THIN_ID)));
+    assert.deepEqual([...chrome.registered.keys()], [SCRIPT_ID]);
+    assert.ok(!chrome.calls.insertCSS.some((c) => c.files.some((f) => f.includes('thin'))));
+  });
+
+  test('browser startup also drops the old thin scrollbar script', async () => {
+    const chrome = createFakeChrome({ tabs: makeTabs() });
+    chrome.registered.set(SCRIPT_ID, { id: SCRIPT_ID, excludeMatches: [] });
+    chrome.registered.set(OLD_THIN_ID, { id: OLD_THIN_ID, css: ['assets/styles/thin-scrollbar.css'] });
+    loadExtension(chrome, BACKGROUND);
+    await chrome.runtime.onStartup.fire();
+    await settle();
+    assert.deepEqual([...chrome.registered.keys()], [SCRIPT_ID]);
   });
 });
 
@@ -364,14 +342,13 @@ describe('tab events', () => {
   });
 
   test('a page left while the settings changed shows them when it comes back', async () => {
-    const chrome = await start({ sync: { scrollbarHidden: false, thinScrollbar: false } });
+    const chrome = await start({ sync: { scrollbarHidden: false } });
     const shop = frameOf(chrome, 2, 0);
-    Object.assign(shop, { off: false, thinOff: false });
+    shop.off = false;
     reset(chrome);
     await chrome.tabs.onUpdated.fire(2, { status: 'complete' }, { id: 2, url: 'https://shop.com/' });
     await settle();
     assert.equal(shop.off, true);
-    assert.equal(shop.thinOff, true);
   });
 
   test('switching tabs only sets an icon that is out of date', async () => {

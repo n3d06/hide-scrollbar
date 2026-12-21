@@ -196,33 +196,16 @@ manifestFiles.forEach((f) => assert(fs.existsSync(path.join(extRoot, f)), `Manif
 
 // 3c. CSS injected via registerContentScripts and toolbar icons must exist
 require('../../src/shared/constants.js');
-const { CSS_FILE, CSS_MARKER, ICONS, THIN_CSS_FILE, THIN_CSS_MARKER, THIN_OFF_ATTR } = global.ScrollHideConstants;
-// The background detects frames that already have a stylesheet by its custom property
-[
-  [CSS_FILE, CSS_MARKER],
-  [THIN_CSS_FILE, THIN_CSS_MARKER],
-].forEach(([file, marker]) => {
-  const cssPath = path.join(extRoot, file);
-  assert(fs.existsSync(cssPath), `Injected CSS exists: ${file}`);
+const { CSS_FILE, CSS_MARKER, ICONS } = global.ScrollHideConstants;
+// The background detects frames that already have the stylesheet by its custom property
+{
+  const cssPath = path.join(extRoot, CSS_FILE);
+  assert(fs.existsSync(cssPath), `Injected CSS exists: ${CSS_FILE}`);
   assert(
-    fs.existsSync(cssPath) && new RegExp(`:root\\s*\\{[^}]*${marker}\\s*:`).test(fs.readFileSync(cssPath, 'utf8')),
-    `${file} sets the ${marker} marker on :root`,
+    fs.existsSync(cssPath) && new RegExp(`:root\\s*\\{[^}]*${CSS_MARKER}\\s*:`).test(fs.readFileSync(cssPath, 'utf8')),
+    `${CSS_FILE} sets the ${CSS_MARKER} marker on :root`,
   );
-});
-assert(
-  fs.readFileSync(path.join(extRoot, THIN_CSS_FILE), 'utf8').includes(`[${THIN_OFF_ATTR}]`),
-  `${THIN_CSS_FILE} is turned off by the ${THIN_OFF_ATTR} attribute`,
-);
-assert(
-  !/:where\([^{]*-webkit-scrollbar-thumb/.test(fs.readFileSync(path.join(extRoot, THIN_CSS_FILE), 'utf8')),
-  `${THIN_CSS_FILE} keeps :where() off the thumb rules (Chromium then paints the thumb full width)`,
-);
-assert(
-  !/(scrollbar-width|\bwidth|\bheight)\s*:[^;]*!important/.test(
-    fs.readFileSync(path.join(extRoot, THIN_CSS_FILE), 'utf8'),
-  ),
-  `${THIN_CSS_FILE} sets no scrollbar size with !important (it would show scrollbars a page hides)`,
-);
+}
 Object.entries(ICONS).forEach(([state, sizes]) => {
   Object.values(sizes).forEach((iconPath) => {
     assert(fs.existsSync(path.join(extRoot, iconPath)), `Toolbar icon (${state}) exists: ${iconPath}`);
@@ -238,6 +221,32 @@ fs.readdirSync(stylesDir)
       assert(fs.existsSync(path.join(stylesDir, ref)), `assets/styles/${f} references an existing file: ${ref}`);
     }
   });
+
+// 3c2. The thin scrollbar feature is gone: nothing shipped may still refer to it
+{
+  const leftovers = [];
+  const scan = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      const rel = path.relative(extRoot, full).replace(/\\/g, '/');
+      if (entry.isDirectory()) {
+        if (!['vendor', 'assets/fonts'].includes(rel)) scan(full);
+      } else if (/\.(js|json|html|css)$/.test(entry.name)) {
+        const text = fs.readFileSync(full, 'utf8');
+        if (text.includes('thin-scrollbar.css') || text.includes('thinScrollbar')) leftovers.push(rel);
+      }
+    }
+  };
+  scan(extRoot);
+  assert(
+    leftovers.length === 0,
+    `No file in src/ refers to thin-scrollbar.css or thinScrollbar (Found: ${leftovers.join(', ') || 'none'})`,
+  );
+  assert(
+    !fs.existsSync(path.join(extRoot, 'assets/styles/thin-scrollbar.css')),
+    'assets/styles/thin-scrollbar.css is gone',
+  );
+}
 
 // 3d. package.json and manifest.json must carry the same version ("2.2" == "2.2.0")
 const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../package.json'), 'utf8'));

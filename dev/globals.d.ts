@@ -4,7 +4,6 @@ type MatcherEntry = [string, boolean, boolean];
 
 interface SyncState {
   scrollbarHidden: boolean;
-  thinScrollbar: boolean;
   rules: SiteRules;
 }
 
@@ -21,10 +20,6 @@ interface ScrollHideConstantsApi {
   OFF_ATTR: string;
   SCRIPT_ID: string;
   STYLE_ID: string;
-  THIN_CSS_FILE: string;
-  THIN_CSS_MARKER: string;
-  THIN_OFF_ATTR: string;
-  THIN_SCRIPT_ID: string;
 }
 
 interface PageInfo {
@@ -37,9 +32,8 @@ interface ScrollHideRulesApi {
   applyInFrame(
     defaultHide: boolean,
     matcher: MatcherEntry[],
-    names: { offAttr: string; thinOffAttr: string; marker: string; thinMarker: string; legacyStyleId: string },
-    thin: boolean,
-  ): { needsCss: boolean; needsThinCss: boolean } | null;
+    names: { offAttr: string; marker: string; legacyStyleId: string },
+  ): { needsCss: boolean } | null;
   buildMatcher(rules: SiteRules): MatcherEntry[];
   describeUrl(url: string | undefined): PageInfo;
   domainToMatchPatterns(domain: string): string[];
