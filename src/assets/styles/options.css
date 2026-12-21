@@ -104,6 +104,18 @@ body {
   outline: 0;
 }
 
+@media (prefers-color-scheme: dark) {
+  .code-editor .cm-editor,
+  .code-editor .cm-gutters {
+    background-color: var(--surface);
+  }
+
+  .code-editor .cm-activeLine,
+  .code-editor .cm-activeLineGutter {
+    background-color: color-mix(in srgb, var(--text) 6%, transparent);
+  }
+}
+
 .code-editor .cm-line.badline {
   background: rgb(255 0 0 / 0.15);
 }
