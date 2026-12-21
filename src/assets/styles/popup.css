@@ -13,13 +13,14 @@ body {
 .header {
   display: flex;
   align-items: center;
-  min-height: 48px;
+  min-height: 56px;
   padding: 8px 16px;
   border-bottom: 1px solid var(--rule);
 }
 
 .domain-display {
   max-width: 100%;
+  color: color-mix(in srgb, var(--text) 60%, var(--muted));
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
@@ -57,7 +58,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 48px;
+  min-height: 56px;
   padding: 8px 16px;
   border: 0;
   border-bottom: 1px solid var(--rule);
