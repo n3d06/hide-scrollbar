@@ -204,15 +204,14 @@ body {
   }
 }
 
-.page-footer {
+.head-tools {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  align-items: center;
   gap: 4px;
-  margin-top: 12px;
 }
 
-.footer-btn {
+.head-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -230,7 +229,7 @@ body {
   transition: background-color 0.15s;
 }
 
-.footer-check {
+.head-check {
   width: 14px;
   height: 14px;
   margin: 0;
@@ -238,12 +237,12 @@ body {
   cursor: pointer;
 }
 
-.footer-btn:hover {
+.head-btn:hover {
   background: var(--hover);
   color: var(--text);
 }
 
-.footer-btn:focus-visible {
+.head-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 0;
 }

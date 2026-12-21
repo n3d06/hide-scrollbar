@@ -15,6 +15,74 @@
       <div class="panel-head">
         <h1 class="panel-title" data-i18n="tabRules">Site rules</h1>
         <span id="saveIndicator" class="save-indicator" role="status"></span>
+        <div class="head-tools">
+          <label class="head-btn" for="thinToggle">
+            <input type="checkbox" id="thinToggle" class="head-check" />
+            <span data-i18n="thinScrollbarLabel">Thin scrollbar</span>
+          </label>
+          <button id="importBtn" type="button" class="head-btn">
+            <svg
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 15V3"></path>
+              <path d="m7 10 5 5 5-5"></path>
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            </svg>
+            <span data-i18n="btnImport">Import</span>
+          </button>
+          <button id="exportBtn" type="button" class="head-btn">
+            <svg
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3v12"></path>
+              <path d="m17 8-5-5-5 5"></path>
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            </svg>
+            <span data-i18n="btnExport">Export</span>
+          </button>
+          <a
+            class="head-btn"
+            href="https://github.com/n3d06/hide-scrollbar/issues/new"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+              <line x1="4" y1="22" x2="4" y2="15"></line>
+            </svg>
+            <span data-i18n="tabReport">Report</span>
+          </a>
+          <input id="importFile" type="file" accept=".txt,text/plain" hidden />
+        </div>
       </div>
 
       <div class="legend-row">
@@ -77,75 +145,6 @@
         ></textarea>
       </div>
       <p id="rulesError" class="rules-error" role="alert" hidden></p>
-
-      <footer class="page-footer">
-        <label class="footer-btn" for="thinToggle">
-          <input type="checkbox" id="thinToggle" class="footer-check" />
-          <span data-i18n="thinScrollbarLabel">Thin scrollbar</span>
-        </label>
-        <button id="importBtn" type="button" class="footer-btn">
-          <svg
-            aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M12 15V3"></path>
-            <path d="m7 10 5 5 5-5"></path>
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-          </svg>
-          <span data-i18n="btnImport">Import</span>
-        </button>
-        <button id="exportBtn" type="button" class="footer-btn">
-          <svg
-            aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M12 3v12"></path>
-            <path d="m17 8-5-5-5 5"></path>
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-          </svg>
-          <span data-i18n="btnExport">Export</span>
-        </button>
-        <a
-          class="footer-btn"
-          href="https://github.com/n3d06/hide-scrollbar/issues/new"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg
-            aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
-            <line x1="4" y1="22" x2="4" y2="15"></line>
-          </svg>
-          <span data-i18n="tabReport">Report</span>
-        </a>
-        <input id="importFile" type="file" accept=".txt,text/plain" hidden />
-      </footer>
     </main>
 
     <script src="shared/i18n.js"></script>
