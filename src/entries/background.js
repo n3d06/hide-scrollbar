@@ -201,6 +201,7 @@ chrome.tabs.onUpdated.addListener(async (_tabId, info, tab) => {
     // Firefox resets a tab's icon when it navigates, so don't trust what was set before
     updateTabIcon(tab, state, { force: true });
   }
+  if (info.status === 'complete') enqueue(async () => syncOpenTabs(await getState(), [tab]));
 });
 
 chrome.tabs.onRemoved.addListener((tabId) => {

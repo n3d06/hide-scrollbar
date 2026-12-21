@@ -353,6 +353,27 @@ describe('tab events', () => {
     assert.equal(tabIconCalls(chrome).length, 2);
   });
 
+  test('a finished load re-applies the settings to that tab only (back/forward cache)', async () => {
+    const chrome = await start();
+    frameOf(chrome, 2, 0).off = true;
+    reset(chrome);
+    await chrome.tabs.onUpdated.fire(2, { status: 'complete' }, { id: 2, url: 'https://shop.com/' });
+    await settle();
+    assert.deepEqual(chrome.calls.executeScript, [{ tabId: 2 }]);
+    assert.equal(frameOf(chrome, 2, 0).off, false);
+  });
+
+  test('a page left while the settings changed shows them when it comes back', async () => {
+    const chrome = await start({ sync: { scrollbarHidden: false, thinScrollbar: false } });
+    const shop = frameOf(chrome, 2, 0);
+    Object.assign(shop, { off: false, thinOff: false });
+    reset(chrome);
+    await chrome.tabs.onUpdated.fire(2, { status: 'complete' }, { id: 2, url: 'https://shop.com/' });
+    await settle();
+    assert.equal(shop.off, true);
+    assert.equal(shop.thinOff, true);
+  });
+
   test('switching tabs only sets an icon that is out of date', async () => {
     const chrome = await start();
     reset(chrome);
