@@ -5,6 +5,7 @@ body {
 
 body {
   width: 280px;
+  padding: 1px;
   font-size: 13px;
   line-height: 1.4;
   background: var(--surface);
@@ -50,7 +51,6 @@ body {
 .list {
   display: flex;
   flex-direction: column;
-  padding-bottom: 1px;
 }
 
 .row {
