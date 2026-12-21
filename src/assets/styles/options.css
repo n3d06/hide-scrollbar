@@ -100,24 +100,53 @@ body {
   min-width: 0;
 }
 
+.code-editor .cm-editor {
+  background: var(--surface);
+  color: var(--text);
+}
+
 .code-editor .cm-editor.cm-focused {
   outline: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  .code-editor .cm-editor,
-  .code-editor .cm-gutters {
-    background-color: var(--surface);
-  }
-
-  .code-editor .cm-activeLine,
-  .code-editor .cm-activeLineGutter {
-    background-color: color-mix(in srgb, var(--text) 6%, transparent);
-  }
+.code-editor .cm-editor .cm-content {
+  caret-color: var(--text);
 }
 
-.code-editor .cm-line.badline {
-  background: rgb(255 0 0 / 0.15);
+.code-editor .cm-editor .cm-cursor {
+  border-left-color: var(--text);
+}
+
+.code-editor .cm-editor .cm-gutters {
+  border-right: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--text) 4%, var(--surface));
+  color: var(--muted);
+}
+
+.code-editor .cm-editor .cm-activeLine {
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+}
+
+.code-editor .cm-editor .cm-activeLineGutter {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  color: var(--text);
+}
+
+.code-editor .cm-editor .cm-selectionBackground,
+.code-editor .cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground {
+  background: color-mix(in srgb, var(--accent) 30%, var(--surface));
+}
+
+.code-editor .cm-editor .cm-selectionMatch {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.code-editor .cm-editor .cm-placeholder {
+  color: var(--muted);
+}
+
+.code-editor .cm-editor .cm-line.badline {
+  background: color-mix(in srgb, var(--error) 18%, transparent);
 }
 
 .rules-error {

@@ -75,8 +75,6 @@ declare var ScrollHideDom: ScrollHideDomApi;
 interface Cm6EditorView {
   state: { doc: { length: number; lines: number; toString(): string } };
   contentDOM: HTMLElement;
-  hasFocus: boolean;
-  destroy(): void;
   dispatch(spec: object): void;
   focus(): void;
 }
@@ -85,7 +83,6 @@ declare var cm6: {
     options: {
       text: string;
       lineError?: boolean;
-      oneDark?: boolean;
       placeholder?: string;
       saveListener?: (state: unknown) => void;
       updateListener?: (update: { docChanged: boolean }) => void;

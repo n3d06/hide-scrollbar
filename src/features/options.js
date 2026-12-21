@@ -25,40 +25,22 @@
 
   let savedText = '';
 
-  const darkScheme = matchMedia('(prefers-color-scheme: dark)');
-
-  /** @param {string} text */
-  const createView = (text) => {
-    const created = cm6.createEditorView(
-      {
-        text,
-        lineError: true,
-        oneDark: darkScheme.matches,
-        placeholder: 'example.com = 1\nexample.org = 0',
-        saveListener: () => {
-          if (!ui.applyBtn.disabled) apply();
-        },
-        updateListener: (update) => {
-          if (update.docChanged) queueMicrotask(refresh);
-        },
+  const view = cm6.createEditorView(
+    {
+      text: '',
+      lineError: true,
+      placeholder: 'example.com = 1\nexample.org = 0',
+      saveListener: () => {
+        if (!ui.applyBtn.disabled) apply();
       },
-      ui.editor,
-    );
-    created.contentDOM.setAttribute('aria-label', getMessage('tabRules'));
-    created.contentDOM.setAttribute('aria-describedby', 'rulesError');
-    return created;
-  };
-
-  let view = createView('');
-
-  darkScheme.addEventListener('change', () => {
-    const text = getText();
-    const hadFocus = view.hasFocus;
-    view.destroy();
-    view = createView(text);
-    refresh();
-    if (hadFocus) view.focus();
-  });
+      updateListener: (update) => {
+        if (update.docChanged) queueMicrotask(refresh);
+      },
+    },
+    ui.editor,
+  );
+  view.contentDOM.setAttribute('aria-label', getMessage('tabRules'));
+  view.contentDOM.setAttribute('aria-describedby', 'rulesError');
 
   const getText = () => view.state.doc.toString();
 
