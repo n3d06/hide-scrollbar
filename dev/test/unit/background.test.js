@@ -189,6 +189,51 @@ describe('site rule changes', () => {
   });
 });
 
+describe('settings and icons never go stale', () => {
+  const lastIcon = (chrome, tabId) =>
+    isActiveIcon(
+      tabIconCalls(chrome)
+        .filter((c) => c.tabId === tabId)
+        .at(-1),
+    );
+
+  test('what storage holds wins over an outdated change event', async () => {
+    const chrome = await start();
+    chrome.storage.sync.data.scrollbarHidden = false;
+    reset(chrome);
+    await chrome.storage.onChanged.fire({ scrollbarHidden: { oldValue: false, newValue: true } }, 'sync');
+    await settle();
+    assert.equal(chrome.registered.has(SCRIPT_ID), false);
+    assert.equal(lastIcon(chrome, 1), false);
+  });
+
+  test('a tab switch or page load racing a settings change ends with the new icon', async () => {
+    const chrome = await start();
+    reset(chrome);
+    chrome.tabs.onActivated.fire({ tabId: 1 });
+    chrome.tabs.onUpdated.fire(4, { status: 'loading' }, { id: 4, url: 'https://news.com/' });
+    chrome.storage.sync.set({ scrollbarHidden: false });
+    chrome.tabs.onUpdated.fire(1, { url: 'https://example.com/next' }, { id: 1, url: 'https://example.com/next' });
+    await settle();
+    assert.equal(lastIcon(chrome, 1), false);
+    assert.equal(lastIcon(chrome, 4), false);
+    assert.equal(chrome.registered.has(SCRIPT_ID), false);
+  });
+
+  test('many quick changes end in the last one', async () => {
+    const chrome = await start();
+    reset(chrome);
+    for (const hidden of [false, true, false, true, false]) chrome.storage.sync.set({ scrollbarHidden: hidden });
+    chrome.storage.sync.set({ rules: { 'news.com': 'hide' } });
+    await settle();
+    assert.equal(chrome.registered.has(SCRIPT_ID), false);
+    assert.ok(chrome.registered.has(`${SCRIPT_ID}-1`));
+    assert.equal(lastIcon(chrome, 2), false);
+    assert.equal(frameOf(chrome, 1, 0).off, false);
+    assert.equal(frameOf(chrome, 2, 0).off, true);
+  });
+});
+
 describe('"hide" rules', () => {
   const HIDE_SHOP = { 'shop.com': 'hide' };
 

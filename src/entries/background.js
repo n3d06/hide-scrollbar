@@ -2,21 +2,18 @@ if (typeof importScripts === 'function') {
   importScripts('/shared/constants.js', '/shared/storage.js', '/features/rules.js');
 }
 
-const { getSyncState, migrateLegacySettings, normalizeSyncState } = globalThis.ScrollHideStorage;
+const { getSyncState, migrateLegacySettings } = globalThis.ScrollHideStorage;
 const { applyInFrame, buildMatcher, isRestrictedUrl, rulesToScopes, shouldHideOn } = globalThis.ScrollHideRules;
 const { CSS_FILE, CSS_MARKER, ICONS, OFF_ATTR, SCRIPT_ID, STYLE_ID } = globalThis.ScrollHideConstants;
 
 const ignore = () => {};
-
-/** @type {SyncState | null} */
-let cachedState = null;
 
 /** @type {Promise<void>} */
 let migrated = Promise.resolve();
 
 const getState = async () => {
   await migrated;
-  return (cachedState ??= await getSyncState());
+  return getSyncState();
 };
 
 let queue = Promise.resolve();
@@ -92,7 +89,7 @@ const updateAllIcons = async (state, tabs) => {
     defaultIcon = state.scrollbarHidden;
     await chrome.action.setIcon(await iconDetails(state.scrollbarHidden)).catch(ignore);
   }
-  tabs.forEach((tab) => updateTabIcon(tab, state));
+  await Promise.all(tabs.map((tab) => updateTabIcon(tab, state)));
 };
 
 const LEGACY_THIN_SCRIPT_ID = 'scrollhide-thin-css';
@@ -142,8 +139,9 @@ const syncOpenTabs = async ({ scrollbarHidden, rules }, tabs) => {
   );
 };
 
-const applyState = (state) =>
+const applyState = () =>
   enqueue(async () => {
+    const state = await getState();
     const tabs = await chrome.tabs.query({});
     await Promise.all([updateAllIcons(state, tabs), syncRegisteredCss(state).then(() => syncOpenTabs(state, tabs))]);
   });
@@ -151,19 +149,20 @@ const applyState = (state) =>
 chrome.runtime.onInstalled.addListener(async () => {
   migrated = migrateLegacySettings().catch((err) => console.error('[Background] Migration failed', err));
   await migrated;
-  cachedState = null;
-  applyState(await getState());
+  applyState();
 });
 
-chrome.runtime.onStartup.addListener(async () => {
-  const state = await getState();
-  enqueue(() => syncRegisteredCss(state));
-  updateAllIcons(state, await chrome.tabs.query({})).catch(ignore);
+chrome.runtime.onStartup.addListener(() => {
+  enqueue(async () => {
+    const state = await getState();
+    await syncRegisteredCss(state);
+    await updateAllIcons(state, await chrome.tabs.query({}));
+  });
 });
 
-chrome.permissions?.onAdded?.addListener(async () => {
+chrome.permissions?.onAdded?.addListener(() => {
   allSitesAccess = null;
-  applyState(await getState());
+  applyState();
 });
 
 chrome.permissions?.onRemoved?.addListener(() => {
@@ -171,33 +170,32 @@ chrome.permissions?.onRemoved?.addListener(() => {
   enqueue(async () => updateAllIcons(await getState(), await chrome.tabs.query({})));
 });
 
-chrome.tabs.onUpdated.addListener(async (_tabId, info, tab) => {
+chrome.tabs.onUpdated.addListener((_tabId, info, tab) => {
   if (!info.url && !info.status) return;
-  const state = await getState();
-  if (info.url || info.status === 'loading') {
-    // Firefox resets a tab's icon when it navigates, so don't trust what was set before
-    updateTabIcon(tab, state, { force: true });
-  }
-  if (info.status === 'complete') enqueue(async () => syncOpenTabs(await getState(), [tab]));
+  enqueue(async () => {
+    const state = await getState();
+    if (info.url || info.status === 'loading') {
+      // Firefox resets a tab's icon when it navigates, so don't trust what was set before
+      await updateTabIcon(tab, state, { force: true });
+    }
+    if (info.status === 'complete') await syncOpenTabs(state, [tab]);
+  });
 });
 
 chrome.tabs.onRemoved.addListener((tabId) => {
   tabIcons.delete(tabId);
 });
 
-chrome.tabs.onActivated.addListener(async ({ tabId }) => {
-  try {
-    const [tab, state] = await Promise.all([chrome.tabs.get(tabId), getState()]);
-    updateTabIcon(tab, state);
-  } catch (_) {}
+chrome.tabs.onActivated.addListener(({ tabId }) => {
+  enqueue(async () => {
+    const [tab, state] = await Promise.all([chrome.tabs.get(tabId).catch(() => null), getState()]);
+    if (tab) await updateTabIcon(tab, state);
+  });
 });
 
-chrome.storage.onChanged.addListener(async (changes, namespace) => {
+chrome.storage.onChanged.addListener((changes, namespace) => {
   if (namespace !== 'sync' || (!changes.scrollbarHidden && !changes.rules)) return;
-  const state = { ...(await getState()) };
-  for (const [key, { newValue }] of Object.entries(changes)) state[key] = newValue;
-  cachedState = normalizeSyncState(state);
-  applyState(cachedState);
+  applyState();
 });
 
 chrome.commands.onCommand.addListener(async (command) => {
