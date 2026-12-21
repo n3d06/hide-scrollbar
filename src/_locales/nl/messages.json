@@ -74,6 +74,9 @@
     "allSitesLabel": {
         "message": "Alle sites"
     },
+    "thinScrollbarLabel": {
+        "message": "Dunne schuifbalk"
+    },
     "statusHidden": {
         "message": "Schuifbalken verborgen"
     },

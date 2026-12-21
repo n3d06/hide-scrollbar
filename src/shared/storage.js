@@ -12,6 +12,7 @@
     const state = raw && typeof raw === 'object' ? raw : {};
     return {
       scrollbarHidden: state.scrollbarHidden !== false,
+      thinScrollbar: state.thinScrollbar !== false,
       rules: globalThis.ScrollHideRules.normalizeRules(state.rules),
     };
   };

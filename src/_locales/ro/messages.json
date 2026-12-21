@@ -74,6 +74,9 @@
     "allSitesLabel": {
         "message": "Toate site-urile"
     },
+    "thinScrollbarLabel": {
+        "message": "Bară de derulare subțire"
+    },
     "statusHidden": {
         "message": "Bare de derulare ascunse"
     },

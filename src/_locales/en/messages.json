@@ -74,6 +74,9 @@
     "allSitesLabel": {
         "message": "All sites"
     },
+    "thinScrollbarLabel": {
+        "message": "Thin scrollbar"
+    },
     "statusHidden": {
         "message": "Scrollbars hidden"
     },

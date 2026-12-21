@@ -74,6 +74,9 @@
     "allSitesLabel": {
         "message": "Minden webhely"
     },
+    "thinScrollbarLabel": {
+        "message": "Vékony görgetősáv"
+    },
     "statusHidden": {
         "message": "Görgetősávok elrejtve"
     },

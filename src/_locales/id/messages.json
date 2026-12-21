@@ -74,6 +74,9 @@
     "allSitesLabel": {
         "message": "Semua situs"
     },
+    "thinScrollbarLabel": {
+        "message": "Bilah gulir tipis"
+    },
     "statusHidden": {
         "message": "Bilah gulir disembunyikan"
     },

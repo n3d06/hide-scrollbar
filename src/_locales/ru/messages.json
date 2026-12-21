@@ -74,6 +74,9 @@
     "allSitesLabel": {
         "message": "Все сайты"
     },
+    "thinScrollbarLabel": {
+        "message": "Тонкая полоса прокрутки"
+    },
     "statusHidden": {
         "message": "Полосы прокрутки скрыты"
     },

@@ -180,12 +180,26 @@ manifestFiles.forEach((f) => assert(fs.existsSync(path.join(extRoot, f)), `Manif
 
 // 3c. CSS injected via registerContentScripts and toolbar icons must exist
 require('../../src/shared/constants.js');
-const { CSS_FILE, CSS_MARKER, ICONS } = global.ScrollHideConstants;
-assert(fs.existsSync(path.join(extRoot, CSS_FILE)), `Injected CSS exists: ${CSS_FILE}`);
-// The background detects frames that already have the stylesheet by this custom property
+const { CSS_FILE, CSS_MARKER, ICONS, THIN_CSS_FILE, THIN_CSS_MARKER, THIN_OFF_ATTR } = global.ScrollHideConstants;
+// The background detects frames that already have a stylesheet by its custom property
+[
+  [CSS_FILE, CSS_MARKER],
+  [THIN_CSS_FILE, THIN_CSS_MARKER],
+].forEach(([file, marker]) => {
+  const cssPath = path.join(extRoot, file);
+  assert(fs.existsSync(cssPath), `Injected CSS exists: ${file}`);
+  assert(
+    fs.existsSync(cssPath) && new RegExp(`:root\\s*\\{[^}]*${marker}\\s*:`).test(fs.readFileSync(cssPath, 'utf8')),
+    `${file} sets the ${marker} marker on :root`,
+  );
+});
 assert(
-  new RegExp(`:root\\s*\\{[^}]*${CSS_MARKER}\\s*:`).test(fs.readFileSync(path.join(extRoot, CSS_FILE), 'utf8')),
-  `${CSS_FILE} sets the ${CSS_MARKER} marker on :root`,
+  fs.readFileSync(path.join(extRoot, THIN_CSS_FILE), 'utf8').includes(`[${THIN_OFF_ATTR}]`),
+  `${THIN_CSS_FILE} is turned off by the ${THIN_OFF_ATTR} attribute`,
+);
+assert(
+  !/:where\([^{]*-webkit-scrollbar-thumb/.test(fs.readFileSync(path.join(extRoot, THIN_CSS_FILE), 'utf8')),
+  `${THIN_CSS_FILE} keeps :where() off the thumb rules (Chromium then paints the thumb full width)`,
 );
 Object.entries(ICONS).forEach(([state, sizes]) => {
   Object.values(sizes).forEach((iconPath) => {

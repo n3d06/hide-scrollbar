@@ -74,6 +74,9 @@
     "allSitesLabel": {
         "message": "所有網站"
     },
+    "thinScrollbarLabel": {
+        "message": "細捲軸"
+    },
     "statusHidden": {
         "message": "捲軸已隱藏"
     },

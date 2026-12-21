@@ -74,6 +74,9 @@
     "allSitesLabel": {
         "message": "すべてのサイト"
     },
+    "thinScrollbarLabel": {
+        "message": "細いスクロールバー"
+    },
     "statusHidden": {
         "message": "スクロールバー非表示"
     },

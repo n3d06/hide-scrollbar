@@ -74,6 +74,9 @@
     "allSitesLabel": {
         "message": "Tất cả trang"
     },
+    "thinScrollbarLabel": {
+        "message": "Thanh cuộn mảnh"
+    },
     "statusHidden": {
         "message": "Đang ẩn thanh cuộn"
     },

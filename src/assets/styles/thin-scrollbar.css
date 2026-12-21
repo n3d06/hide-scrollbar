@@ -1,0 +1,40 @@
+:root {
+  --scrollhide-thin-css: 1;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  :where(html:not([data-scrollhide-thin-off])),
+  :where(html:not([data-scrollhide-thin-off])) * {
+    scrollbar-width: auto !important;
+    scrollbar-color: auto !important;
+  }
+
+  :where(html:not([data-scrollhide-thin-off]))::-webkit-scrollbar,
+  :where(html:not([data-scrollhide-thin-off])) *::-webkit-scrollbar {
+    width: 3px !important;
+    height: 3px !important;
+    background: transparent !important;
+  }
+
+  html:not([data-scrollhide-thin-off])::-webkit-scrollbar-track,
+  html:not([data-scrollhide-thin-off]) *::-webkit-scrollbar-track,
+  html:not([data-scrollhide-thin-off])::-webkit-scrollbar-corner,
+  html:not([data-scrollhide-thin-off]) *::-webkit-scrollbar-corner {
+    background: light-dark(#fcfcfc, #2c2c2c) !important;
+  }
+
+  html:not([data-scrollhide-thin-off])::-webkit-scrollbar-thumb,
+  html:not([data-scrollhide-thin-off]) *::-webkit-scrollbar-thumb {
+    background: light-dark(#8b8b8b, #9f9f9f) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  :where(html:not([data-scrollhide-thin-off])),
+  :where(html:not([data-scrollhide-thin-off])) * {
+    scrollbar-width: thin !important;
+    scrollbar-color: auto !important;
+  }
+}

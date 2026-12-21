@@ -5,8 +5,17 @@ const { createFakeChrome, loadExtension, settle } = require('../helpers/fake-bro
 // Same order as manifest.firefox.json (Chrome loads them with importScripts)
 const BACKGROUND = ['shared/constants.js', 'shared/storage.js', 'features/rules.js', 'entries/background.js'];
 const SCRIPT_ID = 'scrollhide-css';
+const THIN_ID = 'scrollhide-thin-css';
+const THIN_CSS = 'assets/styles/thin-scrollbar.css';
 
-const frame = (frameId, hostname, extra = {}) => ({ frameId, hostname, hasCss: true, off: false, ...extra });
+const frame = (frameId, hostname, extra = {}) => ({
+  frameId,
+  hostname,
+  hasCss: true,
+  hasThinCss: true,
+  off: false,
+  ...extra,
+});
 
 // news.com embeds a video.com iframe; one tab is a browser page, one can't be scripted
 const makeTabs = () => [
@@ -128,15 +137,18 @@ describe('site rule changes', () => {
     const chrome = await start();
     reset(chrome);
     await setSync(chrome, { rules: { 'video.com': 'show' } });
-    assert.deepEqual(chrome.calls.update, [
-      {
-        id: SCRIPT_ID,
-        css: ['assets/styles/hide-scrollbar.css'],
-        matches: ['<all_urls>'],
-        excludeMatches: ['*://video.com/*', '*://www.video.com/*'],
-        matchOriginAsFallback: true,
-      },
-    ]);
+    assert.deepEqual(
+      chrome.calls.update.filter((s) => s.id !== THIN_ID),
+      [
+        {
+          id: SCRIPT_ID,
+          css: ['assets/styles/hide-scrollbar.css'],
+          matches: ['<all_urls>'],
+          excludeMatches: ['*://video.com/*', '*://www.video.com/*'],
+          matchOriginAsFallback: true,
+        },
+      ],
+    );
     assert.equal(chrome.calls.register.length + chrome.calls.unregister.length, 0);
   });
 
@@ -212,10 +224,10 @@ describe('"hide" rules', () => {
 
   test('turning the default off keeps "hide" rules and drops the default registration', async () => {
     const chrome = await start({ sync: { rules: HIDE_SHOP } });
-    assert.deepEqual([...chrome.registered.keys()].sort(), [SCRIPT_ID, `${SCRIPT_ID}-1`]);
+    assert.deepEqual([...chrome.registered.keys()].sort(), [SCRIPT_ID, `${SCRIPT_ID}-1`, THIN_ID]);
     reset(chrome);
     await setSync(chrome, { scrollbarHidden: false });
-    assert.deepEqual([...chrome.registered.keys()], [`${SCRIPT_ID}-1`]);
+    assert.deepEqual([...chrome.registered.keys()].sort(), [`${SCRIPT_ID}-1`, THIN_ID]);
     assert.deepEqual(
       chrome.calls.unregister.map((ids) => [...ids]),
       [[SCRIPT_ID]],
@@ -233,8 +245,85 @@ describe('"hide" rules', () => {
     const chrome = await start({ sync: { scrollbarHidden: false, rules: HIDE_SHOP } });
     reset(chrome);
     await setSync(chrome, { rules: {} });
-    assert.equal(chrome.registered.size, 0);
+    assert.deepEqual([...chrome.registered.keys()], [THIN_ID]);
     assert.equal(frameOf(chrome, 2, 0).off, true);
+  });
+});
+
+describe('thin scrollbar where hiding is off', () => {
+  test('registers the thin stylesheet for every site, whatever the settings', async () => {
+    for (const sync of [{}, { scrollbarHidden: false }, { rules: { 'shop.com': 'show' } }]) {
+      const chrome = await start({ sync });
+      assert.deepEqual(chrome.registered.get(THIN_ID), {
+        id: THIN_ID,
+        matches: ['<all_urls>'],
+        excludeMatches: [],
+        css: [THIN_CSS],
+        matchOriginAsFallback: true,
+        allFrames: true,
+        runAt: 'document_start',
+        persistAcrossSessions: true,
+      });
+    }
+  });
+
+  test('turning hiding off inserts the thin stylesheet only into frames that lack it', async () => {
+    const tabs = makeTabs();
+    tabs[0].frames[1].hasThinCss = false;
+    tabs[1].frames[0].hasThinCss = false;
+    const chrome = await start({ tabs });
+    assert.equal(chrome.calls.insertCSS.length, 0, 'hidden frames do not need it');
+    reset(chrome);
+    await setSync(chrome, { scrollbarHidden: false });
+    assert.deepEqual(
+      chrome.calls.insertCSS.map((c) => [c.target, c.files]).sort(([a], [b]) => a.tabId - b.tabId),
+      [
+        [{ tabId: 1, frameIds: [5] }, [THIN_CSS]],
+        [{ tabId: 2, frameIds: [0] }, [THIN_CSS]],
+      ],
+    );
+    reset(chrome);
+    await setSync(chrome, { scrollbarHidden: true });
+    await setSync(chrome, { scrollbarHidden: false });
+    assert.equal(chrome.calls.insertCSS.length, 0, 'inserted once');
+  });
+
+  test('the setting off: unregisters, marks open frames off and inserts nothing', async () => {
+    const tabs = makeTabs();
+    tabs[1].frames[0].hasThinCss = false;
+    const chrome = await start({ tabs, sync: { scrollbarHidden: false } });
+    reset(chrome);
+    await setSync(chrome, { thinScrollbar: false });
+    assert.equal(chrome.registered.has(THIN_ID), false);
+    assert.deepEqual(
+      chrome.calls.unregister.map((ids) => [...ids]),
+      [[THIN_ID]],
+    );
+    assert.equal(frameOf(chrome, 1, 0).thinOff, true);
+    assert.equal(frameOf(chrome, 2, 0).thinOff, true);
+    assert.equal(chrome.calls.insertCSS.length, 0);
+    assert.equal(tabIconCalls(chrome).length, 0, 'icons do not change');
+  });
+
+  test('the setting back on: registers again and fills in frames that lack it', async () => {
+    const tabs = makeTabs();
+    tabs[1].frames[0].hasThinCss = false;
+    const chrome = await start({ tabs, sync: { scrollbarHidden: false, thinScrollbar: false } });
+    assert.equal(chrome.registered.has(THIN_ID), false);
+    reset(chrome);
+    await setSync(chrome, { thinScrollbar: true });
+    assert.equal(chrome.registered.has(THIN_ID), true);
+    assert.equal(frameOf(chrome, 2, 0).thinOff, false);
+    assert.deepEqual(chrome.calls.insertCSS, [{ target: { tabId: 2, frameIds: [0] }, files: [THIN_CSS] }]);
+  });
+
+  test('a "show" rule inserts the thin stylesheet into that site only', async () => {
+    const tabs = makeTabs();
+    tabs[0].frames.forEach((f) => (f.hasThinCss = false));
+    const chrome = await start({ tabs });
+    reset(chrome);
+    await setSync(chrome, { rules: { 'video.com': 'show' } });
+    assert.deepEqual(chrome.calls.insertCSS, [{ target: { tabId: 1, frameIds: [5] }, files: [THIN_CSS] }]);
   });
 });
 

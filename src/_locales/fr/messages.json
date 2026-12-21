@@ -74,6 +74,9 @@
     "allSitesLabel": {
         "message": "Tous les sites"
     },
+    "thinScrollbarLabel": {
+        "message": "Barre de défilement fine"
+    },
     "statusHidden": {
         "message": "Barres de défilement masquées"
     },

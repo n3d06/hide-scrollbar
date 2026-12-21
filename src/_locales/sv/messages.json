@@ -74,6 +74,9 @@
     "allSitesLabel": {
         "message": "Alla webbplatser"
     },
+    "thinScrollbarLabel": {
+        "message": "Tunn rullningslist"
+    },
     "statusHidden": {
         "message": "Rullningslister dolda"
     },

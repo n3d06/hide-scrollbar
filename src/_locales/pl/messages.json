@@ -74,6 +74,9 @@
     "allSitesLabel": {
         "message": "Wszystkie witryny"
     },
+    "thinScrollbarLabel": {
+        "message": "Cienki pasek przewijania"
+    },
     "statusHidden": {
         "message": "Paski przewijania ukryte"
     },

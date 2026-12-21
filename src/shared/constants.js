@@ -2,6 +2,7 @@
   /** @type {SyncState} */
   const DEFAULT_SYNC_STATE = {
     scrollbarHidden: true,
+    thinScrollbar: true,
     rules: {},
   };
 
@@ -54,6 +55,10 @@
     OFF_ATTR: 'data-scrollhide-off',
     SCRIPT_ID: 'scrollhide-css',
     STYLE_ID: 'hide-scrollbar-style',
+    THIN_CSS_FILE: 'assets/styles/thin-scrollbar.css',
+    THIN_CSS_MARKER: '--scrollhide-thin-css',
+    THIN_OFF_ATTR: 'data-scrollhide-thin-off',
+    THIN_SCRIPT_ID: 'scrollhide-thin-css',
   };
 
   globalThis.ScrollHideConstants = ScrollHideConstants;

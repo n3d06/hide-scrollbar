@@ -436,16 +436,22 @@ describe('internationalized domains (IDN)', () => {
 });
 
 describe('applyInFrame', () => {
-  const NAMES = { offAttr: 'data-scrollhide-off', marker: '--scrollhide-css', legacyStyleId: 'hide-scrollbar-style' };
+  const NAMES = {
+    offAttr: 'data-scrollhide-off',
+    thinOffAttr: 'data-scrollhide-thin-off',
+    marker: '--scrollhide-css',
+    thinMarker: '--scrollhide-thin-css',
+    legacyStyleId: 'hide-scrollbar-style',
+  };
 
   // Compile the function on its own in an empty context, as executeScript does:
   // any reference to an outside variable fails with a ReferenceError.
-  const runInFrame = (frame, defaultHide, rules) => {
+  const runInFrame = (frame, defaultHide, rules, thin = true) => {
     const context = vm.createContext(frameGlobals(frame, NAMES));
     const isolated = vm.runInContext(`(${applyInFrame})`, context);
-    return isolated(defaultHide, buildMatcher(rules), NAMES);
+    return isolated(defaultHide, buildMatcher(rules), NAMES, thin);
   };
-  const newFrame = (hostname, hasCss = true) => ({ hostname, hasCss, off: false });
+  const newFrame = (hostname, hasCss = true, hasThinCss = true) => ({ hostname, hasCss, hasThinCss, off: false });
 
   test('is self-contained', () => {
     assert.doesNotThrow(() => runInFrame(newFrame('a.com'), true, { '*.b.com': 'show' }));
@@ -467,16 +473,34 @@ describe('applyInFrame', () => {
   });
 
   test('asks for the stylesheet only when it should hide and the marker is missing', () => {
-    assert.equal(runInFrame(newFrame('a.com', false), true, {}), true);
-    assert.equal(runInFrame(newFrame('a.com', true), true, {}), false);
-    assert.equal(runInFrame(newFrame('a.com', false), false, {}), false);
-    assert.equal(runInFrame(newFrame('a.com', false), true, { 'a.com': 'show' }), false);
-    assert.equal(runInFrame(newFrame('a.com', false), false, { 'a.com': 'hide' }), true);
+    const needsCss = (frame, defaultHide, rules) => runInFrame(frame, defaultHide, rules)?.needsCss;
+    assert.equal(needsCss(newFrame('a.com', false), true, {}), true);
+    assert.equal(needsCss(newFrame('a.com', true), true, {}), false);
+    assert.equal(needsCss(newFrame('a.com', false), false, {}), false);
+    assert.equal(needsCss(newFrame('a.com', false), true, { 'a.com': 'show' }), false);
+    assert.equal(needsCss(newFrame('a.com', false), false, { 'a.com': 'hide' }), true);
+  });
+
+  test('asks for the thin stylesheet only when it should show and the thin marker is missing', () => {
+    const needsThin = (frame, defaultHide, rules) => runInFrame(frame, defaultHide, rules)?.needsThinCss;
+    assert.equal(needsThin(newFrame('a.com', true, false), false, {}), true);
+    assert.equal(needsThin(newFrame('a.com', true, true), false, {}), false);
+    assert.equal(needsThin(newFrame('a.com', true, false), true, {}), false);
+    assert.equal(needsThin(newFrame('a.com', true, false), true, { 'a.com': 'show' }), true);
+    assert.equal(needsThin(newFrame('a.com', true, false), false, { 'a.com': 'hide' }), false);
+  });
+
+  test('turning the thin scrollbar off marks the frame and asks for nothing', () => {
+    const frame = newFrame('a.com', true, false);
+    assert.equal(runInFrame(frame, false, {}, false)?.needsThinCss, false);
+    assert.equal(frame.thinOff, true);
+    runInFrame(frame, false, {}, true);
+    assert.equal(frame.thinOff, false);
   });
 
   test('frames without a document element are left alone', () => {
     const context = vm.createContext({ document: { documentElement: null } });
-    assert.equal(vm.runInContext(`(${applyInFrame})`, context)(true, buildMatcher({}), NAMES), false);
+    assert.equal(vm.runInContext(`(${applyInFrame})`, context)(true, buildMatcher({}), NAMES), null);
   });
 
   // The frame code carries its own copy of the matching rule; it must never drift from resolveHide

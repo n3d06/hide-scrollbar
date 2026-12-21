@@ -74,6 +74,9 @@
     "allSitesLabel": {
         "message": "सभी साइटें"
     },
+    "thinScrollbarLabel": {
+        "message": "पतला स्क्रॉलबार"
+    },
     "statusHidden": {
         "message": "स्क्रॉलबार छिपे हैं"
     },

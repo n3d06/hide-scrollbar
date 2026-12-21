@@ -74,6 +74,9 @@
     "allSitesLabel": {
         "message": "Todos los sitios"
     },
+    "thinScrollbarLabel": {
+        "message": "Barra de desplazamiento fina"
+    },
     "statusHidden": {
         "message": "Barras de desplazamiento ocultas"
     },

@@ -43,13 +43,19 @@ describe('normalizeSyncState', () => {
     assert.equal(normalizeSyncState({ scrollbarHidden: false }).scrollbarHidden, false);
   });
 
+  test('thin scrollbar stays on unless explicitly false', () => {
+    assert.equal(normalizeSyncState({}).thinScrollbar, true);
+    assert.equal(normalizeSyncState({ thinScrollbar: null }).thinScrollbar, true);
+    assert.equal(normalizeSyncState({ thinScrollbar: false }).thinScrollbar, false);
+  });
+
   test('cleans rules and drops unknown keys', () => {
     const state = normalizeSyncState({ rules: { 'A.com': 'hide', 'b.com': 'nope' }, theme: 'dark' });
-    assert.deepEqual(state, { scrollbarHidden: true, rules: { 'a.com': 'hide' } });
+    assert.deepEqual(state, { scrollbarHidden: true, thinScrollbar: true, rules: { 'a.com': 'hide' } });
   });
 
   test('keeps valid values', () => {
-    const raw = { scrollbarHidden: false, rules: { 'a.com': 'hide' } };
+    const raw = { scrollbarHidden: false, thinScrollbar: false, rules: { 'a.com': 'hide' } };
     assert.deepEqual(normalizeSyncState(raw), raw);
   });
 });

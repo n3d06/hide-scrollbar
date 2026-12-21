@@ -196,11 +196,12 @@
   /**
    * @param {boolean} defaultHide
    * @param {MatcherEntry[]} matcher
-   * @param {{ offAttr: string, marker: string, legacyStyleId: string }} names
+   * @param {{ offAttr: string, thinOffAttr: string, marker: string, thinMarker: string, legacyStyleId: string }} names
+   * @param {boolean} thin
    */
-  function applyInFrame(defaultHide, matcher, names) {
+  function applyInFrame(defaultHide, matcher, names, thin) {
     const root = document.documentElement;
-    if (!root) return false;
+    if (!root) return null;
     const host = location.hostname;
     const entry = host
       ? matcher.find(([ruleHost, wildcard]) =>
@@ -211,8 +212,13 @@
       : undefined;
     const hide = entry ? entry[2] : defaultHide;
     root.toggleAttribute(names.offAttr, !hide);
+    root.toggleAttribute(names.thinOffAttr, !thin);
     document.getElementById(names.legacyStyleId)?.remove();
-    return hide && !getComputedStyle(root).getPropertyValue(names.marker);
+    const style = getComputedStyle(root);
+    return {
+      needsCss: hide && !style.getPropertyValue(names.marker),
+      needsThinCss: thin && !hide && !style.getPropertyValue(names.thinMarker),
+    };
   }
 
   const shouldHideOn = (url, { scrollbarHidden, rules }) => {
