@@ -107,20 +107,6 @@
     }
   });
 
-  /** @type {Element | null} */
-  let hoveredRow = null;
-  const setHoveredRow = (row) => {
-    if (row === hoveredRow) return;
-    hoveredRow?.classList.remove('hover');
-    hoveredRow = row;
-    hoveredRow?.classList.add('hover');
-  };
-  document.addEventListener('pointerover', (e) => {
-    setHoveredRow(e.target instanceof Element ? e.target.closest('label.row, .row-link') : null);
-  });
-  document.documentElement.addEventListener('pointerleave', () => setHoveredRow(null));
-  window.addEventListener('blur', () => setHoveredRow(null));
-
   const init = async () => {
     applyI18n();
     const [[activeTab], syncState, hasAllSites] = await Promise.all([
