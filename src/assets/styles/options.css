@@ -1,7 +1,7 @@
 html,
 body {
   min-height: 100vh;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.5;
   overflow-x: clip;
 }
@@ -33,7 +33,7 @@ body {
 .panel-title {
   flex: 1 0 auto;
   max-width: 100%;
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.25;
@@ -46,7 +46,7 @@ body {
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--on-accent-soft);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 28px;
   max-width: 100%;
@@ -93,7 +93,7 @@ body {
 }
 
 .code-editor {
-  --line: 20px;
+  --line: 23px;
   --pad: 4px;
   display: flex;
   flex: 1;
@@ -101,7 +101,7 @@ body {
   overflow: hidden;
   border: 1px solid var(--rule);
   background: var(--surface);
-  font-size: 13px;
+  font-size: 15px;
   line-height: var(--line);
 }
 
@@ -166,7 +166,7 @@ body {
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
@@ -220,7 +220,7 @@ body {
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
