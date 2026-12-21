@@ -78,9 +78,10 @@ body {
   color: var(--muted);
 }
 
-.legend code,
 .legend code {
   padding: 1px 6px;
+  font-family: var(--mono);
+  font-weight: 350;
   border-radius: 6px;
   background: var(--subtle);
   color: var(--text);
