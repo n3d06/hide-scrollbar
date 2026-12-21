@@ -31,7 +31,10 @@
     el.classList.remove('wrap');
     el.style.fontSize = '';
     for (let size = 13; size >= 11 && el.scrollWidth > el.clientWidth; size--) el.style.fontSize = `${size}px`;
-    el.classList.toggle('wrap', el.scrollWidth > el.clientWidth);
+    if (el.scrollWidth > el.clientWidth) {
+      el.style.fontSize = '';
+      el.classList.add('wrap');
+    }
   };
 
   const render = () => {
