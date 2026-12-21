@@ -74,8 +74,8 @@ label.row,
   cursor: pointer;
 }
 
-label.row:hover,
-.row-link:hover {
+label.row.hover,
+.row-link.hover {
   background: var(--hover);
 }
 
@@ -83,7 +83,7 @@ label.row:has(:disabled) {
   cursor: default;
 }
 
-label.row:has(:disabled):hover {
+label.row:has(:disabled).hover {
   background: transparent;
 }
 
