@@ -153,6 +153,15 @@ function checkHtmlFile(relPath) {
 
 checkHtmlFile('popup.html');
 checkHtmlFile('options.html');
+{
+  const popupHtml = fs.readFileSync(path.join(extRoot, 'popup.html'), 'utf8');
+  const vendorAt = popupHtml.indexOf('src="vendor/punycode.js"');
+  assert(
+    vendorAt > 0 && vendorAt < popupHtml.indexOf('src="features/popup.js"'),
+    'popup.html loads vendor/punycode.js before features/popup.js (popup.js reads the punycode global)',
+  );
+  assert(fs.existsSync(path.join(extRoot, 'vendor/punycode.LICENSE.txt')), 'vendor/punycode.js ships with its license');
+}
 
 // 3a. Page scripts look up elements without null checks, so every id they use must exist
 [

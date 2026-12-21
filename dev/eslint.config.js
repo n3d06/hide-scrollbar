@@ -2,7 +2,7 @@ const js = require('@eslint/js');
 const globals = require('globals');
 
 module.exports = [
-  { ignores: ['dist/', 'node_modules/'] },
+  { ignores: ['dist/', 'node_modules/', 'src/vendor/'] },
   js.configs.recommended,
   {
     // Extension code: classic scripts sharing globalThis, no bundler
@@ -14,6 +14,7 @@ module.exports = [
         ...globals.browser,
         ...globals.serviceworker,
         ...globals.webextensions,
+        punycode: 'readonly',
       },
     },
   },

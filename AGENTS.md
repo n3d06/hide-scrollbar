@@ -67,6 +67,7 @@ Catch problems while writing the change, not at release: CI runs only on a manua
 - `src/manifest.firefox.json` is a shallow override merged by `dev/build.js`: each top-level key replaces the base value entirely.
 - The popup and options pages use the bundled Inter variable font (`assets/fonts/Inter/`, SIL OFL, license alongside), declared in `tokens.css`, so text sits the same on every OS.
 - Page icons are Font Awesome 4.7 symbols (as in uBlock Origin) in `assets/fontawesome/fontawesome-defs.svg`, used as `<svg class="fa-icon"><use href="…#id"></use></svg>`. Add a new icon by copying its `<symbol>` into that file; `verify-integrity.js` checks every `#id` exists.
+- `src/vendor/` holds third-party code kept as published (lint, Prettier and `tsc` skip it), each with its license next to it. `punycode.js` (v2.3.1, MIT) is only wrapped to set `globalThis.punycode`; the popup uses it to show internationalized domains in Unicode and loads it before `features/popup.js`.
 - `dev/` holds everything that is not shipped: build script, ESLint config, global types, tests.
 - `dist/` and `.claude/` are git-ignored. `CLAUDE.md` only imports this file, so edit `AGENTS.md`.
 - Code style: Prettier with single quotes and `printWidth: 120` (the `prettier` key in `package.json`). Keep comments to a minimum. `catch (_) {}` is the convention for errors ignored on purpose.

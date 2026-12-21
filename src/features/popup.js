@@ -41,7 +41,7 @@
     const usable = canSetRule();
     const hiding = isHiding();
 
-    const label = page.label || getMessage('cantAddPage');
+    const label = page.label ? punycode.toUnicode(page.label) : getMessage('cantAddPage');
     if (ui.domain.textContent !== label) {
       ui.domain.textContent = label;
       fitDomain();

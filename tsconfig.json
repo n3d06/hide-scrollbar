@@ -10,5 +10,6 @@
     "types": ["chrome"],
     "skipLibCheck": true
   },
-  "include": ["src/**/*.js", "dev/globals.d.ts"]
+  "include": ["src/**/*.js", "dev/globals.d.ts"],
+  "exclude": ["src/vendor/**"]
 }

@@ -78,3 +78,4 @@ declare var ScrollHideRules: ScrollHideRulesApi;
 declare var ScrollHideStorage: ScrollHideStorageApi;
 declare var ScrollHideI18n: ScrollHideI18nApi;
 declare var ScrollHideDom: ScrollHideDomApi;
+declare var punycode: { toUnicode(input: string): string; toASCII(input: string): string };
