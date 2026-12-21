@@ -236,6 +236,19 @@ fs.readdirSync(stylesDir)
     }
   });
 
+{
+  const stylesDir = path.join(extRoot, 'assets/styles');
+  const animated = fs
+    .readdirSync(stylesDir)
+    .filter((name) =>
+      /(?:^|[\s;{])(?:transition|animation)\s*:/m.test(fs.readFileSync(path.join(stylesDir, name), 'utf8')),
+    );
+  assert(
+    animated.length === 0,
+    `Page styles have no transitions or animations (Found: ${animated.join(', ') || 'none'})`,
+  );
+}
+
 // 3c2. The thin scrollbar feature is gone: nothing shipped may still refer to it
 {
   const leftovers = [];

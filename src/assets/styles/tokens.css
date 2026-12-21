@@ -108,12 +108,6 @@ html:not(.ready) body {
   visibility: hidden;
 }
 
-html:not(.ready) *,
-html:not(.ready) *::before,
-html:not(.ready) *::after {
-  transition: none !important;
-}
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -133,7 +127,6 @@ html:not(.ready) *::after {
   white-space: nowrap;
   user-select: none;
   cursor: pointer;
-  transition: background-color 0.15s;
 }
 
 .btn:hover:not(:disabled) {
@@ -183,9 +176,6 @@ html:not(.ready) *::after {
   border-radius: 999px;
   background: var(--accent);
   cursor: pointer;
-  transition:
-    background-color 0.15s,
-    border-color 0.15s;
 }
 
 .toggle::after,
@@ -199,7 +189,6 @@ html:not(.ready) *::after {
   border-radius: 50%;
   background: var(--accent-contrast);
   transform: translateX(16px);
-  transition: transform 0.15s;
 }
 
 [dir='rtl'] .toggle::after,
@@ -229,10 +218,4 @@ html:not(.ready) *::after {
 .toggle:disabled::after,
 .switch:disabled::after {
   background: var(--disabled-ink);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-  }
 }

@@ -174,7 +174,6 @@ body {
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.15s;
 }
 
 .act-btn:hover:not(:disabled) {
@@ -230,7 +229,6 @@ body {
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s;
 }
 
 .head-btn:hover {
