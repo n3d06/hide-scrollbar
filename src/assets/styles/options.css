@@ -81,6 +81,7 @@ body {
 .legend code,
 .code-editor {
   font-family: var(--mono);
+  font-weight: 350;
 }
 
 .legend code {
