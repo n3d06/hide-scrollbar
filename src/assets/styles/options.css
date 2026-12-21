@@ -172,6 +172,10 @@ body {
   transition: background-color 0.15s;
 }
 
+.act-btn span {
+  text-box: trim-both cap alphabetic;
+}
+
 .act-btn:hover:not(:disabled) {
   background: color-mix(in srgb, var(--text) 14%, transparent);
 }
