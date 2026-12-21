@@ -201,6 +201,12 @@ assert(
   !/:where\([^{]*-webkit-scrollbar-thumb/.test(fs.readFileSync(path.join(extRoot, THIN_CSS_FILE), 'utf8')),
   `${THIN_CSS_FILE} keeps :where() off the thumb rules (Chromium then paints the thumb full width)`,
 );
+assert(
+  !/(scrollbar-width|\bwidth|\bheight)\s*:[^;]*!important/.test(
+    fs.readFileSync(path.join(extRoot, THIN_CSS_FILE), 'utf8'),
+  ),
+  `${THIN_CSS_FILE} sets no scrollbar size with !important (it would show scrollbars a page hides)`,
+);
 Object.entries(ICONS).forEach(([state, sizes]) => {
   Object.values(sizes).forEach((iconPath) => {
     assert(fs.existsSync(path.join(extRoot, iconPath)), `Toolbar icon (${state}) exists: ${iconPath}`);

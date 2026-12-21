@@ -5,14 +5,14 @@
 @supports selector(::-webkit-scrollbar) {
   :where(html:not([data-scrollhide-thin-off])),
   :where(html:not([data-scrollhide-thin-off])) * {
-    scrollbar-width: auto !important;
+    scrollbar-width: auto;
     scrollbar-color: auto !important;
   }
 
   :where(html:not([data-scrollhide-thin-off]))::-webkit-scrollbar,
   :where(html:not([data-scrollhide-thin-off])) *::-webkit-scrollbar {
-    width: 3px !important;
-    height: 3px !important;
+    width: 3px;
+    height: 3px;
     background: transparent !important;
   }
 
@@ -34,7 +34,7 @@
 @supports not selector(::-webkit-scrollbar) {
   :where(html:not([data-scrollhide-thin-off])),
   :where(html:not([data-scrollhide-thin-off])) * {
-    scrollbar-width: thin !important;
+    scrollbar-width: thin;
     scrollbar-color: auto !important;
   }
 }
