@@ -12,7 +12,6 @@ body {
 
 .page {
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --tile-radius: 8px;
   display: flex;
   flex-direction: column;
   height: 100vh;
@@ -101,7 +100,6 @@ body {
   min-height: 200px;
   overflow: hidden;
   border: 1px solid var(--rule);
-  border-radius: var(--tile-radius);
   background: var(--surface);
   font-size: 13px;
   line-height: var(--line);
