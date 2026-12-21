@@ -26,11 +26,23 @@
     return !page.restricted && !!page.label && (rule?.hide ?? state.scrollbarHidden);
   };
 
+  const fitDomain = () => {
+    const el = ui.domain;
+    el.classList.remove('wrap');
+    el.style.fontSize = '';
+    for (let size = 13; size >= 11 && el.scrollWidth > el.clientWidth; size--) el.style.fontSize = `${size}px`;
+    el.classList.toggle('wrap', el.scrollWidth > el.clientWidth);
+  };
+
   const render = () => {
     const usable = canSetRule();
     const hiding = isHiding();
 
-    ui.domain.textContent = page.label || getMessage('cantAddPage');
+    const label = page.label || getMessage('cantAddPage');
+    if (ui.domain.textContent !== label) {
+      ui.domain.textContent = label;
+      fitDomain();
+    }
 
     ui.power.disabled = !usable;
     ui.power.classList.toggle('off', !hiding);
