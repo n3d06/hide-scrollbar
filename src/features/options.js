@@ -8,8 +8,7 @@
     saveIndicator: $('saveIndicator'),
     applyBtn: $('applyBtn', HTMLButtonElement),
     revertBtn: $('revertBtn', HTMLButtonElement),
-    gutter: $('gutter'),
-    text: $('rulesText', HTMLTextAreaElement),
+    editor: $('rulesEditor'),
     error: $('rulesError'),
     importBtn: $('importBtn', HTMLButtonElement),
     importFile: $('importFile', HTMLInputElement),
@@ -26,49 +25,78 @@
 
   let savedText = '';
 
-  const refresh = () => {
-    const text = ui.text.value;
-    const { errors } = parseRulesText(text);
-    const bad = new Set(errors.map((e) => e.line));
+  const darkScheme = matchMedia('(prefers-color-scheme: dark)');
 
-    const lineCount = text.split('\n').length;
-    const numbers = [];
-    for (let line = 1; line <= lineCount; line++) {
-      const number = document.createElement('div');
-      number.textContent = String(line);
-      if (bad.has(line)) number.className = 'bad';
-      numbers.push(number);
-    }
-    ui.gutter.replaceChildren(...numbers);
+  /** @param {string} text */
+  const createView = (text) => {
+    const created = cm6.createEditorView(
+      {
+        text,
+        lineError: true,
+        oneDark: darkScheme.matches,
+        placeholder: 'example.com = 1\nexample.org = 0',
+        saveListener: () => {
+          if (!ui.applyBtn.disabled) apply();
+        },
+        updateListener: (update) => {
+          if (update.docChanged) queueMicrotask(refresh);
+        },
+      },
+      ui.editor,
+    );
+    created.contentDOM.setAttribute('aria-label', getMessage('tabRules'));
+    created.contentDOM.setAttribute('aria-describedby', 'rulesError');
+    return created;
+  };
+
+  let view = createView('');
+
+  darkScheme.addEventListener('change', () => {
+    const text = getText();
+    const hadFocus = view.hasFocus;
+    view.destroy();
+    view = createView(text);
+    refresh();
+    if (hadFocus) view.focus();
+  });
+
+  const getText = () => view.state.doc.toString();
+
+  /** @param {string} text */
+  const setText = (text) => {
+    if (getText() !== text) view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text } });
+  };
+
+  const refresh = () => {
+    const text = getText();
+    const { errors } = parseRulesText(text);
+    const lines = view.state.doc.lines;
+    cm6.lineErrorClear(view, 1, lines);
+    const bad = [...new Set(errors.map((e) => e.line))].filter((line) => line <= lines);
+    if (bad.length) cm6.lineErrorAdd(view, bad);
 
     const [first] = errors;
     ui.error.hidden = !first;
     ui.error.textContent = first
       ? getMessage(first.reason === 'duplicate' ? 'msgRuleLineDuplicate' : 'msgRuleLineFormat', String(first.line))
       : '';
-    ui.text.setAttribute('aria-invalid', String(Boolean(first)));
+    view.contentDOM.setAttribute('aria-invalid', String(Boolean(first)));
 
     const changed = text !== savedText;
     ui.applyBtn.disabled = !changed || errors.length > 0;
     ui.revertBtn.disabled = !changed;
-
-    syncGutter();
-  };
-
-  const syncGutter = () => {
-    ui.gutter.style.setProperty('--scrollbar', `${ui.text.offsetHeight - ui.text.clientHeight}px`);
-    ui.gutter.scrollTop = ui.text.scrollTop;
   };
 
   /** @param {SiteRules} rules */
-  const showSaved = (rules) => {
+  const showSaved = (rules, resetHistory = false) => {
     savedText = rulesToText(rules);
-    if (ui.text.value !== savedText) ui.text.value = savedText;
+    setText(savedText);
+    if (resetHistory) cm6.resetUndoRedo(view);
     refresh();
   };
 
   const apply = async () => {
-    const { rules, errors } = parseRulesText(ui.text.value);
+    const { rules, errors } = parseRulesText(getText());
     if (errors.length) return;
     try {
       await setSyncValue({ rules });
@@ -80,27 +108,16 @@
     }
   };
 
-  ui.text.addEventListener('input', refresh);
-  ui.text.addEventListener('scroll', syncGutter, { passive: true });
-  window.addEventListener('resize', syncGutter);
-
-  ui.text.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 's') {
-      e.preventDefault();
-      if (!ui.applyBtn.disabled) apply();
-    }
-  });
-
   ui.applyBtn.addEventListener('click', apply);
 
   ui.revertBtn.addEventListener('click', () => {
-    ui.text.value = savedText;
+    setText(savedText);
     refresh();
-    ui.text.focus();
+    view.focus();
   });
 
   window.addEventListener('beforeunload', (e) => {
-    if (ui.text.value !== savedText) e.preventDefault();
+    if (getText() !== savedText) e.preventDefault();
   });
 
   ui.importBtn.addEventListener('click', () => ui.importFile.click());
@@ -110,9 +127,9 @@
     ui.importFile.value = '';
     if (!file) return;
     try {
-      ui.text.value = (await file.text()).replace(/\r\n?/g, '\n').trimEnd();
+      setText((await file.text()).replace(/\r\n?/g, '\n').trimEnd());
       refresh();
-      ui.text.focus();
+      view.focus();
     } catch (err) {
       console.error('[Settings] Failed to read file', err);
       alert(String(err?.message ?? err));
@@ -131,7 +148,7 @@
   chrome.storage.onChanged.addListener(async (changes, namespace) => {
     if (namespace !== 'sync' || !changes.rules) return;
     const { rules } = await getSyncState();
-    if (ui.text.value === savedText) {
+    if (getText() === savedText) {
       showSaved(rules);
     } else {
       savedText = rulesToText(rules);
@@ -141,7 +158,7 @@
 
   applyI18n();
   getSyncState()
-    .then((state) => showSaved(state.rules))
+    .then((state) => showSaved(state.rules, true))
     .catch((err) => console.error('[Settings] Failed to load', err))
     .finally(revealPage);
 })();

@@ -64,21 +64,7 @@
         </div>
       </div>
 
-      <div class="code-editor" dir="ltr">
-        <div id="gutter" class="gutter" aria-hidden="true"></div>
-        <textarea
-          id="rulesText"
-          class="code"
-          wrap="off"
-          spellcheck="false"
-          autocomplete="off"
-          autocapitalize="off"
-          placeholder="example.com = 1&#10;example.org = 0"
-          aria-label="Site rules"
-          data-i18n-aria-label="tabRules"
-          aria-describedby="rulesError"
-        ></textarea>
-      </div>
+      <div id="rulesEditor" class="code-editor" dir="ltr"></div>
       <p id="rulesError" class="rules-error" role="alert" hidden></p>
     </main>
 
@@ -87,6 +73,7 @@
     <script src="shared/constants.js"></script>
     <script src="shared/storage.js"></script>
     <script src="features/rules.js"></script>
+    <script src="vendor/codemirror/cm6.bundle.ubol.min.js"></script>
     <script src="features/options.js"></script>
   </body>
 </html>

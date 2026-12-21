@@ -15,6 +15,7 @@ module.exports = [
         ...globals.serviceworker,
         ...globals.webextensions,
         punycode: 'readonly',
+        cm6: 'readonly',
       },
     },
   },

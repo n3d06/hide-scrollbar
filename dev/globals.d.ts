@@ -72,4 +72,28 @@ declare var ScrollHideRules: ScrollHideRulesApi;
 declare var ScrollHideStorage: ScrollHideStorageApi;
 declare var ScrollHideI18n: ScrollHideI18nApi;
 declare var ScrollHideDom: ScrollHideDomApi;
+interface Cm6EditorView {
+  state: { doc: { length: number; lines: number; toString(): string } };
+  contentDOM: HTMLElement;
+  hasFocus: boolean;
+  destroy(): void;
+  dispatch(spec: object): void;
+  focus(): void;
+}
+declare var cm6: {
+  createEditorView(
+    options: {
+      text: string;
+      lineError?: boolean;
+      oneDark?: boolean;
+      placeholder?: string;
+      saveListener?: (state: unknown) => void;
+      updateListener?: (update: { docChanged: boolean }) => void;
+    },
+    parent: Element,
+  ): Cm6EditorView;
+  lineErrorAdd(view: Cm6EditorView, lines: number[]): void;
+  lineErrorClear(view: Cm6EditorView, from: number, to: number): void;
+  resetUndoRedo(view: Cm6EditorView): void;
+};
 declare var punycode: { toUnicode(input: string): string; toASCII(input: string): string };

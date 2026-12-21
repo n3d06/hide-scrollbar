@@ -162,6 +162,20 @@ checkHtmlFile('options.html');
   );
   assert(fs.existsSync(path.join(extRoot, 'vendor/punycode.LICENSE.txt')), 'vendor/punycode.js ships with its license');
 }
+{
+  const optionsHtml = fs.readFileSync(path.join(extRoot, 'options.html'), 'utf8');
+  const vendorAt = optionsHtml.indexOf('src="vendor/codemirror/cm6.bundle.ubol.min.js"');
+  assert(
+    vendorAt > 0 && vendorAt < optionsHtml.indexOf('src="features/options.js"'),
+    'options.html loads vendor/codemirror/cm6.bundle.ubol.min.js before features/options.js (options.js reads the cm6 global)',
+  );
+  ['LICENSE', 'LICENSE-codemirror'].forEach((file) =>
+    assert(
+      fs.existsSync(path.join(extRoot, 'vendor/codemirror', file)),
+      `vendor/codemirror ships with its license: ${file}`,
+    ),
+  );
+}
 
 // 3a. Page scripts look up elements without null checks, so every id they use must exist
 [
