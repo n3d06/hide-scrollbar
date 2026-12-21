@@ -84,6 +84,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.fa-icon {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
 button,
 select,
 input,

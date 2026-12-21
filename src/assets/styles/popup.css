@@ -101,8 +101,14 @@ label.row:has(:disabled):hover {
   color: var(--text);
 }
 
-[dir='rtl'] .row-link svg {
-  transform: scaleX(-1);
+.chevron {
+  width: 12px;
+  height: 12px;
+  transform: rotate(90deg);
+}
+
+[dir='rtl'] .chevron {
+  transform: rotate(-90deg);
 }
 
 .row-text {

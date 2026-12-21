@@ -142,6 +142,13 @@ function checkHtmlFile(relPath) {
       }
     }
   }
+  for (const [, file, id] of content.matchAll(/<use\s+[^>]*href=["']([^"'#]+)#([^"']+)["']/g)) {
+    const sprite = path.resolve(dir, file);
+    assert(
+      fs.existsSync(sprite) && fs.readFileSync(sprite, 'utf8').includes(`<symbol id="${id}"`),
+      `Icon exists for ${relPath}: ${file}#${id}`,
+    );
+  }
 }
 
 checkHtmlFile('popup.html');
