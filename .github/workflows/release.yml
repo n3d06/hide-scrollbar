@@ -1,7 +1,7 @@
 name: Test and Release (manual)
 
 on:
-  # Nothing runs automatically. Run manually: Actions > Run workflow (test + release).
+  # Releases never run automatically. Run manually: Actions > Run workflow (test + release).
   workflow_dispatch:
     inputs:
       notes:
@@ -19,28 +19,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v5
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v5
-        with:
-          node-version: '22'
-          cache: npm
-
-      - name: Install dev tools
-        run: npm ci
-
-      - name: Lint and check formatting
-        run: npm run lint
-
-      - name: Run tests
-        run: npm test
-
-      - name: Build Chrome and Firefox packages
-        run: npm run build
+    uses: ./.github/workflows/test.yml
 
   release:
     needs: test

@@ -10,7 +10,9 @@ const buildManifest = (target) => {
   const base = JSON.parse(fs.readFileSync(path.join(srcDir, 'manifest.json'), 'utf8'));
   const overridePath = path.join(srcDir, `manifest.${target}.json`);
   const override = fs.existsSync(overridePath) ? JSON.parse(fs.readFileSync(overridePath, 'utf8')) : {};
-  return { ...base, ...override };
+  const manifest = { ...base, ...override };
+  if (target === 'firefox') delete manifest.minimum_chrome_version;
+  return manifest;
 };
 
 const isOverrideManifest = (name) => /^manifest\.[a-z]+\.json$/.test(name);

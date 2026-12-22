@@ -41,6 +41,7 @@ interface ScrollHideRulesApi {
 }
 
 interface ScrollHideStorageApi {
+  changesSettings(changes: Record<string, unknown>, area: string): boolean;
   getSyncState(): Promise<SyncState>;
   migrateLegacySettings(): Promise<void>;
   normalizeSyncState(raw: unknown): SyncState;

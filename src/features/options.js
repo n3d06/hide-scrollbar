@@ -1,6 +1,6 @@
 (() => {
   const { applyI18n, getMessage } = globalThis.ScrollHideI18n;
-  const { getSyncState, setSyncValue } = globalThis.ScrollHideStorage;
+  const { changesSettings, getSyncState, setSyncValue } = globalThis.ScrollHideStorage;
   const { parseRulesText, rulesToText } = globalThis.ScrollHideRules;
 
   const { getElement: $, revealPage } = globalThis.ScrollHideDom;
@@ -127,8 +127,8 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 
-  chrome.storage.onChanged.addListener(async (changes, namespace) => {
-    if (namespace !== 'sync' || !changes.rules) return;
+  chrome.storage.onChanged.addListener(async (changes, area) => {
+    if (!changesSettings(changes, area)) return;
     const { rules } = await getSyncState();
     if (getText() === savedText) {
       showSaved(rules);

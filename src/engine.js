@@ -341,6 +341,31 @@
 
   const hasStorage = () => typeof chrome !== 'undefined' && !!chrome.runtime?.id && !!chrome.storage?.sync;
 
+  // One storage.sync item holds 8 KB, so long rule lists go on in rules1, rules2...
+  const RULES_ITEM_BYTES = 7500;
+  const isRulesKey = (key) => /^rules\d*$/.test(key);
+  const byteLength = (value) => new Blob([JSON.stringify(value)]).size;
+
+  /**
+   * @param {SiteRules} rules
+   * @returns {Record<string, SiteRules>}
+   */
+  const splitRules = (rules) => {
+    /** @type {SiteRules[]} */
+    const items = [{}];
+    let size = 0;
+    for (const [domain, value] of Object.entries(rules)) {
+      const added = byteLength({ [domain]: value });
+      if (size && size + added > RULES_ITEM_BYTES) {
+        items.push({});
+        size = 0;
+      }
+      items[items.length - 1][domain] = value;
+      size += added;
+    }
+    return Object.fromEntries(items.map((item, i) => [i ? `rules${i}` : 'rules', item]));
+  };
+
   /**
    * @param {unknown} raw
    * @returns {SyncState}
@@ -350,7 +375,14 @@
     const state = raw && typeof raw === 'object' ? raw : {};
     return {
       scrollbarHidden: state.scrollbarHidden !== false,
-      rules: normalizeRules(state.rules),
+      rules: normalizeRules(
+        Object.assign(
+          {},
+          ...Object.keys(state)
+            .filter(isRulesKey)
+            .map((key) => state[key]),
+        ),
+      ),
     };
   };
 
@@ -370,20 +402,26 @@
     const stored = await chrome.storage.sync.get(null);
     if (stored.rules) return;
     const converted = fromLegacy(stored);
-    if (converted) await chrome.storage.sync.set(converted);
+    if (converted) await setSyncValue(converted);
   };
 
   const getSyncState = async () => {
-    return normalizeSyncState(
-      hasStorage() ? await chrome.storage.sync.get({ ...DEFAULT_SYNC_STATE }) : DEFAULT_SYNC_STATE,
-    );
+    return normalizeSyncState(hasStorage() ? await chrome.storage.sync.get(null) : DEFAULT_SYNC_STATE);
   };
 
   const setSyncValue = async (value) => {
-    if (hasStorage()) await chrome.storage.sync.set(value);
+    if (!hasStorage()) return;
+    if (!value.rules) return chrome.storage.sync.set(value);
+    const stored = Object.keys(await chrome.storage.sync.get(null)).filter(isRulesKey);
+    const emptied = Object.fromEntries(stored.map((key) => [key, {}]));
+    await chrome.storage.sync.set({ ...value, ...emptied, ...splitRules(value.rules) });
   };
 
+  const changesSettings = (changes, area) =>
+    area === 'sync' && Object.keys(changes).some((key) => key === 'scrollbarHidden' || isRulesKey(key));
+
   const ScrollHideStorage = {
+    changesSettings,
     getSyncState,
     migrateLegacySettings,
     normalizeSyncState,
@@ -391,7 +429,6 @@
   };
 
   const isAlive = () => !!globalThis.chrome?.runtime?.id;
-  const changesSettings = (changes, area) => area === 'sync' && !!(changes.scrollbarHidden || changes.rules);
 
   const frameHost = () => {
     if (location.hostname) return location.hostname;
@@ -609,11 +646,16 @@
       return getSyncState();
     };
 
-    let queue = Promise.resolve();
-    const enqueue = (job) => {
-      queue = queue.then(job).catch((err) => console.error('[Background]', err));
-      return queue;
+    const createQueue = () => {
+      let last = Promise.resolve();
+      return (job) => {
+        last = last.then(job).catch((err) => console.error('[Background]', err));
+        return last;
+      };
     };
+    // Separate, so slow icons never delay which pages the engine starts on
+    const enqueueRegistrations = createQueue();
+    const enqueueIcons = createQueue();
 
     const ALL_SITES = { origins: ['<all_urls>'] };
     /** @type {Promise<boolean> | null} */
@@ -712,11 +754,10 @@
     };
 
     const applyState = () =>
-      enqueue(async () => {
-        const state = await getState();
-        const tabs = await chrome.tabs.query({});
-        await Promise.all([syncRegistrations(state), updateAllIcons(state, tabs)]);
-      });
+      Promise.all([
+        enqueueRegistrations(async () => syncRegistrations(await getState())),
+        enqueueIcons(async () => updateAllIcons(await getState(), await chrome.tabs.query({}))),
+      ]);
 
     const injectOpenTabs = async ({ replacesOldVersion = false } = {}) => {
       const tabs = await chrome.tabs.query({});
@@ -755,13 +796,13 @@
 
     chrome.permissions?.onRemoved?.addListener(() => {
       allSitesAccess = null;
-      enqueue(async () => updateAllIcons(await getState(), await chrome.tabs.query({})));
+      enqueueIcons(async () => updateAllIcons(await getState(), await chrome.tabs.query({})));
     });
 
     chrome.tabs.onUpdated.addListener((_tabId, info, tab) => {
       if (!info.url && info.status !== 'loading') return;
       // Firefox resets a tab's icon when it navigates, so don't trust what was set before
-      enqueue(async () => updateTabIcon(tab, await getState(), { force: true }));
+      enqueueIcons(async () => updateTabIcon(tab, await getState(), { force: true }));
     });
 
     chrome.tabs.onRemoved.addListener((tabId) => {
@@ -769,7 +810,7 @@
     });
 
     chrome.tabs.onActivated.addListener(({ tabId }) => {
-      enqueue(async () => {
+      enqueueIcons(async () => {
         const [tab, state] = await Promise.all([chrome.tabs.get(tabId).catch(() => null), getState()]);
         if (tab) await updateTabIcon(tab, state);
       });

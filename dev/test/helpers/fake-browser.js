@@ -118,7 +118,7 @@ const createFakeChrome = ({ sync = {}, local = {}, tabs = [] } = {}) => {
  * `chrome` and optional extra globals. Returns the context.
  */
 const loadExtension = (chrome, scripts, extraGlobals = {}) => {
-  const context = vm.createContext({ chrome, console, URL, ...extraGlobals });
+  const context = vm.createContext({ chrome, console, URL, Blob, ...extraGlobals });
   for (const file of scripts) {
     vm.runInContext(fs.readFileSync(path.join(SRC, file), 'utf8'), context, { filename: file });
   }

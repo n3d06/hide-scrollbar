@@ -453,3 +453,15 @@ describe('toolbar icon decoding', () => {
     for (const call of chrome.calls.setIcon) assert.match(call.path[16], /\/assets\/icons\/icon16(-off)?\.png$/);
   });
 });
+
+describe('slow icons', () => {
+  test('do not hold up the registrations', async () => {
+    const chrome = await start();
+    chrome.action.setIcon = () => new Promise(() => {});
+    await setSync(chrome, { scrollbarHidden: false });
+    assert.deepEqual(registeredIds(chrome), []);
+    await setSync(chrome, { scrollbarHidden: true });
+    await setSync(chrome, { scrollbarHidden: false });
+    assert.deepEqual(registeredIds(chrome), []);
+  });
+});

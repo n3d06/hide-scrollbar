@@ -15,6 +15,7 @@
   "scripts": {
     "build": "node dev/build.js",
     "test": "node dev/test/verify-integrity.js && node --test \"dev/test/unit/*.test.js\"",
+    "test:browser": "node dev/test/browser/run.js",
     "lint": "eslint -c dev/eslint.config.js . && prettier --check . && tsc -p .",
     "format": "prettier --write . && eslint -c dev/eslint.config.js --fix ."
   },

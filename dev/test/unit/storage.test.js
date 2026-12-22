@@ -3,7 +3,8 @@ const assert = require('node:assert/strict');
 
 require('../../../src/engine.js');
 
-const { getSyncState, migrateLegacySettings, normalizeSyncState, setSyncValue } = globalThis.ScrollHideStorage;
+const { changesSettings, getSyncState, migrateLegacySettings, normalizeSyncState, setSyncValue } =
+  globalThis.ScrollHideStorage;
 const { DEFAULT_SYNC_STATE } = globalThis.ScrollHideConstants;
 
 // Minimal chrome.storage mock with the MV3 Promise API
@@ -126,5 +127,50 @@ describe('setSyncValue', () => {
 
   test('is a no-op outside an extension', async () => {
     await assert.doesNotReject(setSyncValue({ scrollbarHidden: false }));
+  });
+});
+
+describe('long rule lists', () => {
+  const makeRules = (count) =>
+    Object.fromEntries(Array.from({ length: count }, (_, i) => [`site-${i}.example.com`, i % 2 ? 'hide' : 'show']));
+  const itemBytes = (key, value) => Buffer.byteLength(key + JSON.stringify(value));
+
+  test('a short list stays in one item, as older versions stored it', async () => {
+    const { sync } = mockChrome();
+    await setSyncValue({ rules: { 'a.com': 'show' } });
+    assert.deepEqual(sync.data, { rules: { 'a.com': 'show' } });
+  });
+
+  test('a long list is split into items under 8 KB and read back whole', async () => {
+    const { sync } = mockChrome();
+    const rules = makeRules(2000);
+    await setSyncValue({ rules });
+    const items = Object.entries(sync.data);
+    assert.ok(items.length > 1);
+    for (const [key, value] of items) assert.ok(itemBytes(key, value) <= 8192, key);
+    assert.deepEqual((await getSyncState()).rules, normalizeSyncState({ rules }).rules);
+  });
+
+  test('Unicode domains count in bytes', async () => {
+    const { sync } = mockChrome();
+    await setSyncValue({
+      rules: Object.fromEntries(Array.from({ length: 600 }, (_, i) => [`${'ü'.repeat(20)}${i}.de`, 'hide'])),
+    });
+    for (const [key, value] of Object.entries(sync.data)) assert.ok(itemBytes(key, value) <= 8192, key);
+  });
+
+  test('a list that gets shorter leaves no old rules behind', async () => {
+    mockChrome();
+    await setSyncValue({ rules: makeRules(2000) });
+    await setSyncValue({ rules: { 'a.com': 'hide' } });
+    assert.deepEqual((await getSyncState()).rules, { 'a.com': 'hide' });
+  });
+
+  test('a change in any of the items counts as a settings change', () => {
+    assert.equal(changesSettings({ rules3: {} }, 'sync'), true);
+    assert.equal(changesSettings({ rules: {} }, 'sync'), true);
+    assert.equal(changesSettings({ scrollbarHidden: {} }, 'sync'), true);
+    assert.equal(changesSettings({ theme: {}, rulesText: {} }, 'sync'), false);
+    assert.equal(changesSettings({ rules: {} }, 'local'), false);
   });
 });

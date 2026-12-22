@@ -1,6 +1,6 @@
 (() => {
   const { applyI18n, getMessage } = globalThis.ScrollHideI18n;
-  const { getSyncState, normalizeSyncState, setSyncValue } = globalThis.ScrollHideStorage;
+  const { changesSettings, getSyncState, normalizeSyncState, setSyncValue } = globalThis.ScrollHideStorage;
   const { describeUrl, matchingRule, setSiteRule } = globalThis.ScrollHideRules;
 
   const { getElement: $, revealPage } = globalThis.ScrollHideDom;
@@ -98,13 +98,14 @@
     }
   });
 
-  chrome.storage.onChanged.addListener((changes, namespace) => {
-    if (namespace === 'sync') {
-      const raw = { ...state };
-      for (const [key, { newValue }] of Object.entries(changes)) raw[key] = newValue;
-      state = normalizeSyncState(raw);
-      render();
-    }
+  let latestRead = 0;
+  chrome.storage.onChanged.addListener(async (changes, area) => {
+    if (!changesSettings(changes, area)) return;
+    const read = ++latestRead;
+    const stored = await getSyncState();
+    if (read !== latestRead) return;
+    state = stored;
+    render();
   });
 
   const init = async () => {

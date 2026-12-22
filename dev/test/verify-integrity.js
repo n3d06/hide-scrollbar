@@ -19,6 +19,10 @@ const manifestPath = path.join(extRoot, 'manifest.json');
 assert(fs.existsSync(manifestPath), 'src/manifest.json exists');
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 assert(manifest.manifest_version === 3, 'Manifest version is 3');
+assert(
+  Number(manifest.minimum_chrome_version) >= 119,
+  'minimum_chrome_version is at least 119 (the engine registers scripts with matchOriginAsFallback)',
+);
 assert(manifest.options_ui && manifest.options_ui.page, 'options_ui is configured in manifest');
 const optionsPage = manifest.options_ui.page;
 assert(fs.existsSync(path.join(extRoot, optionsPage)), `options_ui page exists: ${optionsPage}`);

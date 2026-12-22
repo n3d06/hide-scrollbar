@@ -8,6 +8,7 @@ Hide Scrollbar is a Manifest V3 browser extension (Chrome, Edge, Firefox) that h
 
 ```bash
 npm test             # dev/test/verify-integrity.js, then node --test "dev/test/unit/*.test.js"
+npm run test:browser # builds, then checks the engine in installed browsers (about a minute)
 npm run lint         # eslint + prettier --check + tsc (type-check only, checkJs)
 npm run format       # prettier --write + eslint --fix
 npm run build        # copies src/ to dist/chrome and dist/firefox (or: node dev/build.js firefox)
@@ -17,7 +18,7 @@ node --test --test-name-pattern="ruleKey" dev/test/unit/*.test.js  # tests match
 node dev/test/verify-integrity.js                                # static checks only
 ```
 
-CI (`.github/workflows/release.yml`) is manual only (`workflow_dispatch`): lint, test, build, then a GitHub release. The release computes its own version from `src/manifest.json` plus the run number and writes it into `dist/*/manifest.json` only.
+CI: `.github/workflows/test.yml` runs lint, test and build on every push to `main` and on pull requests. `.github/workflows/release.yml` is manual only (`workflow_dispatch`): it runs those same checks, then makes a GitHub release. The release computes its own version from `src/manifest.json` plus the run number and writes it into `dist/*/manifest.json` only.
 
 ## Architecture
 
@@ -49,13 +50,13 @@ There are no modules. `engine.js` and every file in `src/shared/` and `src/featu
 
 ### Background and pages
 
-- The background applies changes serially through an `enqueue` promise queue to avoid register/unregister races: registrations (`syncRegistrations`, which also drops the ids of older versions) and the per-tab toolbar icon (colored = hiding active, grey = not or no site access).
+- The background applies changes serially to avoid register/unregister races, in two separate promise queues so slow icons never delay registrations: registrations (`syncRegistrations`, which also drops the ids of older versions) and the per-tab toolbar icon (colored = hiding active, grey = not or no site access).
 - **`popup.html` + `features/popup.js`** and **`options.html` + `features/options.js`** only read and write `chrome.storage.sync`; they never message the background.
 - **`shared/boot.js`** runs in `<head>`: it keeps the page hidden until the page script calls `ScrollHideDom.revealPage()` (fallback after 1 s), so a reload has no flash.
 
 ### State and rules
 
-- `chrome.storage.sync` holds `{ scrollbarHidden, rules }` (old `theme` and `thinScrollbar` keys may remain and are ignored; the pages follow the system theme). `ScrollHideStorage.normalizeSyncState` is the single reader, so every context agrees on defaults (hiding is on unless explicitly `false`). `migrateLegacySettings` converts the pre-rules `whitelist`/`listMode` format on install.
+- `chrome.storage.sync` holds `{ scrollbarHidden, rules }` (old `theme` and `thinScrollbar` keys may remain and are ignored; the pages follow the system theme). Rules past 7.5 KB continue in `rules1`, `rules2`… (`splitRules`, since one item holds 8 KB), so write rules only through `setSyncValue`, read them through `getSyncState`, and test change events with `changesSettings`. `ScrollHideStorage.normalizeSyncState` is the single reader, so every context agrees on defaults (hiding is on unless explicitly `false`). `migrateLegacySettings` converts the pre-rules `whitelist`/`listMode` format on install.
 - The rules part of `engine.js` is pure logic: `sanitizeDomain`/`ruleKey` (a plain rule also covers `www.`; `*.example.com` is a wildcard), `matchingRule`/`resolveHide` (most specific rule wins, otherwise the default), match-pattern generation, `isRestrictedUrl` (lists in `ScrollHideConstants`), and rule import/export.
 
 ### i18n
@@ -66,12 +67,14 @@ There are no modules. `engine.js` and every file in `src/shared/` and `src/featu
 
 - `dev/test/verify-integrity.js` is static: manifest paths, locale completeness, every i18n key used in HTML/JS/manifests exists, every `$('id')`/`getElementById('id')` in `popup.js`/`options.js` exists in its page, the IIFE wrappers, the single-engine-file layout, the Firefox override, and **`package.json` version must equal `manifest.json` version** (`2.2` == `2.2.0`).
 - `dev/test/unit/*.test.js` use `node:test`. `rules.test.js` and `storage.test.js` `require` `src/engine.js` and read the globals. `background.test.js` and `frame.test.js` run it in a `vm` context in the background and web-frame roles, against the in-memory fakes in `dev/test/helpers/fake-browser.js`.
+- `dev/test/browser/` (`npm run test:browser`) loads `dist/` into real headless browsers with throwaway profiles and measures scrollbar widths: `chromium.js` over the DevTools pipe, `firefox.js` over WebDriver BiDi, against the local pages in `pages.js`. It finds common install paths; set `CHROMIUM_BIN` / `FIREFOX_BIN` for others.
 
 ## Shift left
 
-Catch problems while writing the change, not at release: CI runs only on a manual release, so nothing else checks a commit.
+Catch problems while writing the change: CI only runs after a push, and never runs the browser checks.
 
 - While iterating, run the narrowest check that covers the edit (one test file, `--test-name-pattern`, or `verify-integrity.js` for HTML/i18n/manifest edits).
+- After changing `engine.js` or a manifest, also run `npm run test:browser`: the fakes cannot show a flash, a slow page or a browser difference.
 - Before calling a change done, run `npm run lint` and `npm test`, and fix every failure, including ones in files you did not touch.
 - Write or update tests in the same change: pure logic in `rules.test.js` / `storage.test.js`, background behavior in `background.test.js` and in-page behavior in `frame.test.js` with `fake-browser.js` (extend the fake rather than skipping the test).
 - When a mistake could be caught statically (a missing id, key, path or load-order entry), add the check to `verify-integrity.js` instead of relying on review.
@@ -79,7 +82,7 @@ Catch problems while writing the change, not at release: CI runs only on a manua
 
 ## Notes
 
-- `src/manifest.firefox.json` is a shallow override merged by `dev/build.js`: each top-level key replaces the base value entirely.
+- `src/manifest.firefox.json` is a shallow override merged by `dev/build.js`: each top-level key replaces the base value entirely. `minimum_chrome_version` (119, for `matchOriginAsFallback`) is left out of the Firefox build.
 - The popup and options pages use the bundled Inter variable font (`assets/fonts/Inter/`, SIL OFL, license alongside), declared in `tokens.css`, so text sits the same on every OS.
 - Page icons are Font Awesome 4.7 symbols (as in uBlock Origin) in `assets/fontawesome/fontawesome-defs.svg`, used as `<svg class="fa-icon"><use href="…#id"></use></svg>`. Add a new icon by copying its `<symbol>` into that file; `verify-integrity.js` checks every `#id` exists.
 - `src/vendor/` holds third-party code kept as published (lint, Prettier and `tsc` skip it), each with its license next to it. `punycode.js` (v2.3.1, MIT) is only wrapped to set `globalThis.punycode`; the popup uses it to show internationalized domains in Unicode and loads it before `features/popup.js`.

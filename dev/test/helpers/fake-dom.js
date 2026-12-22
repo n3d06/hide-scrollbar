@@ -52,18 +52,8 @@ class FakeNode {
     this.parentNode = null;
     this.children = [];
   }
-  get childNodes() {
-    return this.children;
-  }
   get firstElementChild() {
     return this.children[0] ?? null;
-  }
-  get childElementCount() {
-    return this.children.length;
-  }
-  get nextElementSibling() {
-    const siblings = this.parentNode?.children ?? [];
-    return siblings[siblings.indexOf(this) + 1] ?? null;
   }
   get isConnected() {
     let node = this;
@@ -84,9 +74,6 @@ class FakeNode {
   }
   querySelectorAll() {
     return this.children.flatMap((child) => [child, ...child.querySelectorAll('*')]);
-  }
-  getElementsByTagName() {
-    return this.querySelectorAll('*');
   }
 }
 
@@ -140,11 +127,9 @@ const createFrame = ({ url = 'https://news.com/', origin, ancestorOrigins = [], 
     Node: FakeNode,
     Element: FakeElement,
     HTMLElement: FakeElement,
-    ShadowRoot: FakeShadowRoot,
     queueMicrotask,
     setTimeout: timeout,
     clearTimeout,
-    requestAnimationFrame: (fn) => timeout(fn, 0),
     requestIdleCallback: (fn) => timeout(() => fn({ timeRemaining: () => 50, didTimeout: false }), 0),
   };
   return {
