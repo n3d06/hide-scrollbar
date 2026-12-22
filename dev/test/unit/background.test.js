@@ -9,7 +9,6 @@ const FIRST = `${SCRIPT_ID}-1`;
 const SECOND = `${SCRIPT_ID}-2`;
 const OLD_IDS = ['scrollhide-css', 'scrollhide-css-1', 'scrollhide-css-2', 'scrollhide-thin-css'];
 
-// One tab is a browser page, one can't be scripted
 const makeTabs = () => [
   { id: 1, url: 'https://news.com/a' },
   { id: 2, url: 'https://shop.com/' },
@@ -409,7 +408,6 @@ describe('where the background runs', () => {
 });
 
 describe('toolbar icon decoding', () => {
-  // Minimal fetch / createImageBitmap / OffscreenCanvas that count decodes
   const decodingGlobals = () => {
     const counts = { fetch: 0 };
     return {
@@ -463,5 +461,30 @@ describe('slow icons', () => {
     await setSync(chrome, { scrollbarHidden: true });
     await setSync(chrome, { scrollbarHidden: false });
     assert.deepEqual(registeredIds(chrome), []);
+  });
+});
+
+describe('staying awake', () => {
+  const run = async (extra = {}) => {
+    const timers = [];
+    const globals = { setInterval: (job, ms) => timers.push({ job, ms }), ...extra };
+    const chrome = await start({ globals });
+    let calls = 0;
+    chrome.runtime.getPlatformInfo = () => calls++;
+    timers.forEach(({ job }) => job());
+    return { timers, calls };
+  };
+
+  test('a service worker calls the browser before its 30 s idle limit', async () => {
+    const { timers, calls } = await run();
+    assert.equal(timers.length, 1);
+    assert.ok(timers[0].ms < 30_000);
+    assert.equal(calls, 1);
+  });
+
+  test('the Firefox event page may go to sleep', async () => {
+    const location = new URL('chrome-extension://test-extension/_generated_background_page.html');
+    const { timers } = await run({ document: {}, location });
+    assert.equal(timers.length, 0);
   });
 });

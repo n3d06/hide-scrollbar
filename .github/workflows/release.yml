@@ -1,7 +1,6 @@
 name: Test and Release (manual)
 
 on:
-  # Releases never run automatically. Run manually: Actions > Run workflow (test + release).
   workflow_dispatch:
     inputs:
       notes:
@@ -23,7 +22,6 @@ jobs:
 
   release:
     needs: test
-    # Releases only run when started manually
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:

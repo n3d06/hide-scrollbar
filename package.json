@@ -3,6 +3,7 @@
   "version": "2.2.0",
   "description": "Clean up scrollbars and improve web aesthetics seamlessly",
   "author": "n3d06",
+  "license": "GPL-3.0-or-later",
   "repository": {
     "type": "git",
     "url": "https://github.com/n3d06/hide-scrollbar.git"

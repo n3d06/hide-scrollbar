@@ -1,5 +1,3 @@
-// Just enough of a page for the web-frame role of engine.js: an element tree with shadow roots,
-// adoptedStyleSheets, constructed style sheets and mutation observers.
 class FakeSheet {
   constructor() {
     this.disabled = false;
@@ -102,7 +100,6 @@ class FakeElement extends FakeNode {
   }
 }
 
-/** Globals of one frame, plus helpers that act on it. */
 const createFrame = ({ url = 'https://news.com/', origin, ancestorOrigins = [], readyState = 'loading' } = {}) => {
   const listeners = {};
   const addEventListener = (type, fn) => (listeners[type] ??= []).push(fn);

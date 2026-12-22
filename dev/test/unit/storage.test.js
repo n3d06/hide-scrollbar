@@ -7,7 +7,6 @@ const { changesSettings, getSyncState, migrateLegacySettings, normalizeSyncState
   globalThis.ScrollHideStorage;
 const { DEFAULT_SYNC_STATE } = globalThis.ScrollHideConstants;
 
-// Minimal chrome.storage mock with the MV3 Promise API
 const mockArea = (initial = {}) => {
   const data = { ...initial };
   return {

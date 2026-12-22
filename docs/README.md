@@ -21,6 +21,8 @@ If you find this extension helpful, consider buying me a coffee:
   <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" />
 </a>
 
+## License
 
+[GPL-3.0-or-later](../LICENSE). Releases up to v2.17.8 were published under the MIT License.
 
-
+`src/shared/hostname.js` and `src/shared/rules-file.js` contain code from [uBlock Origin](https://github.com/gorhill/uBlock), Copyright (C) 2014-present Raymond Hill, GPL-3.0-or-later. Bundled fonts, icons and libraries keep their own licenses, stored next to them.

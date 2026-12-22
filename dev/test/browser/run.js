@@ -1,4 +1,3 @@
-// Builds the extension and tests it in real browsers. Browsers that are not installed are skipped.
 const { spawn, spawnSync } = require('child_process');
 const path = require('path');
 const { findBrowser } = require('./helpers.js');
@@ -19,7 +18,7 @@ const main = async () => {
   if (!chromium && !firefox) process.exit(1);
 
   const codes = await Promise.all([
-    ...(chromium ? ['pages', 'settings', 'lifecycle'].map((section) => start('chromium.js', section)) : []),
+    ...(chromium ? ['pages', 'settings', 'lifecycle', 'idle'].map((section) => start('chromium.js', section)) : []),
     ...(firefox ? [start('firefox.js')] : []),
   ]);
   // Alone, so the other browsers do not distort the numbers

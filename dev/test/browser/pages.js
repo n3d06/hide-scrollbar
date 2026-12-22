@@ -1,4 +1,3 @@
-// Local test pages, one per way a scrollbar could slip through
 const http = require('http');
 
 const TALL = '<div style="height:5000px">tall</div>';
@@ -51,7 +50,6 @@ const PAGES = {
         setTimeout(() => add('late', d, 'open'), 700);
       `)}`,
   }),
-  // Records the page scrollbar's width on each of the first 30 frames
   '/flash': () => ({
     head: script(`
       window.widths = [];
@@ -76,7 +74,6 @@ const servePages = () =>
     server.listen(0, () => resolve(server));
   });
 
-/** Expressions that measure scrollbar widths in those pages */
 const MEASURE = {
   page: 'innerWidth - document.documentElement.clientWidth',
   box: '((b) => b.offsetWidth - b.clientWidth)(document.querySelector(".box"))',

@@ -12,7 +12,6 @@ function assert(condition, message) {
   }
 }
 
-// 1. Verify Manifest
 console.log('\n--- 1. Testing manifest.json integrity ---');
 const extRoot = path.resolve(__dirname, '../../src');
 const manifestPath = path.join(extRoot, 'manifest.json');
@@ -36,7 +35,6 @@ if (manifest.icons) {
   });
 }
 
-// 2. Verify Locales
 console.log('\n--- 2. Testing Locales (_locales) ---');
 const localesRoot = path.join(extRoot, '_locales');
 const en = JSON.parse(fs.readFileSync(path.join(localesRoot, 'en/messages.json'), 'utf8'));
@@ -88,7 +86,6 @@ allDirs.forEach((lang) => {
 });
 console.log(`✅ All ${allDirs.length} locales passed verification with 100% key completeness!`);
 
-// 2a. Every __MSG_key__ referenced in the manifests must exist in en/messages.json
 ['manifest.json', 'manifest.firefox.json'].forEach((file) => {
   const raw = fs.readFileSync(path.join(extRoot, file), 'utf8');
   for (const m of raw.matchAll(/__MSG_([A-Za-z0-9_@]+)__/g)) {
@@ -98,7 +95,6 @@ console.log(`✅ All ${allDirs.length} locales passed verification with 100% key
 
 const srcRoot = path.resolve(__dirname, '../..');
 
-// 2b. Check that all data-i18n and getMessage keys in code exist in en/messages.json
 const enKeySet = new Set(enKeys);
 function scanKeysInDir(dir) {
   const entries = fs.readdirSync(dir, { withFileTypes: true });
@@ -126,7 +122,6 @@ function scanKeysInDir(dir) {
   }
 }
 scanKeysInDir(path.resolve(__dirname, '../../src'));
-// 3. Verify HTML and referenced files
 console.log('\n--- 3. Testing HTML references and files ---');
 
 function checkHtmlFile(relPath) {
@@ -164,11 +159,21 @@ checkHtmlFile('options.html');
     vendorAt > 0 && vendorAt < popupHtml.indexOf('src="features/popup.js"'),
     'popup.html loads vendor/punycode.js before features/popup.js (popup.js reads the punycode global)',
   );
+  const hostnameAt = popupHtml.indexOf('src="shared/hostname.js"');
+  assert(
+    hostnameAt > 0 && hostnameAt < popupHtml.indexOf('src="features/popup.js"'),
+    'popup.html loads shared/hostname.js before features/popup.js',
+  );
   assert(fs.existsSync(path.join(extRoot, 'vendor/punycode.LICENSE.txt')), 'vendor/punycode.js ships with its license');
 }
 {
   const optionsHtml = fs.readFileSync(path.join(extRoot, 'options.html'), 'utf8');
   const vendorAt = optionsHtml.indexOf('src="vendor/codemirror/cm6.bundle.ubol.min.js"');
+  const rulesFileAt = optionsHtml.indexOf('src="shared/rules-file.js"');
+  assert(
+    rulesFileAt > 0 && rulesFileAt < optionsHtml.indexOf('src="features/options.js"'),
+    'options.html loads shared/rules-file.js before features/options.js',
+  );
   assert(
     vendorAt > 0 && vendorAt < optionsHtml.indexOf('src="features/options.js"'),
     'options.html loads vendor/codemirror/cm6.bundle.ubol.min.js before features/options.js (options.js reads the cm6 global)',
@@ -181,7 +186,6 @@ checkHtmlFile('options.html');
   );
 }
 
-// 3a. Page scripts look up elements without null checks, so every id they use must exist
 [
   ['features/popup.js', 'popup.html'],
   ['features/options.js', 'options.html'],
@@ -194,7 +198,6 @@ checkHtmlFile('options.html');
   }
 });
 
-// 3b. The engine is one file, run as the background, as a content script and by the pages
 const ENGINE = 'engine.js';
 assert(fs.existsSync(path.join(extRoot, ENGINE)), `Engine exists: src/${ENGINE}`);
 assert(manifest.background.service_worker === ENGINE, 'manifest.json runs the engine as the service worker');
@@ -228,7 +231,7 @@ assert(manifest.background.service_worker === ENGINE, 'manifest.json runs the en
   );
 }
 
-// 3b2. Shared scripts must be wrapped in an IIFE: classic scripts share one global scope,
+// Shared scripts must be wrapped in an IIFE: classic scripts share one global scope,
 // so a top-level const in one file collides with the same name in another (SyntaxError)
 ['.', 'shared', 'features'].forEach((dir) => {
   fs.readdirSync(path.join(extRoot, dir))
@@ -239,7 +242,6 @@ assert(manifest.background.service_worker === ENGINE, 'manifest.json runs the en
     });
 });
 
-// 3c. The engine carries the stylesheet, and its toolbar icons must exist
 require('../../src/engine.js');
 const { CSS, ENGINE_FILE, ICONS } = global.ScrollHideConstants;
 assert(ENGINE_FILE === ENGINE, `The engine registers itself: ${ENGINE_FILE}`);
@@ -277,7 +279,6 @@ fs.readdirSync(stylesDir)
   );
 }
 
-// 3c2. The thin scrollbar feature is gone: nothing shipped may still refer to it
 {
   const leftovers = [];
   const scan = (dir) => {
@@ -303,7 +304,6 @@ fs.readdirSync(stylesDir)
   );
 }
 
-// 3d. package.json and manifest.json must carry the same version ("2.2" == "2.2.0")
 const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../package.json'), 'utf8'));
 const trimVersion = (v) => String(v).replace(/(\.0)+$/, '');
 assert(
@@ -311,7 +311,6 @@ assert(
   `package.json version (${pkg.version}) matches manifest.json (${manifest.version})`,
 );
 
-// 4. Firefox manifest override
 console.log('\n--- 4. Testing Firefox manifest override ---');
 const ffPath = path.join(extRoot, 'manifest.firefox.json');
 assert(fs.existsSync(ffPath), 'src/manifest.firefox.json exists');

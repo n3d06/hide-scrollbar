@@ -33,7 +33,7 @@ CI: `.github/workflows/test.yml` runs lint, test and build on every push to `mai
 
 ### Scripts share one global scope
 
-There are no modules. `engine.js` and every file in `src/shared/` and `src/features/` is a classic script wrapped in an IIFE that publishes on `globalThis`: `ScrollHideConstants`, `ScrollHideStorage`, `ScrollHideRules` (all from `engine.js`), `ScrollHideI18n`, `ScrollHideDom`. Consumers destructure from those globals. Consequences:
+There are no modules. `engine.js` and every file in `src/shared/` and `src/features/` is a classic script wrapped in an IIFE that publishes on `globalThis`: `ScrollHideConstants`, `ScrollHideStorage`, `ScrollHideRules` (all from `engine.js`), `ScrollHideI18n`, `ScrollHideHostname`, `ScrollHideRulesFile`, `ScrollHideDom`. Consumers destructure from those globals. Consequences:
 
 - `popup.html` / `options.html` must load `engine.js` before their page script.
 - New files must start with `(() => {`. The integrity test enforces this, since a top-level `const` in two files is a SyntaxError.
@@ -51,6 +51,7 @@ There are no modules. `engine.js` and every file in `src/shared/` and `src/featu
 ### Background and pages
 
 - The background applies changes serially to avoid register/unregister races, in two separate promise queues so slow icons never delay registrations: registrations (`syncRegistrations`, which also drops the ids of older versions) and the per-tab toolbar icon (colored = hiding active, grey = not or no site access).
+- The service worker keeps itself awake (`STAY_AWAKE_MS`). Not for its own work: when it sleeps, Chrome closes the extension's process, and starting that again made the popup open about 100 ms later. It costs about 11–14 MB. The Firefox event page may sleep.
 - **`popup.html` + `features/popup.js`** and **`options.html` + `features/options.js`** only read and write `chrome.storage.sync`; they never message the background.
 - **`shared/boot.js`** runs in `<head>`: it keeps the page hidden until the page script calls `ScrollHideDom.revealPage()` (fallback after 1 s), so a reload has no flash.
 
@@ -85,7 +86,8 @@ Catch problems while writing the change: CI only runs after a push, and never ru
 - `src/manifest.firefox.json` is a shallow override merged by `dev/build.js`: each top-level key replaces the base value entirely. `minimum_chrome_version` (119, for `matchOriginAsFallback`) is left out of the Firefox build.
 - The popup and options pages use the bundled Inter variable font (`assets/fonts/Inter/`, SIL OFL, license alongside), declared in `tokens.css`, so text sits the same on every OS. Decoding the whole font took about a third of the popup's opening time, so `InterLatin.woff2` (preloaded) and `InterCyrillicGreek.woff2` are subsets of `InterVariable.woff2` made with the `subset-font` npm package (weight and optical-size axes kept; features `calt ccmp clig kern liga locl mark mkmk rlig rclt rvrn tnum`). `InterVariable.woff2` only loads for other characters. The `unicode-range` values must not overlap; after enabling another font feature in CSS, make the subsets again.
 - Page icons are Font Awesome 4.7 symbols (as in uBlock Origin) in `assets/fontawesome/fontawesome-defs.svg`, used as `<svg class="fa-icon"><use href="…#id"></use></svg>`. Add a new icon by copying its `<symbol>` into that file; `verify-integrity.js` checks every `#id` exists.
-- `src/vendor/` holds third-party code kept as published (lint, Prettier and `tsc` skip it), each with its license next to it. `punycode.js` (v2.3.1, MIT) is only wrapped to set `globalThis.punycode`; the popup uses it to show internationalized domains in Unicode and loads it before `features/popup.js`.
+- `src/vendor/` holds third-party code kept as published (lint, Prettier and `tsc` skip it), each with its license next to it. `punycode.js` (v2.3.1, MIT) is only wrapped to set `globalThis.punycode`; `shared/hostname.js` uses it to show internationalized domains in Unicode, and the popup loads it before `features/popup.js`.
+- The project is GPL-3.0-or-later (`LICENSE`, copied into each build as `LICENSE.txt`), so code from uBlock Origin may be used: keep its copyright notice, name the source file and state what changed, as in `src/shared/hostname.js`. That file keeps the `xn--` form of names made only of Cyrillic letters that look Latin; `shared/rules-file.js`, also from uBlock, merges an imported file into the rules editor and dates the exported one.
 - The rules editor on the Options page is CodeMirror 6 from uBlock Origin Lite's bundle (`vendor/codemirror/cm6.bundle.ubol.min.js` from `gorhill/codemirror-ubol`, MIT, both licenses alongside), which exposes the `cm6` global (typed in `dev/globals.d.ts`). `options.html` loads it before `features/options.js`; style it through `.code-editor .cm-*` in `options.css`, and replace the file as published rather than editing it.
 - `dev/` holds everything that is not shipped: build script, ESLint config, global types, tests.
 - `dist/` and `.claude/` are git-ignored. `CLAUDE.md` only imports this file, so edit `AGENTS.md`.

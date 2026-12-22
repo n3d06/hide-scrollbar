@@ -341,7 +341,6 @@
 
   const hasStorage = () => typeof chrome !== 'undefined' && !!chrome.runtime?.id && !!chrome.storage?.sync;
 
-  // One storage.sync item holds 8 KB, so long rule lists go on in rules1, rules2...
   const RULES_ITEM_BYTES = 7500;
   const isRulesKey = (key) => /^rules\d*$/.test(key);
   const byteLength = (value) => new Blob([JSON.stringify(value)]).size;
@@ -499,7 +498,6 @@
       }
     };
 
-    // Looking for a closed root is slow in Chrome, so elements that rarely have one wait for idle time
     const checkClosedQueue = (deadline) => {
       while (closedQueue.length && deadline.timeRemaining() > 1) {
         for (const element of closedQueue.splice(-50)) {
@@ -626,8 +624,6 @@
       }
     };
 
-    // After an extension update or reload this copy can no longer call chrome.*. It goes quiet and
-    // leaves its sheet in place, so nothing flashes before the new copy takes over.
     const retire = () => {
       retired = true;
       latestRead++;
@@ -649,7 +645,6 @@
     };
 
     disableLeftoverSheets();
-    // At document_start the engine only runs where the rules say "hide"
     if (doc.readyState === 'loading') setHidden(true);
     chrome.storage.onChanged.addListener(onStorageChanged);
     window.addEventListener('pageshow', onPageShow);
@@ -661,6 +656,9 @@
   const startBackground = () => {
     const { ENGINE_FILE, ICONS, SCRIPT_ID } = ScrollHideConstants;
     const ignore = () => {};
+    const STAY_AWAKE_MS = 20_000;
+
+    if (typeof document === 'undefined') setInterval(() => chrome.runtime.getPlatformInfo(ignore), STAY_AWAKE_MS);
 
     /** @type {Promise<void>} */
     let migrated = Promise.resolve();
@@ -677,7 +675,6 @@
         return last;
       };
     };
-    // Separate, so slow icons never delay which pages the engine starts on
     const enqueueRegistrations = createQueue();
     const enqueueIcons = createQueue();
 
@@ -792,7 +789,6 @@
           try {
             await chrome.scripting.executeScript({ target, files: [ENGINE_FILE], injectImmediately: true });
             if (!replacesOldVersion) return;
-            // Turns off the stylesheet that versions up to 2.2 left in open tabs
             await chrome.scripting.executeScript({
               target,
               func: () => document.documentElement?.setAttribute('data-scrollhide-off', ''),

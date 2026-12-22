@@ -10,7 +10,6 @@ const ENGINE = fs.readFileSync(path.resolve(__dirname, '../../../src/engine.js')
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 40));
 
-/** Starts the engine in a frame without waiting for anything. */
 const load = ({ sync = {}, ...options } = {}) => {
   const chrome = createFakeChrome({ sync });
   chrome.dom = { openOrClosedShadowRoot: (el) => el.shadow };

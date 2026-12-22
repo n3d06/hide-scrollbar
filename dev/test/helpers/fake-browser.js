@@ -1,5 +1,3 @@
-// A small in-memory stand-in for the chrome.* APIs the extension uses, plus a loader that
-// runs the real extension scripts against it in an isolated VM context.
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -17,7 +15,6 @@ const makeEvent = () => {
 
 const clone = (value) => (value === undefined ? undefined : JSON.parse(JSON.stringify(value)));
 
-/** Tabs are { id, url, discarded?, unscriptable? }. */
 const createFakeChrome = ({ sync = {}, local = {}, tabs = [] } = {}) => {
   const calls = { setIcon: [], executeScript: [], register: [], update: [], unregister: [] };
   const registered = new Map();
@@ -53,6 +50,7 @@ const createFakeChrome = ({ sync = {}, local = {}, tabs = [] } = {}) => {
     tabsData: tabs,
     runtime: {
       id: 'test-extension',
+      getPlatformInfo: async () => ({}),
       getURL: (p) => `chrome-extension://test-extension/${p.replace(/^\//, '')}`,
       onInstalled: makeEvent(),
       onStartup: makeEvent(),
@@ -113,19 +111,14 @@ const createFakeChrome = ({ sync = {}, local = {}, tabs = [] } = {}) => {
   return chrome;
 };
 
-/**
- * Run the given extension scripts (paths relative to src/) in a fresh context that has
- * `chrome` and optional extra globals. Returns the context.
- */
 const loadExtension = (chrome, scripts, extraGlobals = {}) => {
-  const context = vm.createContext({ chrome, console, URL, Blob, ...extraGlobals });
+  const context = vm.createContext({ chrome, console, URL, Blob, setInterval: () => 0, ...extraGlobals });
   for (const file of scripts) {
     vm.runInContext(fs.readFileSync(path.join(SRC, file), 'utf8'), context, { filename: file });
   }
   return context;
 };
 
-/** Let queued promise chains (the background's job queue) run to completion. */
 const settle = async () => {
   for (let i = 0; i < 30; i++) await new Promise((resolve) => setImmediate(resolve));
 };

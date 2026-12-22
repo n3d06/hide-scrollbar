@@ -1,4 +1,4 @@
-// Drives a Chromium browser over the DevTools pipe: node chromium.js <pages|settings|lifecycle|speed>
+// Drives a Chromium browser over the DevTools pipe: node chromium.js <pages|settings|lifecycle|idle|speed>
 const { spawn } = require('child_process');
 const path = require('path');
 const { MEASURE, servePages } = require('./pages.js');
@@ -75,6 +75,7 @@ const run = async (section, { send, targets, attach, evaluate, open, exceptions 
   const before = await open(`${site}/long?before`);
 
   let worker;
+  const workerTarget = async (id) => (await targets()).find((t) => t.type === 'service_worker' && t.url.includes(id));
   // The browser itself takes a moment (seconds when overloaded) to drop or add registered scripts
   const registrationsApplied = () =>
     waitFor('the registrations', () =>
@@ -92,7 +93,7 @@ const run = async (section, { send, targets, attach, evaluate, open, exceptions 
   const load = async () => {
     const { id } = await send('Extensions.loadUnpacked', { path: EXTENSION });
     await sleep(1500);
-    const target = (await targets()).find((t) => t.type === 'service_worker' && t.url.includes(id));
+    const target = await workerTarget(id);
     if (!target) throw new Error('The service worker is not running');
     worker = await attach(target.targetId);
     await registrationsApplied();
@@ -235,6 +236,13 @@ const run = async (section, { send, targets, attach, evaluate, open, exceptions 
     check('extension reloaded: off shows', allShown(...(await widths())));
     await store({ scrollbarHidden: true });
     check('extension reloaded: on hides', allHidden(...(await widths())));
+  }
+
+  if (section === 'idle') {
+    // An attached debugger would keep the worker alive by itself
+    await send('Target.detachFromTarget', { sessionId: worker });
+    await sleep(40_000);
+    check('the worker still runs after 40 s without events', !!(await workerTarget(extensionId)));
   }
 
   if (section === 'speed') {

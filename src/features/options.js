@@ -2,6 +2,7 @@
   const { applyI18n, getMessage } = globalThis.ScrollHideI18n;
   const { changesSettings, getSyncState, setSyncValue } = globalThis.ScrollHideStorage;
   const { parseRulesText, rulesToText } = globalThis.ScrollHideRules;
+  const { dateNowToSensibleString, mergeNewLines } = globalThis.ScrollHideRulesFile;
 
   const { getElement: $, revealPage } = globalThis.ScrollHideDom;
   const ui = {
@@ -109,7 +110,8 @@
     ui.importFile.value = '';
     if (!file) return;
     try {
-      setText((await file.text()).replace(/\r\n?/g, '\n').trimEnd());
+      const imported = (await file.text()).replace(/\r\n?/g, '\n').trim();
+      setText(mergeNewLines(getText().trim(), imported));
       refresh();
       view.focus();
     } catch (err) {
@@ -122,7 +124,7 @@
     const url = URL.createObjectURL(new Blob([`${savedText}\n`], { type: 'text/plain;charset=utf-8' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'hide-scrollbar-rules.txt';
+    link.download = `hide-scrollbar-rules_${dateNowToSensibleString()}.txt`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });

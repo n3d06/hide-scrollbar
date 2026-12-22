@@ -4,7 +4,6 @@ const path = require('path');
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** Polls until `condition` holds; busy machines make fixed waits unreliable. */
 const waitFor = async (label, condition) => {
   for (let i = 0; i < 100; i++) {
     if (await condition()) return;
@@ -37,7 +36,6 @@ const findBrowser = (name) => process.env[name] ?? BROWSERS[name].find((file) =>
 
 const makeProfile = () => fs.mkdtempSync(path.join(os.tmpdir(), 'scrollhide-test-'));
 
-/** Stops a browser this test started and deletes its profile. */
 const cleanUp = async (browser, profile) => {
   for (let i = 0; i < 30 && browser.exitCode === null; i++) await sleep(100);
   if (browser.exitCode === null) browser.kill();

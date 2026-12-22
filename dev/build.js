@@ -25,6 +25,7 @@ const build = (target) => {
     filter: (src) => !isOverrideManifest(path.basename(src)),
   });
   fs.writeFileSync(path.join(outDir, 'manifest.json'), `${JSON.stringify(buildManifest(target), null, 2)}\n`);
+  fs.copyFileSync(path.join(root, 'LICENSE'), path.join(outDir, 'LICENSE.txt'));
   console.log(`✔ dist/${target}`);
 };
 

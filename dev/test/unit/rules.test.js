@@ -392,7 +392,6 @@ describe('describeUrl', () => {
 });
 
 describe('internationalized domains (IDN)', () => {
-  // Browsers report hostnames in punycode; users type the Unicode form
   test('a Unicode rule matches the punycode hostname', () => {
     assert.equal(resolveHide('xn--bcher-kva.de', { 'bücher.de': 'show' }, true), false);
     assert.equal(resolveHide('www.xn--bcher-kva.de', { 'bücher.de': 'show' }, true), false);

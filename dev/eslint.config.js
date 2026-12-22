@@ -5,7 +5,6 @@ module.exports = [
   { ignores: ['dist/', 'node_modules/', 'src/vendor/'] },
   js.configs.recommended,
   {
-    // Extension code: classic scripts sharing globalThis, no bundler
     files: ['src/**/*.js'],
     languageOptions: {
       ecmaVersion: 2023,
@@ -29,7 +28,6 @@ module.exports = [
   },
   {
     rules: {
-      // `catch (_) {}` is the convention for intentionally ignored errors
       'no-unused-vars': ['error', { caughtErrors: 'none', argsIgnorePattern: '^_' }],
       'no-empty': ['error', { allowEmptyCatch: true }],
     },

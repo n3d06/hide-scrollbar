@@ -53,6 +53,15 @@ interface ScrollHideI18nApi {
   getMessage(key: string, substitutions?: string | string[]): string;
 }
 
+interface ScrollHideHostnameApi {
+  safePunycodeToUnicode(hostname: string): string;
+}
+
+interface ScrollHideRulesFileApi {
+  dateNowToSensibleString(date?: Date): string;
+  mergeNewLines(text: string, newText: string): string;
+}
+
 interface ScrollHideDomApi {
   getElement<T extends Element = HTMLElement>(id: string, type?: new () => T): T;
   revealPage(): void;
@@ -69,6 +78,8 @@ declare var ScrollHideRules: ScrollHideRulesApi;
 declare var ScrollHideStorage: ScrollHideStorageApi;
 declare var ScrollHideI18n: ScrollHideI18nApi;
 declare var ScrollHideDom: ScrollHideDomApi;
+declare var ScrollHideRulesFile: ScrollHideRulesFileApi;
+declare var ScrollHideHostname: ScrollHideHostnameApi;
 interface Cm6EditorView {
   state: { doc: { length: number; lines: number; toString(): string } };
   contentDOM: HTMLElement;

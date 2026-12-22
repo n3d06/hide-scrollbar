@@ -3,6 +3,7 @@
   const { changesSettings, getSyncState, normalizeSyncState, setSyncValue } = globalThis.ScrollHideStorage;
   const { describeUrl, matchingRule, setSiteRule } = globalThis.ScrollHideRules;
 
+  const { safePunycodeToUnicode } = globalThis.ScrollHideHostname;
   const { getElement: $, revealPage } = globalThis.ScrollHideDom;
   const ui = {
     power: $('powerBtn', HTMLButtonElement),
@@ -41,7 +42,7 @@
     const usable = canSetRule();
     const hiding = isHiding();
 
-    const label = page.label ? punycode.toUnicode(page.label) : getMessage('cantAddPage');
+    const label = page.label ? safePunycodeToUnicode(page.label) : getMessage('cantAddPage');
     if (ui.domain.textContent !== label) {
       ui.domain.textContent = label;
       fitDomain();
@@ -119,7 +120,6 @@
     state = syncState;
     ui.permissionNotice.classList.toggle('visible', !hasAllSites);
     render();
-    // The text decides which of the Inter files are needed
     await document.fonts.load('500 14px Inter', document.body.textContent ?? '').catch(() => {});
     fitDomain();
   };

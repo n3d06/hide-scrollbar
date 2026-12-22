@@ -1,4 +1,3 @@
-// Drives Firefox (or a browser built on it) over WebDriver BiDi: node firefox.js
 const { spawn } = require('child_process');
 const fs = require('fs');
 const net = require('net');
