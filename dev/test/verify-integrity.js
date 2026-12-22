@@ -190,36 +190,60 @@ checkHtmlFile('options.html');
   }
 });
 
-// 3b. Verify files referenced by manifest
-const manifestFiles = [
-  manifest.background.service_worker,
-  ...(manifest.content_scripts || []).flatMap((cs) => cs.js || []),
-];
-manifestFiles.forEach((f) => assert(fs.existsSync(path.join(extRoot, f)), `Manifest script exists: ${f}`));
+// 3b. The engine is one file, run as the background, as a content script and by the pages
+const ENGINE = 'engine.js';
+assert(fs.existsSync(path.join(extRoot, ENGINE)), `Engine exists: src/${ENGINE}`);
+assert(manifest.background.service_worker === ENGINE, 'manifest.json runs the engine as the service worker');
+[
+  'entries/background.js',
+  'shared/constants.js',
+  'shared/storage.js',
+  'features/rules.js',
+  'assets/styles/hide-scrollbar.css',
+].forEach((f) => assert(!fs.existsSync(path.join(extRoot, f)), `Merged into the engine, so gone: ${f}`));
+[
+  ['popup.html', 'features/popup.js'],
+  ['options.html', 'features/options.js'],
+].forEach(([page, script]) => {
+  const html = fs.readFileSync(path.join(extRoot, page), 'utf8');
+  const engineAt = html.indexOf(`src="${ENGINE}"`);
+  assert(engineAt > 0 && engineAt < html.indexOf(`src="${script}"`), `${page} loads ${ENGINE} before ${script}`);
+});
+{
+  const scripts = manifest.content_scripts || [];
+  assert(scripts.length === 1, 'manifest.json has one static content script');
+  const [entry = {}] = scripts;
+  assert(
+    JSON.stringify(entry.js) === JSON.stringify([ENGINE]) &&
+      JSON.stringify(entry.matches) === JSON.stringify(['<all_urls>']) &&
+      entry.run_at === 'document_idle' &&
+      entry.all_frames === true &&
+      entry.match_origin_as_fallback === true &&
+      !entry.css,
+    'The static content script runs only the engine, in every frame, at document_idle',
+  );
+}
 
 // 3b2. Shared scripts must be wrapped in an IIFE: classic scripts share one global scope,
 // so a top-level const in one file collides with the same name in another (SyntaxError)
-['shared', 'features'].forEach((dir) => {
+['.', 'shared', 'features'].forEach((dir) => {
   fs.readdirSync(path.join(extRoot, dir))
     .filter((f) => f.endsWith('.js'))
     .forEach((f) => {
       const code = fs.readFileSync(path.join(extRoot, dir, f), 'utf8').trimStart();
-      assert(code.startsWith('(() => {'), `${dir}/${f} is wrapped in an IIFE`);
+      assert(code.startsWith('(() => {'), `${path.posix.join(dir, f)} is wrapped in an IIFE`);
     });
 });
 
-// 3c. CSS injected via registerContentScripts and toolbar icons must exist
-require('../../src/shared/constants.js');
-const { CSS_FILE, CSS_MARKER, ICONS } = global.ScrollHideConstants;
-// The background detects frames that already have the stylesheet by its custom property
-{
-  const cssPath = path.join(extRoot, CSS_FILE);
-  assert(fs.existsSync(cssPath), `Injected CSS exists: ${CSS_FILE}`);
-  assert(
-    fs.existsSync(cssPath) && new RegExp(`:root\\s*\\{[^}]*${CSS_MARKER}\\s*:`).test(fs.readFileSync(cssPath, 'utf8')),
-    `${CSS_FILE} sets the ${CSS_MARKER} marker on :root`,
-  );
-}
+// 3c. The engine carries the stylesheet, and its toolbar icons must exist
+require('../../src/engine.js');
+const { CSS, ENGINE_FILE, ICONS } = global.ScrollHideConstants;
+assert(ENGINE_FILE === ENGINE, `The engine registers itself: ${ENGINE_FILE}`);
+assert(
+  /scrollbar-width:\s*none\s*!important/.test(CSS) && CSS.includes('::-webkit-scrollbar'),
+  'The engine stylesheet hides standard and WebKit scrollbars',
+);
+assert(CSS.split('{').length === CSS.split('}').length, 'The engine stylesheet has balanced braces');
 Object.entries(ICONS).forEach(([state, sizes]) => {
   Object.values(sizes).forEach((iconPath) => {
     assert(fs.existsSync(path.join(extRoot, iconPath)), `Toolbar icon (${state}) exists: ${iconPath}`);
@@ -294,8 +318,8 @@ assert(Array.isArray(ff.background?.scripts) && ff.background.scripts.length > 0
   assert(fs.existsSync(path.join(extRoot, s)), `Firefox background script exists: ${s}`);
 });
 assert(
-  ff.background?.scripts?.at(-1) === manifest.background.service_worker,
-  'Firefox loads the same background entry as Chrome, last',
+  JSON.stringify(ff.background?.scripts) === JSON.stringify([manifest.background.service_worker]),
+  'Firefox loads the same single background script as Chrome',
 );
 
 console.log('\n======================================================');

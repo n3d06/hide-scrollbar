@@ -26,8 +26,17 @@
     "open_in_tab": true
   },
   "background": {
-    "service_worker": "entries/background.js"
+    "service_worker": "engine.js"
   },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["engine.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    }
+  ],
   "commands": {
     "_execute_action": {
       "suggested_key": {

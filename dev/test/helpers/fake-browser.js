@@ -17,12 +17,9 @@ const makeEvent = () => {
 
 const clone = (value) => (value === undefined ? undefined : JSON.parse(JSON.stringify(value)));
 
-/**
- * Tabs are { id, url, unscriptable?, frames: [{ frameId, hostname, hasCss, off }] }.
- * A frame's `hasCss` mirrors whether the hide stylesheet is applied, `off` the data-scrollhide-off attribute.
- */
+/** Tabs are { id, url, discarded?, unscriptable? }. */
 const createFakeChrome = ({ sync = {}, local = {}, tabs = [] } = {}) => {
-  const calls = { setIcon: [], insertCSS: [], executeScript: [], register: [], update: [], unregister: [] };
+  const calls = { setIcon: [], executeScript: [], register: [], update: [], unregister: [] };
   const registered = new Map();
   const onChanged = makeEvent();
 
@@ -106,33 +103,15 @@ const createFakeChrome = ({ sync = {}, local = {}, tabs = [] } = {}) => {
         ids.forEach((id) => registered.delete(id));
         calls.unregister.push(ids);
       },
-      // Filled in by loadExtension: runs `func` once per frame with that frame's globals
-      executeScript: null,
-      insertCSS: async ({ target, files }) => {
-        calls.insertCSS.push(clone({ target, files }));
-        const tab = findTab(target.tabId);
-        tab.frames.filter((f) => target.frameIds.includes(f.frameId)).forEach((f) => (f.hasCss = true));
+      executeScript: async (details) => {
+        calls.executeScript.push(details);
+        if (findTab(details.target.tabId).unscriptable) throw new Error('Cannot access contents of the page');
+        return [];
       },
     },
   };
   return chrome;
 };
-
-/** Make a frame's DOM globals, backed by the frame record. */
-const frameGlobals = (frame, { offAttr, marker }) => ({
-  document: {
-    documentElement: {
-      toggleAttribute: (name, force) => {
-        if (name === offAttr) frame.off = force;
-      },
-    },
-    getElementById: () => null,
-  },
-  location: { hostname: frame.hostname },
-  getComputedStyle: () => ({
-    getPropertyValue: (p) => (frame.hasCss && p === marker ? ' 1' : ''),
-  }),
-});
 
 /**
  * Run the given extension scripts (paths relative to src/) in a fresh context that has
@@ -140,16 +119,6 @@ const frameGlobals = (frame, { offAttr, marker }) => ({
  */
 const loadExtension = (chrome, scripts, extraGlobals = {}) => {
   const context = vm.createContext({ chrome, console, URL, ...extraGlobals });
-  chrome.scripting.executeScript ??= async ({ target, func, args }) => {
-    chrome.calls.executeScript.push({ tabId: target.tabId });
-    const tab = chrome.tabsData.find((t) => t.id === target.tabId);
-    if (!tab || tab.unscriptable) throw new Error('Cannot access contents of the page');
-    const { OFF_ATTR, CSS_MARKER } = context.ScrollHideConstants;
-    return tab.frames.map((frame) => {
-      Object.assign(context, frameGlobals(frame, { offAttr: OFF_ATTR, marker: CSS_MARKER }));
-      return { frameId: frame.frameId, result: func(...args) };
-    });
-  };
   for (const file of scripts) {
     vm.runInContext(fs.readFileSync(path.join(SRC, file), 'utf8'), context, { filename: file });
   }
@@ -161,4 +130,4 @@ const settle = async () => {
   for (let i = 0; i < 30; i++) await new Promise((resolve) => setImmediate(resolve));
 };
 
-module.exports = { createFakeChrome, frameGlobals, loadExtension, settle };
+module.exports = { createFakeChrome, loadExtension, settle };

@@ -1,14 +1,9 @@
 const { describe, test } = require('node:test');
 const assert = require('node:assert/strict');
-const vm = require('node:vm');
-const { frameGlobals } = require('../helpers/fake-browser.js');
 
-require('../../../src/shared/constants.js');
-require('../../../src/features/rules.js');
+require('../../../src/engine.js');
 
 const {
-  applyInFrame,
-  buildMatcher,
   describeUrl,
   domainToMatchPatterns,
   isRestrictedUrl,
@@ -233,7 +228,7 @@ describe('rulesToScopes', () => {
     }
   });
 
-  // What the browser does with the registrations: a frame gets the stylesheet when any
+  // What the browser does with the registrations: a frame hides from the start when any
   // registration matches it and none of that registration's excludes do
   const patternMatches = (pattern, host) => {
     if (pattern === '<all_urls>') return true;
@@ -296,21 +291,6 @@ describe('rulesToScopes', () => {
         }
       }
     }
-  });
-});
-
-describe('buildMatcher', () => {
-  test('most specific first: longer host, then plain before wildcard', () => {
-    assert.deepEqual(buildMatcher({ '*.github.com': 'show', 'github.com': 'hide', 'gist.github.com': 'hide' }), [
-      ['gist.github.com', false, true],
-      ['github.com', false, true],
-      ['github.com', true, false],
-    ]);
-  });
-
-  test('output is plain JSON (it is passed to scripting.executeScript)', () => {
-    const m = buildMatcher({ 'a.com': 'hide', '*.b.com': 'show' });
-    assert.deepEqual(JSON.parse(JSON.stringify(m)), m);
   });
 });
 
@@ -424,110 +404,10 @@ describe('internationalized domains (IDN)', () => {
     assert.equal(resolveHide('https://bücher.de/x', { 'xn--bcher-kva.de': 'show' }, true), false);
   });
 
-  test('buildMatcher stores ASCII hosts (what executeScript frames compare against)', () => {
-    assert.deepEqual(buildMatcher({ '*.bücher.de': 'show' }), [['xn--bcher-kva.de', true, false]]);
-  });
-
-  test('popup, open tabs and new page loads agree', () => {
+  test('icon, frames and new page loads agree', () => {
     const state = { scrollbarHidden: true, rules: { 'bücher.de': 'show' } };
     assert.equal(shouldHideOn('https://xn--bcher-kva.de/', state), false);
     assert.ok(rulesToScopes(state.rules, true)[0].excludeMatches.includes('*://xn--bcher-kva.de/*'));
-  });
-});
-
-describe('applyInFrame', () => {
-  const NAMES = {
-    offAttr: 'data-scrollhide-off',
-    marker: '--scrollhide-css',
-    legacyStyleId: 'hide-scrollbar-style',
-  };
-
-  // Compile the function on its own in an empty context, as executeScript does:
-  // any reference to an outside variable fails with a ReferenceError.
-  const runInFrame = (frame, defaultHide, rules) => {
-    const context = vm.createContext(frameGlobals(frame, NAMES));
-    const isolated = vm.runInContext(`(${applyInFrame})`, context);
-    return isolated(defaultHide, buildMatcher(rules), NAMES);
-  };
-  const newFrame = (hostname, hasCss = true) => ({ hostname, hasCss, off: false });
-
-  test('is self-contained', () => {
-    assert.doesNotThrow(() => runInFrame(newFrame('a.com'), true, { '*.b.com': 'show' }));
-  });
-
-  test('turns hiding on or off by the frame host', () => {
-    const shown = newFrame('a.com');
-    runInFrame(shown, true, { 'a.com': 'show' });
-    assert.equal(shown.off, true);
-    const hidden = newFrame('b.com');
-    runInFrame(hidden, true, { 'a.com': 'show' });
-    assert.equal(hidden.off, false);
-    const ruleHides = newFrame('b.com');
-    runInFrame(ruleHides, false, { 'b.com': 'hide' });
-    assert.equal(ruleHides.off, false);
-    const defaultShows = newFrame('c.com');
-    runInFrame(defaultShows, false, { 'b.com': 'hide' });
-    assert.equal(defaultShows.off, true);
-  });
-
-  test('asks for the stylesheet only when it should hide and the marker is missing', () => {
-    const needsCss = (frame, defaultHide, rules) => runInFrame(frame, defaultHide, rules)?.needsCss;
-    assert.equal(needsCss(newFrame('a.com', false), true, {}), true);
-    assert.equal(needsCss(newFrame('a.com', true), true, {}), false);
-    assert.equal(needsCss(newFrame('a.com', false), false, {}), false);
-    assert.equal(needsCss(newFrame('a.com', false), true, { 'a.com': 'show' }), false);
-    assert.equal(needsCss(newFrame('a.com', false), false, { 'a.com': 'hide' }), true);
-  });
-
-  test('asks for nothing but the hide stylesheet', () => {
-    assert.deepEqual(Object.keys(runInFrame(newFrame('a.com', false), false, {}) ?? {}), ['needsCss']);
-  });
-
-  test('frames without a document element are left alone', () => {
-    const context = vm.createContext({ document: { documentElement: null } });
-    assert.equal(vm.runInContext(`(${applyInFrame})`, context)(true, buildMatcher({}), NAMES), null);
-  });
-
-  // The frame code carries its own copy of the matching rule; it must never drift from resolveHide
-  test('agrees with resolveHide on every host', () => {
-    const rules = {
-      'example.com': 'show',
-      'www.site.org': 'show',
-      '*.github.com': 'show',
-      'gist.github.com': 'hide',
-      localhost: 'show',
-      '10.0.0.1': 'hide',
-      'bücher.de': 'show',
-      '*.co.uk': 'hide',
-    };
-    const hosts = [
-      'example.com',
-      'www.example.com',
-      'sub.example.com',
-      'example.com.evil.org',
-      'notexample.com',
-      'site.org',
-      'www.site.org',
-      'github.com',
-      'gist.github.com',
-      'a.b.github.com',
-      'notgithub.com',
-      'localhost',
-      '10.0.0.1',
-      '10.0.0.10',
-      'xn--bcher-kva.de',
-      'www.xn--bcher-kva.de',
-      'bbc.co.uk',
-      'co.uk',
-      '',
-    ];
-    for (const defaultHide of [true, false]) {
-      for (const host of hosts) {
-        const frame = newFrame(host);
-        runInFrame(frame, defaultHide, rules);
-        assert.equal(frame.off, !resolveHide(host, rules, defaultHide), `host "${host}"`);
-      }
-    }
   });
 });
 

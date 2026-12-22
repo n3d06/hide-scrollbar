@@ -1,7 +1,5 @@
 type SiteRules = Record<string, 'hide' | 'show'>;
 
-type MatcherEntry = [string, boolean, boolean];
-
 interface SyncState {
   scrollbarHidden: boolean;
   rules: SiteRules;
@@ -10,16 +8,14 @@ interface SyncState {
 type IconSet = Record<16 | 32 | 48 | 128, string>;
 
 interface ScrollHideConstantsApi {
-  CSS_FILE: string;
-  CSS_MARKER: string;
+  CSS: string;
   DEFAULT_SYNC_STATE: SyncState;
   ICONS: { active: IconSet; inactive: IconSet };
   RESTRICTED_PROTOCOLS: string[];
   RESTRICTED_HOSTS: string[];
   RESTRICTED_PATHS: string[];
-  OFF_ATTR: string;
+  ENGINE_FILE: string;
   SCRIPT_ID: string;
-  STYLE_ID: string;
 }
 
 interface PageInfo {
@@ -29,12 +25,6 @@ interface PageInfo {
 }
 
 interface ScrollHideRulesApi {
-  applyInFrame(
-    defaultHide: boolean,
-    matcher: MatcherEntry[],
-    names: { offAttr: string; marker: string; legacyStyleId: string },
-  ): { needsCss: boolean } | null;
-  buildMatcher(rules: SiteRules): MatcherEntry[];
   describeUrl(url: string | undefined): PageInfo;
   domainToMatchPatterns(domain: string): string[];
   isRestrictedUrl(url: string | undefined): boolean;
@@ -67,6 +57,12 @@ interface ScrollHideDomApi {
   revealPage(): void;
 }
 
+interface ScrollHideFrameApi {
+  isCurrent(): boolean;
+  stop(): void;
+}
+
+declare var ScrollHideFrame: ScrollHideFrameApi | undefined;
 declare var ScrollHideConstants: ScrollHideConstantsApi;
 declare var ScrollHideRules: ScrollHideRulesApi;
 declare var ScrollHideStorage: ScrollHideStorageApi;

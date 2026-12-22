@@ -1,6 +1,6 @@
 {
   "background": {
-    "scripts": ["shared/constants.js", "shared/storage.js", "features/rules.js", "entries/background.js"]
+    "scripts": ["engine.js"]
   },
   "browser_specific_settings": {
     "gecko": {

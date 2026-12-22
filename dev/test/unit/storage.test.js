@@ -1,9 +1,7 @@
 const { afterEach, describe, test } = require('node:test');
 const assert = require('node:assert/strict');
 
-require('../../../src/shared/constants.js');
-require('../../../src/features/rules.js');
-require('../../../src/shared/storage.js');
+require('../../../src/engine.js');
 
 const { getSyncState, migrateLegacySettings, normalizeSyncState, setSyncValue } = globalThis.ScrollHideStorage;
 const { DEFAULT_SYNC_STATE } = globalThis.ScrollHideConstants;
