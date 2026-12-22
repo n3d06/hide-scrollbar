@@ -13,9 +13,7 @@
     return element;
   };
 
-  const revealPage = () => {
-    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
-  };
+  const revealPage = () => document.documentElement.classList.add('ready');
 
   globalThis.ScrollHideDom = { getElement, revealPage };
 })();

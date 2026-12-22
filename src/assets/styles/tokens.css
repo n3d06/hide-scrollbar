@@ -3,7 +3,30 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: block;
+  src: url('../fonts/Inter/InterLatin.woff2') format('woff2');
+  unicode-range:
+    U+0000-017F, U+01A0-01A1, U+01AF-01B0, U+0218-021B, U+0300-0304, U+0309, U+0323, U+1EA0-1EF9, U+2010-2027,
+    U+2030-203A, U+20AB-20AC, U+2122;
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('../fonts/Inter/InterCyrillicGreek.woff2') format('woff2');
+  unicode-range: U+0370-045F, U+0490-0491;
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
   src: url('../fonts/Inter/InterVariable.woff2') format('woff2');
+  unicode-range:
+    U+0180-019F, U+01A2-01AE, U+01B1-0217, U+021C-02FF, U+0305-0308, U+030A-0322, U+0324-036F, U+0460-048F, U+0492-052F,
+    U+1C80-1C8F, U+1D00-1E9F, U+1EFA-200F, U+2028-202F, U+203B-20AA, U+20AD-2121, U+2123-2BFF, U+A640-A7FF, U+FB00-FB06;
 }
 
 :root {

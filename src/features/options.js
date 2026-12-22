@@ -142,5 +142,5 @@
   getSyncState()
     .then((state) => showSaved(state.rules, true))
     .catch((err) => console.error('[Settings] Failed to load', err))
-    .finally(revealPage);
+    .finally(() => requestAnimationFrame(() => requestAnimationFrame(revealPage)));
 })();

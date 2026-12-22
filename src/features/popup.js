@@ -110,8 +110,7 @@
 
   const init = async () => {
     applyI18n();
-    const [, [activeTab], syncState, hasAllSites] = await Promise.all([
-      document.fonts.load('500 14px Inter').catch(() => {}),
+    const [[activeTab], syncState, hasAllSites] = await Promise.all([
       chrome.tabs.query({ active: true, currentWindow: true }),
       getSyncState(),
       chrome.permissions.contains(ALL_SITES).catch(() => true),
@@ -120,6 +119,9 @@
     state = syncState;
     ui.permissionNotice.classList.toggle('visible', !hasAllSites);
     render();
+    // The text decides which of the Inter files are needed
+    await document.fonts.load('500 14px Inter', document.body.textContent ?? '').catch(() => {});
+    fitDomain();
   };
 
   init()
