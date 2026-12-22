@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hide Scrollbar screenshots</title>
+<!-- Store screenshots, 1280x800 each: open with #s1 to #s4. captures/ holds the real popup and rules page at 1.3x. Render in a Chromium browser on Windows without --hide-scrollbars: the scrollbars are real. -->
+<style>
+  @font-face { font-family: Inter; font-weight: 100 900; src: url("../../src/assets/fonts/Inter/InterLatin.woff2") format("woff2"); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { position: relative; overflow: hidden; background: #a8c7fa; color: #041e49; font-family: Inter, "Segoe UI", system-ui, sans-serif; }
+  h1 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; }
+
+  /* Chrome window */
+  .window { position: absolute; display: flex; flex-direction: column; border-radius: 9px 9px 0 0; overflow: hidden; background: #d3e3fd; color: #1f1f1f; box-shadow: 0 0 0 1px rgb(4 30 73 / 0.16), 0 10px 30px rgb(4 30 73 / 0.24); font: 12px "Segoe UI", system-ui, sans-serif; }
+  .tabs { flex: 0 0 40px; display: flex; align-items: flex-end; padding-left: 8px; }
+  .tab { position: relative; flex: 0 1 200px; min-width: 0; height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 10px 10px 0 0; background: #fff; }
+  .tab::after { content: ""; position: absolute; left: 100%; bottom: 0; width: 10px; height: 10px; background: radial-gradient(circle at 100% 0, transparent 10px, #fff 10.5px); }
+  .tab span { flex: 1; overflow: hidden; white-space: nowrap; }
+  .favicon { flex: 0 0 16px; height: 16px; border-radius: 3px; background: #7a2e2e; color: #fff; font: 700 11px/16px Georgia, serif; text-align: center; }
+  .controls { margin-left: auto; align-self: flex-start; display: flex; }
+  .window svg { display: block; flex-shrink: 0; }
+  .controls svg { width: 40px; height: 32px; padding: 11px 15px; stroke: #1f1f1f; fill: none; }
+  .toolbar { flex: 0 0 42px; display: flex; align-items: center; gap: 12px; padding: 0 12px; background: #fff; border-bottom: 1px solid #e3e3e3; }
+  .toolbar svg { width: 18px; height: 18px; fill: #474747; }
+  .toolbar .dim { fill: #b4b7b5; }
+  .omnibox { flex: 1; min-width: 0; height: 30px; padding: 0 14px; border-radius: 15px; background: #e9eef6; font-size: 13px; line-height: 29px; white-space: nowrap; overflow: hidden; }
+  .toolbar img { width: 18px; height: 18px; }
+
+  /* The page: .before keeps the browser's own scrollbar */
+  .page { flex: 1; min-height: 0; overflow: hidden; background: #fff; }
+  .before .page { overflow-y: scroll; }
+  article { padding: 26px 28px; font: 16px/1.6 Georgia, "Times New Roman", serif; color: #222; }
+  article h2 { font-size: 27px; font-weight: 400; line-height: 1.2; }
+  article h3 { margin: 6px 0 16px; font-size: 14px; font-weight: 400; font-style: italic; color: #666; }
+  article p { margin-bottom: 14px; }
+
+  html, body { width: 1280px; height: 800px; }
+  section { display: none; position: relative; width: 1280px; height: 800px; overflow: hidden; background: #a8c7fa; }
+  section:target { display: block; }
+  h1 { position: absolute; left: 0; right: 0; top: 44px; text-align: center; font-size: 42px; }
+  .window { zoom: 1.3; top: 104px; left: 61px; width: 862px; height: 562px; }
+  img.favicon { background: none; }
+  .half { width: 428px; }
+  .half.before { left: 44px; }
+  .half.after { left: 512px; }
+  .page img { display: block; width: 862px; height: 480px; }
+  .popup { position: absolute; top: 80px; right: 16px; width: 280px; height: 176px; border-radius: 8px; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12), 0 6px 20px rgb(0 0 0 / 0.26); }
+  .wide article { max-width: 556px; padding-left: 48px; }
+
+  /* Chrome's dark theme */
+  #s4 { background: #0b2a5e; color: #d3e3fd; }
+  .dark { background: #1f2020; color: #e3e3e3; }
+  .dark .tab, .dark .toolbar { background: #3c3c3c; }
+  .dark .tab::after { background: radial-gradient(circle at 100% 0, transparent 10px, #3c3c3c 10.5px); }
+  .dark .toolbar { border-color: #4a4a4a; }
+  .dark .controls svg { stroke: #e3e3e3; }
+  .dark .toolbar svg { fill: #c7c7c7; }
+  .dark .toolbar .dim { fill: #757575; }
+  .dark .omnibox { background: #282828; }
+  .dark .page { background: #181818; }
+  .dark article { color: #d6d6d6; }
+  .dark article h3 { color: #9a9a9a; }
+</style>
+</head>
+<body>
+<section id="s1">
+  <h1>Hide the scrollbar on any site</h1>
+  <div class="window half before">
+    <div class="tabs">
+      <div class="tab"><i class="favicon">A</i><span>Alice in Wonderland</span></div>
+      <div class="controls"><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg><svg viewBox="0 0 10 10"><path d="M.5.5h9v9h-9z"/></svg><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10"/></svg></div>
+    </div>
+    <div class="toolbar"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg><svg viewBox="0 0 24 24" class="dim"><path d="M4 13h12.17l-5.59 5.59L12 20l8-8-8-8-1.41 1.41L16.17 11H4v2z"/></svg><svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg><div class="omnibox">example.com/alice</div><img src="../../src/assets/icons/icon32-off.png" alt=""><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></div>
+    <div class="page"><article>
+      <h2>Down the Rabbit-Hole</h2>
+      <h3>Lewis Carroll, 1865</h3>
+      <p>Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice “without pictures or conversations?”</p>
+      <p>So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.</p>
+      <p>There was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!”</p>
+    <p>But when the Rabbit actually took a watch out of its waistcoat-pocket, and looked at it, and then hurried on, Alice started to her feet, for it flashed across her mind that she had never before seen a rabbit with either a waistcoat-pocket, or a watch to take out of it.</p>
+    </article></div>
+  </div>
+  <div class="window half after">
+    <div class="tabs">
+      <div class="tab"><i class="favicon">A</i><span>Alice in Wonderland</span></div>
+      <div class="controls"><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg><svg viewBox="0 0 10 10"><path d="M.5.5h9v9h-9z"/></svg><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10"/></svg></div>
+    </div>
+    <div class="toolbar"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg><svg viewBox="0 0 24 24" class="dim"><path d="M4 13h12.17l-5.59 5.59L12 20l8-8-8-8-1.41 1.41L16.17 11H4v2z"/></svg><svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg><div class="omnibox">example.com/alice</div><img src="../../src/assets/icons/icon32.png" alt=""><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></div>
+    <div class="page"><article>
+      <h2>Down the Rabbit-Hole</h2>
+      <h3>Lewis Carroll, 1865</h3>
+      <p>Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice “without pictures or conversations?”</p>
+      <p>So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.</p>
+      <p>There was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!”</p>
+    <p>But when the Rabbit actually took a watch out of its waistcoat-pocket, and looked at it, and then hurried on, Alice started to her feet, for it flashed across her mind that she had never before seen a rabbit with either a waistcoat-pocket, or a watch to take out of it.</p>
+    </article></div>
+  </div>
+</section>
+<section id="s2">
+  <h1>Show it again on the sites you choose</h1>
+  <div class="window wide before">
+    <div class="tabs">
+      <div class="tab"><i class="favicon">A</i><span>Alice in Wonderland</span></div>
+      <div class="controls"><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg><svg viewBox="0 0 10 10"><path d="M.5.5h9v9h-9z"/></svg><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10"/></svg></div>
+    </div>
+    <div class="toolbar"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg><svg viewBox="0 0 24 24" class="dim"><path d="M4 13h12.17l-5.59 5.59L12 20l8-8-8-8-1.41 1.41L16.17 11H4v2z"/></svg><svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg><div class="omnibox">example.com/alice</div><img src="../../src/assets/icons/icon32-off.png" alt=""><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></div>
+    <div class="page"><article>
+      <h2>Down the Rabbit-Hole</h2>
+      <h3>Lewis Carroll, 1865</h3>
+      <p>Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice “without pictures or conversations?”</p>
+      <p>So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.</p>
+      <p>There was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!”</p>
+    <p>But when the Rabbit actually took a watch out of its waistcoat-pocket, and looked at it, and then hurried on, Alice started to her feet, for it flashed across her mind that she had never before seen a rabbit with either a waistcoat-pocket, or a watch to take out of it.</p>
+    </article></div>
+    <img class="popup" src="captures/popup-shown.png" alt="">
+  </div>
+</section>
+<section id="s3">
+  <h1>Edit all your site rules in one place</h1>
+  <div class="window ">
+    <div class="tabs">
+      <div class="tab"><img class="favicon" src="../../src/assets/icons/icon16.png" alt=""><span>Hide Scrollbar</span></div>
+      <div class="controls"><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg><svg viewBox="0 0 10 10"><path d="M.5.5h9v9h-9z"/></svg><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10"/></svg></div>
+    </div>
+    <div class="toolbar"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg><svg viewBox="0 0 24 24" class="dim"><path d="M4 13h12.17l-5.59 5.59L12 20l8-8-8-8-1.41 1.41L16.17 11H4v2z"/></svg><svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg><div class="omnibox">Hide Scrollbar</div><img src="../../src/assets/icons/icon32.png" alt=""><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></div>
+    <div class="page"><img src="captures/options.png" alt=""></div>
+  </div>
+</section>
+<section id="s4">
+  <h1>Follows your light or dark theme</h1>
+  <div class="window wide dark">
+    <div class="tabs">
+      <div class="tab"><i class="favicon">A</i><span>Alice in Wonderland</span></div>
+      <div class="controls"><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg><svg viewBox="0 0 10 10"><path d="M.5.5h9v9h-9z"/></svg><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10"/></svg></div>
+    </div>
+    <div class="toolbar"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg><svg viewBox="0 0 24 24" class="dim"><path d="M4 13h12.17l-5.59 5.59L12 20l8-8-8-8-1.41 1.41L16.17 11H4v2z"/></svg><svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg><div class="omnibox">example.com/alice</div><img src="../../src/assets/icons/icon32.png" alt=""><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></div>
+    <div class="page"><article>
+      <h2>Down the Rabbit-Hole</h2>
+      <h3>Lewis Carroll, 1865</h3>
+      <p>Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice “without pictures or conversations?”</p>
+      <p>So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.</p>
+      <p>There was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!”</p>
+    <p>But when the Rabbit actually took a watch out of its waistcoat-pocket, and looked at it, and then hurried on, Alice started to her feet, for it flashed across her mind that she had never before seen a rabbit with either a waistcoat-pocket, or a watch to take out of it.</p>
+    </article></div>
+    <img class="popup" src="captures/popup-dark.png" alt="">
+  </div>
+</section>
+</body>
+</html>
