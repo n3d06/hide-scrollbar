@@ -266,3 +266,32 @@ describe('living with the page', () => {
     assert.equal(chrome.registered.size, 0);
   });
 });
+
+describe('after the extension was updated or reloaded', () => {
+  const invalidate = (chrome) => {
+    const fail = () => {
+      throw new Error('Extension context invalidated.');
+    };
+    delete chrome.runtime.id;
+    chrome.dom.openOrClosedShadowRoot = fail;
+    chrome.storage.onChanged.removeListener = fail;
+  };
+
+  for (const name of ['x-late', 'div']) {
+    test(`the old copy goes quiet without an error when the page adds <${name}>`, async (t) => {
+      const errors = [];
+      const onError = (err) => errors.push(err);
+      process.on('uncaughtException', onError);
+      t.after(() => process.off('uncaughtException', onError));
+      const { chrome, frame } = await start();
+      invalidate(chrome);
+      frame.root.append(frame.element(name), frame.element(name));
+      await settle();
+      frame.root.append(frame.element(name));
+      await settle();
+      assert.deepEqual(errors, []);
+      assert.equal(frame.listenerCount(), 0);
+      assert.equal(isHiding(frame.document), true, 'its sheet stays until the new copy takes over');
+    });
+  }
+});

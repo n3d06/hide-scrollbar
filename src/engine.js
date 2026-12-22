@@ -428,7 +428,13 @@
     setSyncValue,
   };
 
-  const isAlive = () => !!globalThis.chrome?.runtime?.id;
+  const isAlive = () => {
+    try {
+      return !!globalThis.chrome?.runtime?.id;
+    } catch (_) {
+      return false;
+    }
+  };
 
   const frameHost = () => {
     if (location.hostname) return location.hostname;
@@ -452,6 +458,7 @@
     const doc = document;
     const host = frameHost();
     let hidden = false;
+    let retired = false;
     let latestRead = 0;
     /** @type {CSSStyleSheet | undefined} */
     let sheet;
@@ -483,7 +490,13 @@
 
     const closedShadowOf = (element) => {
       if ('openOrClosedShadowRoot' in element) return element.openOrClosedShadowRoot;
-      return element instanceof HTMLElement ? (chrome.dom?.openOrClosedShadowRoot(element) ?? null) : null;
+      if (!(element instanceof HTMLElement)) return null;
+      try {
+        return chrome.dom?.openOrClosedShadowRoot(element) ?? null;
+      } catch (_) {
+        if (!isAlive()) retire();
+        return null;
+      }
     };
 
     // Looking for a closed root is slow in Chrome, so elements that rarely have one wait for idle time
@@ -499,6 +512,7 @@
     };
 
     const visit = (element) => {
+      if (retired) return;
       const custom = isCustom(element);
       const root = element.shadowRoot ?? (custom ? closedShadowOf(element) : null);
       if (root) {
@@ -517,7 +531,7 @@
     const visitAll = (root) => root.querySelectorAll('*').forEach(visit);
 
     const cover = (root) => {
-      if (seen.has(root)) return;
+      if (retired || seen.has(root)) return;
       seen.add(root);
       adopt(root);
       observer.observe(root, { childList: true, subtree: true });
@@ -540,16 +554,21 @@
       if (!waiting && pending.size) schedule();
     });
 
+    const stopWatching = () => {
+      observer.disconnect();
+      clearTimeout(timer);
+      pending.clear();
+      closedQueue = [];
+    };
+
     const schedule = () => {
       clearTimeout(timer);
+      if (retired) return;
       timer = setTimeout(check, pending.size ? 100 : 1000);
     };
 
     const check = () => {
-      if (!isAlive()) {
-        observer.disconnect();
-        return;
-      }
+      if (!isAlive()) return retire();
       adopt(doc);
       for (const [element, tries] of pending) {
         if (!element.isConnected || tries >= PENDING_TRIES) {
@@ -572,10 +591,7 @@
         schedule();
       } else {
         if (sheet) sheet.disabled = true;
-        observer.disconnect();
-        clearTimeout(timer);
-        pending.clear();
-        closedQueue = [];
+        stopWatching();
         seen = new WeakSet();
       }
     };
@@ -610,17 +626,25 @@
       }
     };
 
+    // After an extension update or reload this copy can no longer call chrome.*. It goes quiet and
+    // leaves its sheet in place, so nothing flashes before the new copy takes over.
+    const retire = () => {
+      retired = true;
+      latestRead++;
+      stopWatching();
+      window.removeEventListener('pageshow', onPageShow);
+      window.removeEventListener('load', onLoad);
+      window.removeEventListener('pointerover', onPointerOver, true);
+      try {
+        chrome.storage.onChanged.removeListener(onStorageChanged);
+      } catch (_) {}
+    };
+
     globalThis.ScrollHideFrame = {
       isCurrent: () => doc === document && isAlive(),
       stop: () => {
-        latestRead++;
         setHidden(false);
-        window.removeEventListener('pageshow', onPageShow);
-        window.removeEventListener('load', onLoad);
-        window.removeEventListener('pointerover', onPointerOver, true);
-        try {
-          chrome.storage.onChanged.removeListener(onStorageChanged);
-        } catch (_) {}
+        retire();
       },
     };
 

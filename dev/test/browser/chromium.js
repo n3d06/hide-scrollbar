@@ -28,13 +28,15 @@ const launch = async (binary, profile) => {
   ];
   const browser = spawn(binary, flags, { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
   const waiting = new Map();
+  const exceptions = [];
   let nextId = 0;
   let buffer = '';
   browser.stdio[4].on('data', (data) => {
     const messages = (buffer + data).split('\0');
     buffer = messages.pop();
     for (const text of messages) {
-      const { id, result, error } = JSON.parse(text);
+      const { id, result, error, method: event, params: details } = JSON.parse(text);
+      if (event === 'Runtime.exceptionThrown') exceptions.push(details.exceptionDetails.exception?.description);
       if (!waiting.has(id)) continue;
       const { resolve, reject, method } = waiting.get(id);
       waiting.delete(id);
@@ -65,10 +67,10 @@ const launch = async (binary, profile) => {
     await sleep(wait);
     return { session, targetId, evaluate: (expression) => evaluate(session, expression) };
   };
-  return { browser, send, targets, attach, evaluate, open };
+  return { browser, send, targets, attach, evaluate, open, exceptions };
 };
 
-const run = async (section, { send, targets, attach, evaluate, open }, port, { check, note }) => {
+const run = async (section, { send, targets, attach, evaluate, open, exceptions }, port, { check, note }) => {
   const site = `http://localhost:${port}`;
   const before = await open(`${site}/long?before`);
 
@@ -131,8 +133,10 @@ const run = async (section, { send, targets, attach, evaluate, open }, port, { c
     await before.evaluate('document.adoptedStyleSheets = []; document.body.append("x"); 1');
     check('the page drops the sheet and changes: back at once', allHidden(await width(before)));
     await before.evaluate('document.adoptedStyleSheets = []; 1');
-    await sleep(1300);
-    check('the page only drops the sheet', allHidden(await width(before)));
+    const dropped = Date.now();
+    await waitFor('the sheet to come back', async () => allHidden(await width(before)));
+    const seconds = (Date.now() - dropped) / 1000;
+    check('the page only drops the sheet: back within 3 s (background tabs have slow timers)', seconds < 3, seconds);
 
     const rewritten = await open(`${site}/long`);
     await rewritten.evaluate(
@@ -219,7 +223,13 @@ const run = async (section, { send, targets, attach, evaluate, open }, port, { c
 
     const shadow = await open(`${site}/shadow`, 1500);
     const widths = async () => [await width(before), await shadow.evaluate(MEASURE.shadows)];
+    await send('Runtime.enable', {}, before.session);
+    await before.evaluate(
+      `setInterval(() => document.body.append(document.createElement('x-busy'), document.createElement('div')), 20); 1`,
+    );
     await load();
+    const invalidated = exceptions.filter((text) => text?.includes('invalidated'));
+    check('extension reloaded: no errors on a busy page', invalidated.length === 0, invalidated.slice(0, 2));
     check('extension reloaded: open tabs stay hidden', allHidden(...(await widths())));
     await store({ scrollbarHidden: false });
     check('extension reloaded: off shows', allShown(...(await widths())));
