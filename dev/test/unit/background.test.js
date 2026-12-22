@@ -345,6 +345,21 @@ describe('tab events', () => {
     await settle();
     assert.equal(tabIconCalls(chrome).length, 1, 'tab id reused: icon set again');
   });
+
+  test('a tab that closes before its icon is set leaves no error and is tried again', async () => {
+    const chrome = await start();
+    reset(chrome);
+    const tab = { id: 9, url: 'https://news.com/' };
+    await chrome.tabs.onUpdated.fire(9, { status: 'loading' }, tab);
+    await settle();
+    assert.equal(tabIconCalls(chrome).length, 1);
+    assert.deepEqual(chrome.uncheckedErrors, []);
+
+    chrome.tabsData.push(tab);
+    await chrome.tabs.onActivated.fire({ tabId: 9 });
+    await settle();
+    assert.equal(tabIconCalls(chrome).length, 2);
+  });
 });
 
 describe('browser restart and site access', () => {

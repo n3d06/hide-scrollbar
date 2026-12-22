@@ -44,8 +44,11 @@ const createFakeChrome = ({ sync = {}, local = {}, tabs = [] } = {}) => {
     return tab;
   };
 
+  const uncheckedErrors = [];
+
   const chrome = {
     calls,
+    uncheckedErrors,
     registered,
     tabsData: tabs,
     runtime: {
@@ -65,9 +68,24 @@ const createFakeChrome = ({ sync = {}, local = {}, tabs = [] } = {}) => {
     },
     commands: { onCommand: makeEvent() },
     action: {
-      setIcon: async (details) => {
+      // Like Chrome: a failure never rejects the promise, it is only visible as lastError in a callback
+      setIcon: async (details, callback) => {
         calls.setIcon.push(details);
-        if (details.tabId !== undefined) findTab(details.tabId);
+        let lastError;
+        if (details.tabId !== undefined && !tabs.some((t) => t.id === details.tabId)) {
+          lastError = { message: `No tab with id: ${details.tabId}.` };
+        }
+        let checked = !lastError;
+        Object.defineProperty(chrome.runtime, 'lastError', {
+          configurable: true,
+          get: () => {
+            checked = true;
+            return lastError;
+          },
+        });
+        callback?.();
+        delete chrome.runtime.lastError;
+        if (!checked) uncheckedErrors.push(lastError.message);
       },
     },
     tabs: {

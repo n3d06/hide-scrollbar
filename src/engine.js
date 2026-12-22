@@ -719,6 +719,16 @@
       return { path: active ? ICONS.active : ICONS.inactive };
     };
 
+    /** @param {chrome.action.TabIconDetails} details */
+    const setIcon = (details) =>
+      new Promise((resolve, reject) => {
+        chrome.action.setIcon(details, () => {
+          const error = chrome.runtime.lastError;
+          if (error) reject(new Error(error.message));
+          else resolve(undefined);
+        });
+      });
+
     /** @type {Map<number, boolean>} */
     const tabIcons = new Map();
     /** @type {boolean | null} */
@@ -728,7 +738,7 @@
       if (!force && tabIcons.get(tabId) === active) return;
       tabIcons.set(tabId, active);
       try {
-        await chrome.action.setIcon({ tabId, ...(await iconDetails(active)) });
+        await setIcon({ tabId, ...(await iconDetails(active)) });
       } catch (_) {
         tabIcons.delete(tabId);
       }
@@ -743,7 +753,7 @@
     const updateAllIcons = async (state, tabs) => {
       if (defaultIcon !== state.scrollbarHidden) {
         defaultIcon = state.scrollbarHidden;
-        await chrome.action.setIcon(await iconDetails(state.scrollbarHidden)).catch(ignore);
+        await setIcon(await iconDetails(state.scrollbarHidden)).catch(ignore);
       }
       await Promise.all(tabs.map((tab) => updateTabIcon(tab, state)));
     };
