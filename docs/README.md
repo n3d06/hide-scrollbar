@@ -9,6 +9,10 @@
 
 A browser extension to hide scrollbars for a cleaner interface, while keeping scrolling functionality intact.
 
+
+https://github.com/user-attachments/assets/02a3caa3-7fb4-4943-8fbc-cf49696416be
+
+
 ## Features
 - **Universal Hiding**: Works on most websites.
 - **Toggle Support**: Easily turn the effect on/off via the popup.
