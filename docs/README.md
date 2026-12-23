@@ -3,6 +3,9 @@
 | :--: | :--------------: | :---------------------: | :---------------------: |
 | <img src="../src/assets/icons/icon128.png" width="48" height="48"> | <a href="https://chromewebstore.google.com/detail/gngenlhkmpneoiicndbjghjhpogdcncl?utm_source=item-share-cb"><img src="https://github.com/user-attachments/assets/5463ef88-873b-4516-8514-5277664cfde7" alt="Get Hide Scrollbar for Chrome"></a> | <a href="https://microsoftedge.microsoft.com/addons/detail/%E1%BA%A9n-thanh-cu%E1%BB%99n/oaneeaellpjjchegefmjkeenjnogegkn"><img src="https://github.com/user-attachments/assets/3a7569f8-688b-4eb1-a643-8d0fe173aefe" alt="Get Hide Scrollbar for Microsoft Edge"></a> | <a href="https://addons.mozilla.org/firefox/addon/ihatescrollbar/"><img src="https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://www.firefox.com&size=48" height="58" alt="Get Hide Scrollbar for Firefox"></a> |
 
+[![Chrome users](https://img.shields.io/chrome-web-store/users/gngenlhkmpneoiicndbjghjhpogdcncl?label=Chrome%20users)](https://chromewebstore.google.com/detail/gngenlhkmpneoiicndbjghjhpogdcncl)
+[![Edge users](https://img.shields.io/badge/dynamic/json?label=Edge%20users&query=%24.activeInstallCount&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Foaneeaellpjjchegefmjkeenjnogegkn)](https://microsoftedge.microsoft.com/addons/detail/oaneeaellpjjchegefmjkeenjnogegkn)
+[![Firefox users](https://img.shields.io/amo/users/ihatescrollbar?label=Firefox%20users)](https://addons.mozilla.org/firefox/addon/ihatescrollbar/)
 
 A browser extension to hide scrollbars for a cleaner interface, while keeping scrolling functionality intact.
 
