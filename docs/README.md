@@ -10,7 +10,10 @@
 A browser extension to hide scrollbars for a cleaner interface, while keeping scrolling functionality intact.
 
 
-https://github.com/user-attachments/assets/02a3caa3-7fb4-4943-8fbc-cf49696416be
+
+
+https://github.com/user-attachments/assets/93f33619-0b8a-43fe-aa9a-bc42ebf89744
+
 
 
 ## Features
