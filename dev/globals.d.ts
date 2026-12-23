@@ -7,13 +7,14 @@ interface SyncState {
 
 type IconSet = Record<16 | 32 | 48 | 128, string>;
 
+type BrowserName = 'chrome' | 'edge' | 'firefox';
+
 interface ScrollHideConstantsApi {
   CSS: string;
   DEFAULT_SYNC_STATE: SyncState;
   ICONS: { active: IconSet; inactive: IconSet };
   RESTRICTED_PROTOCOLS: string[];
-  RESTRICTED_HOSTS: string[];
-  RESTRICTED_PATHS: string[];
+  RESTRICTED_SITES: Record<BrowserName, string[]>;
   ENGINE_FILE: string;
   SCRIPT_ID: string;
 }
@@ -27,7 +28,7 @@ interface PageInfo {
 interface ScrollHideRulesApi {
   describeUrl(url: string | undefined): PageInfo;
   domainToMatchPatterns(domain: string): string[];
-  isRestrictedUrl(url: string | undefined): boolean;
+  isRestrictedUrl(url: string | undefined, browser?: BrowserName): boolean;
   matchingRule(hostnameOrUrl: string, rules: SiteRules): { key: string; hide: boolean } | null;
   normalizeRules(raw: unknown): SiteRules;
   parseRulesText(text: string): { rules: SiteRules; errors: { line: number; reason: 'format' | 'duplicate' }[] };

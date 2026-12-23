@@ -302,12 +302,6 @@ describe('isRestrictedUrl', () => {
     'chrome-search://local-ntp/',
     'moz-extension://abc/popup.html',
     'view-source:https://example.com',
-    'https://chromewebstore.google.com/detail/x',
-    'https://chrome.google.com/webstore',
-    'https://chrome.google.com/webstore/devconsole/',
-    'https://microsoftedge.microsoft.com/addons/detail/x',
-    'https://addons.mozilla.org/firefox/',
-    'https://sync.services.mozilla.com/',
   ];
   for (const url of restricted) {
     test(`restricted: ${url}`, () => assert.equal(isRestrictedUrl(url), true));
@@ -323,6 +317,44 @@ describe('isRestrictedUrl', () => {
   for (const url of allowed) {
     test(`allowed: ${url}`, () => assert.equal(isRestrictedUrl(url), false));
   }
+
+  /** @type {[string, BrowserName[]][]} */
+  const sites = [
+    ['https://chromewebstore.google.com/detail/x', ['chrome', 'edge']],
+    ['https://chrome.google.com/webstore', ['chrome', 'edge']],
+    ['https://chrome.google.com/webstore/devconsole/', ['chrome', 'edge']],
+    ['https://microsoftedge.microsoft.com/addons/detail/x', ['edge']],
+    ['https://addons.mozilla.org/firefox/', ['firefox']],
+    ['https://sync.services.mozilla.com/', ['firefox']],
+  ];
+  /** @type {BrowserName[]} */
+  const browsers = ['chrome', 'edge', 'firefox'];
+  for (const [url, restrictedIn] of sites) {
+    for (const browser of browsers) {
+      const expected = restrictedIn.includes(browser);
+      test(`${browser} ${expected ? 'restricts' : 'allows'}: ${url}`, () =>
+        assert.equal(isRestrictedUrl(url, browser), expected));
+    }
+  }
+
+  test('detects the browser it runs in', (t) => {
+    const saved = ['location', 'navigator'].map((key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)]);
+    t.after(() => {
+      for (const [key, descriptor] of saved) {
+        if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+        else delete globalThis[key];
+      }
+    });
+    const runIn = (protocol, userAgent) => {
+      Object.defineProperty(globalThis, 'location', { value: { protocol }, configurable: true });
+      Object.defineProperty(globalThis, 'navigator', { value: { userAgent }, configurable: true });
+      return sites.map(([url]) => isRestrictedUrl(url));
+    };
+    const expected = (browser) => sites.map(([, restrictedIn]) => restrictedIn.includes(browser));
+    assert.deepEqual(runIn('moz-extension:', 'Firefox/140.0'), expected('firefox'));
+    assert.deepEqual(runIn('chrome-extension:', 'Chrome/140.0.0.0 Safari/537.36'), expected('chrome'));
+    assert.deepEqual(runIn('chrome-extension:', 'Chrome/140.0.0.0 Safari/537.36 Edg/140.0.0.0'), expected('edge'));
+  });
 
   test('empty or unparsable URLs count as restricted', () => {
     assert.equal(isRestrictedUrl(''), true);

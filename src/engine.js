@@ -61,22 +61,24 @@
       'resource:',
       'view-source:',
     ],
-    RESTRICTED_HOSTS: [
-      'chromewebstore.google.com',
-      'accounts-static.cdn.mozilla.net',
-      'accounts.firefox.com',
-      'addons.cdn.mozilla.net',
-      'addons.mozilla.org',
-      'api.accounts.firefox.com',
-      'content.cdn.mozilla.net',
-      'discovery.addons.mozilla.org',
-      'install.mozilla.org',
-      'oauth.accounts.firefox.com',
-      'profile.accounts.firefox.com',
-      'support.mozilla.org',
-      'sync.services.mozilla.com',
-    ],
-    RESTRICTED_PATHS: ['chrome.google.com/webstore', 'microsoftedge.microsoft.com/addons'],
+    RESTRICTED_SITES: {
+      chrome: ['chromewebstore.google.com', 'chrome.google.com/webstore'],
+      edge: ['chromewebstore.google.com', 'chrome.google.com/webstore', 'microsoftedge.microsoft.com/addons'],
+      firefox: [
+        'accounts-static.cdn.mozilla.net',
+        'accounts.firefox.com',
+        'addons.cdn.mozilla.net',
+        'addons.mozilla.org',
+        'api.accounts.firefox.com',
+        'content.cdn.mozilla.net',
+        'discovery.addons.mozilla.org',
+        'install.mozilla.org',
+        'oauth.accounts.firefox.com',
+        'profile.accounts.firefox.com',
+        'support.mozilla.org',
+        'sync.services.mozilla.com',
+      ],
+    },
     ENGINE_FILE: 'engine.js',
     SCRIPT_ID: 'scrollhide-engine',
   };
@@ -248,14 +250,19 @@
     return [...scopes, ...groups.values()];
   };
 
-  const isRestrictedUrl = (url) => {
+  const currentBrowser = () => {
+    if (globalThis.location?.protocol === 'moz-extension:') return 'firefox';
+    return / Edg\//.test(globalThis.navigator?.userAgent ?? '') ? 'edge' : 'chrome';
+  };
+
+  const isRestrictedUrl = (url, browser = currentBrowser()) => {
     if (!url) return true;
     try {
       const parsed = new URL(url);
-      const { RESTRICTED_HOSTS, RESTRICTED_PROTOCOLS, RESTRICTED_PATHS } = ScrollHideConstants;
-      if (RESTRICTED_PROTOCOLS.includes(parsed.protocol) || RESTRICTED_HOSTS.includes(parsed.hostname)) return true;
+      const { RESTRICTED_PROTOCOLS, RESTRICTED_SITES } = ScrollHideConstants;
+      if (RESTRICTED_PROTOCOLS.includes(parsed.protocol)) return true;
       const hostPath = parsed.hostname + parsed.pathname;
-      return RESTRICTED_PATHS.some((prefix) => hostPath === prefix || hostPath.startsWith(`${prefix}/`));
+      return RESTRICTED_SITES[browser].some((site) => hostPath === site || hostPath.startsWith(`${site}/`));
     } catch (_) {
       return true;
     }
